@@ -1,0 +1,23 @@
+---
+import { defaultLocale, locales, type Locale } from '@/i18n/ui'
+import { getDoc, getDocs } from '@/lib/docs'
+import DocsPage from '@/components/DocsPage.astro'
+import HomePage from '@/components/HomePage.astro'
+
+export async function getStaticPaths() {
+  const paths: { params: { path: string | undefined }; props: { locale: Locale; docPath?: string } }[] = []
+  for (const locale of locales) {
+    const prefix = locale === defaultLocale ? '' : locale
+    paths.push({ params: { path: prefix || undefined }, props: { locale } })
+    for (const doc of await getDocs(locale)) {
+      paths.push({ params: { path: [prefix, doc.path].filter(Boolean).join('/') }, props: { locale, docPath: doc.path } })
+    }
+  }
+  return paths
+}
+
+const { locale, docPath } = Astro.props
+const doc = docPath ? await getDoc(locale, docPath) : undefined
+---
+
+{doc ? <DocsPage locale={locale} doc={doc} /> : <HomePage locale={locale} />}

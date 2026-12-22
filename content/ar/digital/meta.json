@@ -1,0 +1,28 @@
+{
+    "$schema": "../../../src/lib/meta.schema.json",
+    "title": "رقمي",
+    "pages": [
+        "index",
+        "threat-modeling",
+        "common-threats",
+        "common-misconceptions",
+        "account-creation",
+        "securing-accounts",
+        "account-deletion",
+        "---أساسيات التكنولوجيا---",
+        "introduction-to-passwords",
+        "multifactor-authentication",
+        "choosing-your-hardware",
+        "email-security",
+        "vpn-overview",
+        "---موضوعات متقدمة---",
+        "dns-overview",
+        "tor-overview",
+        "private-payments",
+        "communication-network-types",
+        "---أنظمة التشغيل---",
+        "android-overview",
+        "ios-overview",
+        "linux-overview"
+    ]
+}

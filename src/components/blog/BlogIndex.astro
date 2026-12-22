@@ -1,0 +1,51 @@
+---
+import { getStrings, localePath, type Locale } from '@/i18n/ui'
+import { getPosts } from '@/lib/blog'
+import Layout from '@/layouts/Layout.astro'
+import PostCard from '@/components/blog/PostCard.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getStrings(locale)
+const posts = await getPosts(locale)
+// Without a single translated post the page is only English text under another locale.
+const fallback = posts.length > 0 && posts.every((p) => p.fallback)
+---
+
+<Layout
+  locale={locale}
+  title={t.blog.title}
+  description={t.blog.description}
+  path="blog"
+  section="blog"
+  fallback={fallback}
+  breadcrumbs={[
+    { name: t.nav.home, url: new URL(localePath(locale), Astro.site ?? Astro.url).href },
+    { name: t.blog.title, url: new URL(localePath(locale, 'blog'), Astro.site ?? Astro.url).href },
+  ]}
+>
+  <main id="main" class="container px-4 py-10 sm:px-6 lg:px-8 lg:py-14" transition:name="docs-content" transition:animate="initial">
+    <header class="mb-8 flex flex-col items-start gap-2">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{t.blog.title}</h1>
+      <p class="max-w-2xl text-pretty text-muted-foreground">{t.blog.description}</p>
+      <a href={`${localePath(locale)}rss.xml`} class="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t.blog.rss}</a>
+    </header>
+
+    {
+      posts.length ? (
+        <ul aria-label={t.blog.postsList} class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <li>
+              <PostCard locale={locale} post={post} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-muted-foreground">{t.blog.empty}</p>
+      )
+    }
+  </main>
+</Layout>

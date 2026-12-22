@@ -1,0 +1,11 @@
+{
+    "$schema": "../../src/lib/meta.schema.json",
+    "pages": [
+        "personal-safety",
+        "digital",
+        "health-environment",
+        "money-identity",
+        "emergency-survival",
+        "resources"
+    ]
+}

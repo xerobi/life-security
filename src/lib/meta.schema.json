@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Folder meta",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Sidebar title of this folder. Defaults to its index page title, then the folder name."
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Phosphor icon name registered in docIcons (DocsNav.tsx), e.g. BookOpen, ShieldCheck."
+    },
+    "pages": {
+      "type": "array",
+      "description": "Item order. Omit to show everything. Without \"...\", unlisted items are hidden from navigation.",
+      "items": {
+        "type": "string",
+        "description": "name | ... | z...a | !name | ---Title--- | --- | [Text](url) | [Icon][Text](url)"
+      }
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "description": "Nested folders: start expanded."
+    },
+    "collapsible": {
+      "type": "boolean",
+      "description": "Nested folders: false renders an always-open labelled group. Default true."
+    },
+    "order": {
+      "type": "number",
+      "description": "Position among siblings when `pages` does not place it."
+    }
+  },
+  "additionalProperties": false
+}

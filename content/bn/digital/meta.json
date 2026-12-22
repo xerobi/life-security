@@ -1,0 +1,28 @@
+{
+    "$schema": "../../../src/lib/meta.schema.json",
+    "title": "ডিজিটাল",
+    "pages": [
+        "index",
+        "threat-modeling",
+        "common-threats",
+        "common-misconceptions",
+        "account-creation",
+        "securing-accounts",
+        "account-deletion",
+        "---অপরিহার্য বিষয়সমূহ---",
+        "introduction-to-passwords",
+        "multifactor-authentication",
+        "choosing-your-hardware",
+        "email-security",
+        "vpn-overview",
+        "---অ্যাডভান্সড বিষয়সমূহ---",
+        "dns-overview",
+        "tor-overview",
+        "private-payments",
+        "communication-network-types",
+        "---অপারেটিং সিস্টেম---",
+        "android-overview",
+        "ios-overview",
+        "linux-overview"
+    ]
+}

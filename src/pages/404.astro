@@ -1,0 +1,27 @@
+---
+import { getStrings, localeMeta, localePath, locales } from '@/i18n/ui'
+import Layout from '@/layouts/Layout.astro'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+
+const t = getStrings('en')
+---
+
+<Layout locale="en" title={t.notFound.title} description={t.notFound.description} path="404">
+  <main id="main" class="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-4 py-24 text-center">
+    <p class="text-sm font-medium text-primary">404</p>
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{t.notFound.title}</h1>
+    <p class="text-muted-foreground">{t.notFound.description}</p>
+    <ul class="mt-2 flex flex-wrap justify-center gap-2">
+      {
+        locales.map((l) => (
+          <li>
+            <a href={localePath(l)} lang={l} class={cn(buttonVariants({ variant: l === 'en' ? 'default' : 'outline' }), 'h-11 px-4')}>
+              {l === 'en' ? t.notFound.back : localeMeta[l].label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>

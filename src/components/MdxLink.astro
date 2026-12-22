@@ -1,0 +1,7 @@
+---
+// Used for every markdown link: external links open in a new tab, internal ones stay in the router.
+const { href = '', ...rest } = Astro.props
+const external = /^https?:\/\//i.test(href)
+---
+
+<a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {...rest}><slot /></a>

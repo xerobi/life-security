@@ -1,0 +1,166 @@
+---
+import { render } from "astro:content";
+import { getStrings, localeMeta, localePath, type Locale } from "@/i18n/ui";
+import {
+  getBreadcrumb,
+  getHeadings,
+  getNavGroups,
+  getPrevNext,
+  type Doc,
+} from "@/lib/docs";
+import Layout from "@/layouts/Layout.astro";
+import MdxLink from "@/components/MdxLink.astro";
+import H2 from "@/components/heading/H2.astro";
+import H3 from "@/components/heading/H3.astro";
+import H4 from "@/components/heading/H4.astro";
+import { DocsBreadcrumb } from "@/components/DocsBreadcrumb";
+import { DocsNav } from "@/components/DocsNav";
+import PageNav from "@/components/PageNav.astro";
+import { TableOfContents } from "@/components/TableOfContents";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import Sponsor from "@/components/Sponsor.astro";
+
+interface Props {
+  locale: Locale;
+  doc: Doc;
+}
+
+const { locale, doc } = Astro.props;
+const t = getStrings(locale);
+const { data } = doc.entry;
+const [{ Content }, headings, groups, { prev, next }, ancestors] =
+  await Promise.all([
+    render(doc.entry),
+    getHeadings(doc),
+    getNavGroups(locale, doc.path, doc.section),
+    getPrevNext(locale, doc.path),
+    getBreadcrumb(doc),
+  ]);
+
+// Untranslated pages show the default-locale file, so mark that block with its own language/direction.
+const contentLocale = doc.fallback ? "en" : locale;
+const crumbs = [
+  { label: t.nav.home, href: localePath(locale) },
+  ...ancestors,
+  { label: data.title },
+];
+const updated = data.updatedDate
+  ? new Intl.DateTimeFormat(locale, {
+      dateStyle: "long",
+      timeZone: "UTC",
+    }).format(data.updatedDate)
+  : null;
+---
+
+<Layout
+  locale={locale}
+  title={data.title}
+  description={data.description}
+  path={doc.path}
+  section={doc.section}
+  type="article"
+  published={data.pubDate}
+  modified={data.updatedDate}
+  breadcrumbs={crumbs.map((c) => ({
+    name: c.label,
+    url: new URL(
+      c.href ?? localePath(locale, doc.path),
+      Astro.site ?? Astro.url,
+    ).href,
+  }))}
+  faq={data.faq}
+  fallback={doc.fallback}
+>
+  {
+    /* Below xl the table of contents is a sticky bar under the header (Fumadocs style) instead of a side column. */
+  }
+  <div class="sticky top-14 z-30 xl:hidden">
+    <TableOfContents client:load items={headings} title={t.toc} variant="bar" />
+  </div>
+
+  <div
+    class="mx-auto grid w-full container grid-cols-[minmax(0,1fr)] gap-x-10 px-4 sm:px-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:px-8 xl:grid-cols-[15rem_minmax(0,1fr)_14rem]"
+  >
+    <aside
+      class="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-e py-8 pe-4 lg:block"
+      transition:name="docs-sidebar"
+      transition:animate="none"
+    >
+      <DocsNav client:load groups={groups} label={t.nav.docs} />
+    </aside>
+
+    <main
+      id="main"
+      class="min-w-0 py-6 sm:py-8 lg:py-10"
+      transition:name="docs-content"
+      transition:animate="initial"
+    >
+      <DocsBreadcrumb crumbs={crumbs} label={t.breadcrumb} />
+
+      <h1
+        lang={contentLocale}
+        dir={localeMeta[contentLocale].dir}
+        class="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+      >
+        {data.title}
+      </h1>
+      {
+        updated && (
+          <p class="mt-2 text-sm text-muted-foreground">
+            {t.lastUpdated}:{" "}
+            <time datetime={data.updatedDate?.toISOString()}>{updated}</time>
+          </p>
+        )
+      }
+
+      {
+        doc.fallback && (
+          <Alert className="mt-6">
+            <AlertDescription>{t.fallbackNotice}</AlertDescription>
+          </Alert>
+        )
+      }
+
+      <article
+        lang={contentLocale}
+        dir={localeMeta[contentLocale].dir}
+        class="prose mt-8 max-w-3xl prose-headings:font-semibold prose-h2:mt-10 prose-h2:text-2xl prose-a:underline-offset-4 prose-a:break-words prose-img:rounded-lg"
+      >
+        <Content components={{ a: MdxLink, h2: H2, h3: H3, h4: H4 }} />
+      </article>
+
+      {
+        data.faq?.length && (
+          <section
+            class="mt-12 max-w-3xl"
+            lang={contentLocale}
+            dir={localeMeta[contentLocale].dir}
+            aria-labelledby="faq"
+          >
+            <h2 id="faq" class="mb-2 text-2xl font-semibold">
+              {t.faq}
+            </h2>
+            <FaqAccordion client:visible items={data.faq} />
+          </section>
+        )
+      }
+
+      <PageNav prev={prev} next={next} labels={t.pager} />
+    </main>
+
+    <aside
+      class="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain py-8 xl:block"
+      transition:name="docs-toc"
+      transition:animate="none"
+    >
+      <TableOfContents
+        client:load
+        items={headings}
+        title={t.toc}
+        variant="sidebar"
+      />
+      <Sponsor locale={locale} />
+    </aside>
+  </div>
+</Layout>

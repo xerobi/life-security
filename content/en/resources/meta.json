@@ -1,0 +1,9 @@
+{
+    "$schema": "../../../src/lib/meta.schema.json",
+    "title": "Resources",
+    "icon": "BookOpen",
+    "pages": [
+        "index",
+        "..."
+    ]
+}

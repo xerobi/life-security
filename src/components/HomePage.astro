@@ -1,0 +1,23 @@
+---
+import { getStrings, type Locale } from '@/i18n/ui'
+import { getDocs } from '@/lib/docs'
+import Layout from '@/layouts/Layout.astro'
+import { ApproachSection, HeroSection, InsightsSection, NewsletterSection, TopicsSection } from '@/components/sections'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getStrings(locale)
+const docs = await getDocs(locale)
+---
+
+<Layout locale={locale} title={t.home.title} description={t.home.description}>
+  <main id="main" transition:name="docs-content" transition:animate="initial">
+    <HeroSection locale={locale} startPath={docs[0]?.path} />
+    <TopicsSection locale={locale} />
+    <InsightsSection locale={locale} />
+    <ApproachSection locale={locale} methodologyPath="personal-safety/threat-modeling" />
+  </main>
+</Layout>

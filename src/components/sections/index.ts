@@ -1,0 +1,5 @@
+export { default as HeroSection } from './HeroSection.astro'
+export { default as TopicsSection } from './TopicsSection.astro'
+export { default as InsightsSection } from './InsightsSection.astro'
+export { default as ApproachSection } from './ApproachSection.astro'
+export { default as NewsletterSection } from './NewsletterSection.astro'

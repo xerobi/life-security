@@ -1,0 +1,29 @@
+{
+    "$schema": "../../../src/lib/meta.schema.json",
+    "title": "Digital",
+    "icon": "BookOpen",
+    "pages": [
+        "index",
+        "threat-modeling",
+        "common-threats",
+        "common-misconceptions",
+        "account-creation",
+        "securing-accounts",
+        "account-deletion",
+        "---Fundamentos de tecnología---",
+        "introduction-to-passwords",
+        "multifactor-authentication",
+        "choosing-your-hardware",
+        "email-security",
+        "vpn-overview",
+        "---Temas avanzados---",
+        "dns-overview",
+        "tor-overview",
+        "private-payments",
+        "communication-network-types",
+        "---Operating Systems---",
+        "android-overview",
+        "ios-overview",
+        "linux-overview"
+    ]
+}

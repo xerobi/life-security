@@ -1,0 +1,377 @@
+---
+import "@/styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import { ShieldCheckIcon } from "@phosphor-icons/react";
+import {
+  getStrings,
+  localeMeta,
+  localePath,
+  locales,
+  type Locale,
+} from "@/i18n/ui";
+import {
+  getDocs,
+  getNavGroups,
+  getSearchIndex,
+  getSectionLinks,
+} from "@/lib/docs";
+import {
+  jsonLd,
+  ogImage,
+  ogLocale,
+  OG_SIZE,
+  type Crumb,
+  type FaqItem,
+} from "@/lib/seo";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { LinkPreview } from "@/components/LinkPreview";
+import { MobileNav } from "@/components/MobileNav";
+import { SearchDialog } from "@/components/SearchDialog";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { PrimaryNav } from "@/components/PrimaryNav";
+import { Icon } from "@/components/icons";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Page path without the locale prefix: '' for home, 'basic-knowledge/foo' for docs. */
+  path?: string;
+  /** Docs section the page belongs to (highlights the header link). */
+  section?: string;
+  /** `article` adds TechArticle data and article:* tags; everything else is a plain page. */
+  type?: "website" | "article";
+  published?: Date;
+  modified?: Date;
+  /** Breadcrumb trail, home first, current page last. */
+  breadcrumbs?: Crumb[];
+  /** Visible Q&A on the page; also published as FAQPage data for answer engines. */
+  faq?: FaqItem[];
+  /** Untranslated page: English text under another locale. Canonical points at the English page. */
+  fallback?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description,
+  path = "",
+  section,
+  type = "website",
+  published,
+  modified,
+  breadcrumbs = [],
+  faq,
+  fallback = false,
+  noindex = false,
+} = Astro.props;
+const t = getStrings(locale);
+const { dir } = localeMeta[locale];
+
+const [groups, sectionLinks, searchIndex] = await Promise.all([
+  getNavGroups(locale, path),
+  getSectionLinks(locale),
+  getSearchIndex(locale),
+]);
+
+const links = [
+  ...sectionLinks.map((l) => ({
+    label: l.label,
+    href: l.href,
+    active: l.section === section,
+  })),
+  {
+    label: t.blog.title,
+    href: localePath(locale, "blog"),
+    active: section === "blog",
+  },
+];
+const alternates = locales.map((l) => ({
+  locale: l,
+  label: localeMeta[l].label,
+  href: localePath(l, path),
+}));
+
+const site = Astro.site ?? Astro.url;
+const abs = (href: string) => new URL(href, site).href;
+const fullTitle =
+  path === "" ? `${t.siteName} — ${title}` : `${title} · ${t.siteName}`;
+
+// hreflang only for languages that really have this page (not English fallbacks), so alternates match the sitemap.
+const isDocPage = path !== "" && path !== "404";
+const translated =
+  path === "404"
+    ? []
+    : isDocPage
+      ? (
+          await Promise.all(
+            locales.map(async (l) =>
+              (await getDocs(l)).some((d) => d.path === path && !d.fallback)
+                ? l
+                : null,
+            ),
+          )
+        ).filter((l): l is Locale => !!l)
+      : [...locales];
+const canonicalLocale = fallback ? "en" : locale;
+const canonical = abs(localePath(canonicalLocale, path));
+const hidden = noindex || fallback;
+const image = ogImage(title, description);
+const ld = jsonLd({
+  site: new URL(site),
+  siteName: t.siteName,
+  siteDescription: t.home.description,
+  locale,
+  contentLocale: canonicalLocale,
+  url: canonical,
+  title,
+  description,
+  image,
+  kind: type === "article" ? "article" : "page",
+  published,
+  modified,
+  crumbs: breadcrumbs,
+  faq,
+});
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={hidden
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+    />
+    <meta name="author" content={t.siteName} />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#09090b"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${t.siteName} — ${t.blog.title}`}
+      href={`${localePath(locale)}rss.xml`}
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="/llms.txt"
+      title="LLM-friendly site index"
+    />
+    {
+      translated.map((l) => (
+        <link rel="alternate" hreflang={l} href={abs(localePath(l, path))} />
+      ))
+    }
+    {
+      translated.includes("en") && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={abs(localePath("en", path))}
+        />
+      )
+    }
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      translated
+        .filter((l) => l !== locale)
+        .map((l) => (
+          <meta property="og:locale:alternate" content={ogLocale[l]} />
+        ))
+    }
+    <meta property="og:image" content={image} />
+    <meta property="og:image:secure_url" content={image} />
+    <meta property="og:image:width" content={String(OG_SIZE.width)} />
+    <meta property="og:image:height" content={String(OG_SIZE.height)} />
+    <meta property="og:image:alt" content={title} />
+    {
+      type === "article" && published && (
+        <meta
+          property="article:published_time"
+          content={published.toISOString()}
+        />
+      )
+    }
+    {
+      type === "article" && (modified ?? published) && (
+        <meta
+          property="article:modified_time"
+          content={(modified ?? published)!.toISOString()}
+        />
+      )
+    }
+    {
+      type === "article" && section && (
+        <meta
+          property="article:section"
+          content={breadcrumbs.at(-2)?.name ?? section}
+        />
+      )
+    }
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={title} />
+
+    <!-- Structured data for search, answer and generative engines -->
+    <script type="application/ld+json" set:html={ld} is:inline />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Runs before first paint (no theme flash) and again on every view transition. -->
+    <script is:inline>
+      (() => {
+        const mq = matchMedia("(prefers-color-scheme: dark)");
+        window.__applyTheme = ({ doc = document, animate = false } = {}) => {
+          let saved;
+          try {
+            saved = localStorage.getItem("theme");
+          } catch {}
+          const dark = saved === "dark" || (saved !== "light" && mq.matches);
+          const apply = () => {
+            doc.documentElement.classList.toggle("dark", dark);
+            doc.documentElement.style.colorScheme = dark ? "dark" : "light";
+          };
+          if (
+            animate &&
+            document.startViewTransition &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            document.documentElement.classList.add("theme-transition");
+            document
+              .startViewTransition(apply)
+              .finished.finally(() =>
+                document.documentElement.classList.remove("theme-transition"),
+              );
+          } else apply();
+        };
+        window.__applyTheme();
+        // Paint the incoming document with the right theme before it is swapped in.
+        document.addEventListener("astro:before-swap", (e) =>
+          window.__applyTheme({ doc: e.newDocument }),
+        );
+        mq.addEventListener("change", () => window.__applyTheme());
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body
+    class="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased"
+  >
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4"
+    >
+      {t.skipToContent}
+    </a>
+
+    <header
+      class="sticky top-0 z-40 border-b bg-background/95 backdrop-blur"
+      transition:name="site-header"
+      transition:animate="none"
+    >
+      <div
+        class="mx-auto flex h-14 w-full container items-center gap-1 px-4 sm:gap-2 sm:px-6 lg:px-8"
+      >
+        <a
+          href={localePath(locale)}
+          class="flex items-center gap-2 rounded-md font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <Icon name="logo" size={20} />
+          <span class="text-base sm:text-lg">{t.siteName}</span>
+        </a>
+
+        <nav
+          aria-label={t.nav.primary}
+          class="ms-4 hidden items-center gap-1 lg:flex"
+        >
+          <PrimaryNav label="menu" , links={links} />
+        </nav>
+
+        <div class="ms-auto flex items-center">
+          <SearchDialog
+            client:idle
+            index={searchIndex}
+            dir={dir}
+            labels={{
+              search: t.search,
+              title: t.searchTitle,
+              description: t.searchDescription,
+              placeholder: t.searchPlaceholder,
+              empty: t.searchEmpty,
+              pages: t.searchPages,
+            }}
+          />
+          <LanguageSwitcher
+            client:load
+            current={locale}
+            dir={dir}
+            label={t.language}
+            alternates={alternates}
+          />
+          <ThemeToggle client:load dir={dir} labels={t.theme} />
+          <MobileNav
+            client:load
+            dir={dir}
+            siteName={t.siteName}
+            home={links[0]}
+            groups={groups}
+            currentSection={section}
+            labels={{
+              open: t.menu,
+              description: t.menuDescription,
+              primary: t.nav.primary,
+              back: t.back,
+            }}
+          />
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    <LinkPreview client:idle dir={dir} />
+
+    <footer class="border-t py-6 text-sm text-muted-foreground">
+      <div
+        class="mx-auto w-full container px-4 sm:px-6 lg:px-8 flex justify-center md:justify-start"
+      >
+        © {new Date().getFullYear()}
+        {t.copyrightHolders}. {t.footer}
+      </div>
+    </footer>
+  </body>
+</html>

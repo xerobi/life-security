@@ -1,0 +1,51 @@
+---
+import { getStrings, type Locale } from "@/i18n/ui";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getStrings(Astro.props.locale).landing.newsletter;
+---
+
+<section
+  aria-labelledby="newsletter-heading"
+  class="bg-foreground py-12 text-background"
+>
+  <div
+    class="container grid items-center gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8"
+  >
+    <div>
+      <p class="text-xs font-medium tracking-widest uppercase opacity-70">
+        {t.eyebrow}
+      </p>
+      <h2
+        id="newsletter-heading"
+        class="mt-1 text-2xl font-semibold tracking-tight"
+      >
+        {t.title}
+      </h2>
+      <p class="mt-2 text-sm opacity-70">{t.description}</p>
+    </div>
+    <form
+      class="flex w-full flex-col gap-2 sm:flex-row md:justify-end"
+      method="post"
+    >
+      <label for="newsletter-email" class="sr-only">{t.label}</label>
+      <Input
+        id="newsletter-email"
+        type="email"
+        name="email"
+        required
+        placeholder={t.placeholder}
+        autoComplete="email"
+        className="h-10 bg-background text-foreground sm:max-w-xs dark:bg-background"
+      />
+      <Button type="submit" variant="secondary" size="lg" className="h-10 px-4"
+        >{t.subscribe}</Button
+      >
+    </form>
+  </div>
+</section>

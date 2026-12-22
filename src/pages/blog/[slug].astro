@@ -1,0 +1,12 @@
+---
+import { getPost, getPosts } from '@/lib/blog'
+import BlogPost from '@/components/blog/BlogPost.astro'
+
+export async function getStaticPaths() {
+  return (await getPosts('en')).map((post) => ({ params: { slug: post.slug }, props: { slug: post.slug } }))
+}
+
+const post = (await getPost('en', Astro.props.slug))!
+---
+
+<BlogPost locale="en" post={post} />

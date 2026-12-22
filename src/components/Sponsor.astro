@@ -1,0 +1,23 @@
+---
+import { getStrings, type Locale } from '@/i18n/ui'
+import { Icon } from '@/components/icons'
+
+interface Props {
+  locale: Locale
+}
+
+const t = getStrings(Astro.props.locale)
+---
+
+<div class="mt-6 border-t pt-4">
+  <p class="text-xs text-muted-foreground">{t.sponsoredBy}</p>
+  <a
+    href="https://www.xerobi.com"
+    target="_blank"
+    rel="noopener sponsored"
+    class="mt-2 inline-flex items-center gap-2 rounded-sm text-sm font-medium outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+  >
+    <Icon name="xerobi" size={20} />
+    Xerobi Labs
+  </a>
+</div>

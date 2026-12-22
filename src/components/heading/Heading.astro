@@ -1,0 +1,63 @@
+---
+import { CheckIcon, LinkIcon } from '@phosphor-icons/react'
+import { defaultLocale, getStrings, isLocale } from '@/i18n/ui'
+
+interface Props {
+  level: 2 | 3 | 4
+  id?: string
+  class?: string
+  [attr: string]: unknown
+}
+
+const { level, id, class: className, ...rest } = Astro.props
+const Tag = `h${level}` as 'h2'
+const locale = Astro.currentLocale
+const t = getStrings(isLocale(locale) ? locale : defaultLocale)
+---
+
+<Tag id={id} class:list={[className]} {...rest}>
+  <slot />
+  {
+    id && (
+      <button
+        type="button"
+        data-heading-link
+        data-slug={id}
+        data-label={t.copyLink}
+        data-copied-label={t.linkCopied}
+        aria-label={t.copyLink}
+        class="ms-2 inline-flex size-7 items-center justify-center rounded-md align-middle text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        <LinkIcon className="icon-link size-[0.7em] min-h-4 min-w-4" aria-hidden="true" />
+        <CheckIcon className="icon-check size-[0.7em] min-h-4 min-w-4" weight="bold" aria-hidden="true" />
+      </button>
+    )
+  }
+</Tag>
+
+<script>
+  // One delegated listener for every heading; it survives view-transition navigations.
+  const timers = new WeakMap<HTMLElement, number>()
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-heading-link]')
+    if (!button) return
+    const url = new URL(location.href)
+    url.hash = button.dataset.slug ?? ''
+    try {
+      await navigator.clipboard.writeText(url.href)
+    } catch {
+      return // clipboard needs HTTPS or localhost; don't claim success if it was refused
+    }
+    button.dataset.copied = ''
+    button.setAttribute('aria-label', button.dataset.copiedLabel ?? '')
+    clearTimeout(timers.get(button))
+    timers.set(
+      button,
+      window.setTimeout(() => {
+        delete button.dataset.copied
+        button.setAttribute('aria-label', button.dataset.label ?? '')
+      }, 1800),
+    )
+  })
+</script>

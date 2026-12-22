@@ -1,0 +1,91 @@
+---
+import { render } from 'astro:content'
+import { getStrings, localeMeta, localePath, type Locale } from '@/i18n/ui'
+import { formatDate, type Post } from '@/lib/blog'
+import Layout from '@/layouts/Layout.astro'
+import MdxLink from '@/components/MdxLink.astro'
+import H2 from '@/components/heading/H2.astro'
+import H3 from '@/components/heading/H3.astro'
+import H4 from '@/components/heading/H4.astro'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { ArrowLeftIcon } from '@phosphor-icons/react'
+
+interface Props {
+  locale: Locale
+  post: Post
+}
+
+const { locale, post } = Astro.props
+const t = getStrings(locale)
+const { title, description, pubDate, updatedDate, author, tags } = post.entry.data
+const { Content } = await render(post.entry)
+const contentLocale = post.fallback ? 'en' : locale
+const base = Astro.site ?? Astro.url
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  path={`blog/${post.slug}`}
+  section="blog"
+  type="article"
+  published={pubDate}
+  modified={updatedDate}
+  fallback={post.fallback}
+  breadcrumbs={[
+    { name: t.nav.home, url: new URL(localePath(locale), base).href },
+    { name: t.blog.title, url: new URL(localePath(locale, 'blog'), base).href },
+    { name: title, url: new URL(localePath(locale, `blog/${post.slug}`), base).href },
+  ]}
+>
+  <main id="main" class="reader-container px-4 py-10 sm:px-6 lg:py-14" transition:name="docs-content" transition:animate="initial">
+    <a href={localePath(locale, 'blog')} class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <ArrowLeftIcon className="size-3.5 rtl:rotate-180" aria-hidden="true" />
+      {t.blog.allPosts}
+    </a>
+
+    <header lang={contentLocale} dir={localeMeta[contentLocale].dir} class="mt-6 flex flex-col items-start gap-3">
+      {
+        tags.length > 0 && (
+          <ul class="flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <li>
+                <Badge variant="secondary">{tag}</Badge>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
+      <p class="text-lg text-pretty text-muted-foreground">{description}</p>
+    </header>
+
+    <p class="mt-4 text-sm text-muted-foreground">
+      {author && `${t.blog.by} ${author} · `}<time datetime={pubDate.toISOString()}>{formatDate(pubDate, locale)}</time>{` · ${post.readingMinutes} ${t.blog.minRead}`}{
+        updatedDate && (
+          <>
+            {' · '}{t.lastUpdated}: <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, locale)}</time>
+          </>
+        )
+      }
+    </p>
+
+    {
+      post.fallback && (
+        <Alert className="mt-6">
+          <AlertDescription>{t.fallbackNotice}</AlertDescription>
+        </Alert>
+      )
+    }
+
+    <article
+      lang={contentLocale}
+      dir={localeMeta[contentLocale].dir}
+      class="prose mt-8 max-w-none prose-headings:font-semibold prose-h2:mt-10 prose-h2:text-2xl prose-a:underline-offset-4 prose-a:break-words prose-img:rounded-lg"
+    >
+      <Content components={{ a: MdxLink, h2: H2, h3: H3, h4: H4 }} />
+    </article>
+  </main>
+</Layout>

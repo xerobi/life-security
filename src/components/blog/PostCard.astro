@@ -1,0 +1,41 @@
+---
+import { getStrings, localeMeta, localePath, type Locale } from '@/i18n/ui'
+import { formatDate, type Post } from '@/lib/blog'
+import { Badge } from '@/components/ui/badge'
+
+interface Props {
+  locale: Locale
+  post: Post
+}
+
+const { locale, post } = Astro.props
+const t = getStrings(locale).blog
+const { title, description, pubDate, tags } = post.entry.data
+// An untranslated post shows English text, so mark it with its own language and direction.
+const contentLocale = post.fallback ? 'en' : locale
+---
+
+<a
+  href={localePath(locale, `blog/${post.slug}`)}
+  class="group flex h-full flex-col gap-3 rounded-xl border bg-card p-5 text-card-foreground outline-none transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50"
+>
+  <div lang={contentLocale} dir={localeMeta[contentLocale].dir} class="flex flex-1 flex-col gap-3">
+    {
+      tags.length > 0 && (
+        <ul class="flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <li>
+              <Badge variant="secondary">{tag}</Badge>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <h2 class="text-lg font-semibold tracking-tight text-balance group-hover:underline">{title}</h2>
+    <p class="text-sm text-pretty text-muted-foreground">{description}</p>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    <time datetime={pubDate.toISOString()}>{formatDate(pubDate, locale)}</time>
+    <span aria-hidden="true"> · </span>{`${post.readingMinutes} ${t.minRead}`}
+  </p>
+</a>

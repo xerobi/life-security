@@ -1,0 +1,12 @@
+---
+import { locales, type Locale } from '@/i18n/ui'
+import BlogIndex from '@/components/blog/BlogIndex.astro'
+
+export function getStaticPaths() {
+  return locales.filter((l) => l !== 'en').map((locale) => ({ params: { locale }, props: { locale } }))
+}
+
+const { locale } = Astro.props as { locale: Locale }
+---
+
+<BlogIndex locale={locale} />
