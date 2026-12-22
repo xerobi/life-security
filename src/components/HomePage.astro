@@ -14,7 +14,7 @@ const docs = await getDocs(locale)
 ---
 
 <Layout locale={locale} title={t.home.title} description={t.home.description}>
-  <main id="main" transition:name="docs-content" transition:animate="initial">
+  <main id="main">
     <HeroSection locale={locale} startPath={docs[0]?.path} />
     <TopicsSection locale={locale} />
     <InsightsSection locale={locale} />
