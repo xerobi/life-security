@@ -1,41 +1,33 @@
 ---
-import { ArrowRightIcon } from '@phosphor-icons/react'
 import { getStrings, localePath, type Locale } from '@/i18n/ui'
+import { getSectionLinks } from '@/lib/docs'
 import { topics } from './data'
+import Art from './Art.astro'
 
-interface Props {
-  locale: Locale
-}
-
+interface Props { locale: Locale }
 const { locale } = Astro.props
 const t = getStrings(locale).landing.topics
+const links = await getSectionLinks(locale)
 ---
 
 <section aria-labelledby="topics-heading" class="container px-4 py-12 sm:px-6 lg:px-8">
-  <div class="mb-8 flex items-baseline justify-between gap-4">
-    <h2 id="topics-heading" class="text-2xl font-semibold tracking-tight">{t.heading}</h2>
-    <a href={localePath(locale, topics[0].path)} class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-      {t.viewAll}
-      <ArrowRightIcon className="size-3.5 rtl:rotate-180" aria-hidden="true" />
-    </a>
-  </div>
-
-  <ul class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-6">
-    {
-      topics.map((topic, i) => (
-        <li class="flex flex-col items-start gap-2">
-          <topic.icon className="size-7" aria-hidden="true" />
-          <h3 class="mt-2 text-sm font-medium">{t.items[i].title}</h3>
-          <p class="text-sm text-pretty text-muted-foreground">{t.items[i].description}</p>
-          <a
-            href={localePath(locale, topic.path)}
-            class="mt-1 inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            {t.learnMore}
-            <ArrowRightIcon className="size-3 rtl:rotate-180" aria-hidden="true" />
-          </a>
-        </li>
-      ))
-    }
+  <h2 id="topics-heading" class="mb-6 text-2xl font-semibold tracking-tight">{t.heading}</h2>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {topics.map((topic, i) => (
+      <li>
+        <a href={localePath(locale, topic.path)} class="group flex h-full flex-col overflow-hidden rounded-xl border outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50">
+          <Art name={topic.path} class="h-36 w-full bg-muted/50 px-3 py-3 text-muted-foreground" />
+          <span class="flex flex-col gap-1 p-5">
+            <span class="flex items-center gap-2 font-semibold group-hover:underline">
+              <topic.icon className="size-5 shrink-0" aria-hidden="true" />
+              {links.find((l) => l.section === topic.path)?.label}
+            </span>
+            {(topic.text !== undefined || locale === 'en') && (
+              <span class="text-sm text-pretty text-muted-foreground">{locale === 'en' ? t.items[i].description : t.items[topic.text!].description}</span>
+            )}
+          </span>
+        </a>
+      </li>
+    ))}
   </ul>
 </section>

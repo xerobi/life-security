@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
+import { satteri } from '@astrojs/markdown-satteri'
+import { wikiReferences } from './src/lib/wiki-references.mjs'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
@@ -45,6 +47,8 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   output: "static",
+  // Turns `[1]` into a citation linked to the numbered "References" list. Applies to .md and .mdx.
+  markdown: { processor: satteri({ hastPlugins: [wikiReferences] }) },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   vite: { plugins: [tailwindcss()] },
 })

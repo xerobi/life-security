@@ -348,3 +348,10 @@ html {
     font-weight: 500;
   }
 }
+/* Wiki-style citations (see src/lib/wiki-references.mjs) */
+.prose sup.cite { line-height: 0; white-space: nowrap; scroll-margin-top: 7rem; }
+.prose sup.cite a { text-decoration: none; font-weight: 500; padding-inline: 0.05em; }
+.prose sup.cite a:hover { text-decoration: underline; }
+.prose li[id^='ref-'] { scroll-margin-top: 7rem; overflow-wrap: anywhere; }
+.prose .cite-back a { text-decoration: none; font-size: 0.8em; font-weight: 600; margin-inline-end: 0.2em; }
+.prose sup.cite:target, .prose li[id^='ref-']:target { background: color-mix(in oklab, var(--primary) 18%, transparent); border-radius: 0.25rem; }

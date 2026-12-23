@@ -5,6 +5,7 @@
     "": {
       "name": "secure-life-2",
       "dependencies": {
+        "@astrojs/markdown-satteri": "0.5.1",
         "@astrojs/mdx": "8.2.1",
         "@astrojs/react": "7.1.11",
         "@astrojs/sitemap": "3.7.8",

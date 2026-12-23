@@ -56,3 +56,17 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 8. Portuguese – ~234 to 252 million total speakers
 9. Russian – ~258 million total speakers
 10. Urdu / Indonesian – ~170 to 200 million+ total speakers
+## Citations
+
+Write `[1]`, `[1, 2]` or `[3-5]` in the text, and end the page with a numbered list:
+
+```md
+The free Pro Git book is the best companion [1].
+
+## References
+
+1. Chacon, Scott and Straub, Ben. _Pro Git_, 2nd edition. Apress, 2014. https://git-scm.com/book/en/v2
+```
+
+Each citation links to its reference, and each reference links back (^ a b c). Brackets in code and links are
+left alone, as are numbers with no matching reference. In plain text, write code such as `arr[1]` in backticks.

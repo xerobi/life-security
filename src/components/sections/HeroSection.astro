@@ -1,36 +1,26 @@
 ---
-import { ArrowRightIcon, MountainsIcon } from '@phosphor-icons/react'
 import { getStrings, localePath, type Locale } from '@/i18n/ui'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import Art from './Art.astro'
 
-interface Props {
-  locale: Locale
-  /** Docs path of the first page, for the call to action. */
-  startPath?: string
-}
-
+interface Props { locale: Locale; startPath?: string }
 const { locale, startPath } = Astro.props
 const t = getStrings(locale).landing.hero
 ---
 
-<section class="container grid items-stretch gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-20">
-  <div class="flex flex-col items-start justify-center gap-5">
-    <p class="text-xs font-medium text-muted-foreground uppercase">{t.eyebrow}</p>
-    <h1 class="max-w-xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{t.title}</h1>
-    <p class="max-w-lg text-pretty text-muted-foreground">{t.description}</p>
-    {
-      startPath && (
-        <a href={localePath(locale, startPath)} class={cn(buttonVariants({ size: 'lg' }), 'mt-2 h-11 px-5 text-base')}>
-          {t.cta}
-          <ArrowRightIcon className="rtl:rotate-180" aria-hidden="true" />
-        </a>
-      )
-    }
+<section class="container grid items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[7fr_5fr] lg:gap-12 lg:px-8 lg:py-20">
+  <div class="flex flex-col items-start gap-5">
+    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{t.title}</h1>
+    <p class="max-w-xl text-lg text-pretty text-muted-foreground">{t.description}</p>
+    <div class="mt-2 flex flex-wrap gap-3">
+      {startPath && (
+        <a href={localePath(locale, startPath)} class={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5 text-base')}>{t.cta}</a>
+      )}
+      <a href={localePath(locale, 'emergency-survival')} class={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-5 text-base')}>
+        {locale === 'bn' ? 'জরুরি সহায়তা' : 'Emergency help'}
+      </a>
+    </div>
   </div>
-
-  <div class="relative flex min-h-64 items-center justify-center overflow-hidden rounded-xl bg-muted lg:min-h-96">
-    <MountainsIcon className="size-24 text-muted-foreground/40" weight="thin" aria-hidden="true" />
-    <p class="absolute end-4 top-4 max-w-40 text-sm text-muted-foreground">{t.tagline}</p>
-  </div>
+  <Art name="life" class="aspect-[4/3] w-full text-foreground" />
 </section>

@@ -1,0 +1,82 @@
+---
+/** One abstract drawing per subject, in theme colours. Decorative only. */
+interface Props { name: string; class?: string }
+const { name, class: className } = Astro.props
+const hero = name === 'life'
+const P = 'var(--primary)'
+---
+
+<svg class={className} viewBox={hero ? '0 0 400 300' : '0 0 320 120'} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  {hero && (
+    <Fragment>
+      {/* One shelter over people, animals and plants, on shared ground */}
+      <path d="M40 250C40 120 112 40 200 40s160 80 160 210" style={`stroke:${P}`} stroke-width="5" />
+      <path d="M68 250C68 140 128 68 200 68s132 72 132 182" opacity=".25" />
+      <path d="M20 250h360" />
+      {/* adult and child */}
+      <circle cx="172" cy="136" r="17" fill="currentColor" /><path d="M144 250v-55c0-38 56-38 56 0v55" />
+      <circle cx="222" cy="182" r="12" fill="currentColor" /><path d="M204 250v-32c0-24 36-24 36 0v32" />
+      {/* dog */}
+      <g transform="translate(-9 0)">
+      <path d="M128 250v-44l16-4c4-1 5-9-1-11l-13-4c-3-10-19-10-21 1v18c-18 8-25 25-22 44zM112 250v-20c0-10 7-17 16-19M87 246c-16 0-22-12-17-24" /><path d="M110 188c-10 1-10 20-1 22" fill="currentColor" /><circle cx="124" cy="191" r="2.5" fill="currentColor" stroke="none" />
+      </g>
+      {/* plant */}
+      <path d="M288 250v-70" /><path style={`fill:${P};stroke:${P}`} d="M288 204c-30 2-40-18-40-32 26-2 40 10 40 32zM288 182c28 0 38-20 38-36-26 0-40 14-38 36z" />
+      {/* bird */}
+      <path d="M248 108q10-12 20 0q10-12 20 0" />
+    </Fragment>
+  )}
+  {name === 'emergency-survival' && (
+    <Fragment>
+      {/* heartbeat ending in a rescue flare */}
+      <path d="M16 72h64l12-22 18 54 20-82 18 66 10-16h62" style={`stroke:${P}`} stroke-width="4" />
+      <circle cx="262" cy="72" r="7" fill="currentColor" />
+      <path d="M262 50V30M242 56l-14-14M282 56l14-14M240 72h-12M284 72h18" />
+      <path d="M16 106h288" opacity=".3" />
+    </Fragment>
+  )}
+  {name === 'personal-safety' && (
+    <Fragment>
+      {/* a safe way home: path, lit street lamps, house */}
+      <path d="M24 104C90 104 84 70 150 70s70 24 108 24" stroke-dasharray="2 10" stroke-width="4" />
+      <circle cx="42" cy="66" r="9" fill="currentColor" /><path d="M28 100V92c0-19 28-19 28 0v8" />
+      <path d="M112 104V34h18M214 112V42h-18" opacity=".6" /><circle cx="134" cy="38" r="6" style={`fill:${P};stroke:none`} /><circle cx="192" cy="46" r="6" style={`fill:${P};stroke:none`} />
+      <path d="M244 96V60l30-28 30 28v36z" style={`stroke:${P}`} stroke-width="3" /><path d="M266 96V74h16v22" />
+    </Fragment>
+  )}
+  {name === 'health-environment' && (
+    <Fragment>
+      {/* sun, leaf and clean water */}
+      <circle cx="64" cy="42" r="18" /><path d="M64 12V6M64 78v-6M34 42h-6M100 42h-6M43 21l-4-4M89 67l-4-4M85 21l4-4M39 67l4-4" />
+      <path d="M150 84C146 40 180 16 230 16c4 46-30 74-80 68zM142 96l58-52M172 70l-2-24M184 60l24-2" style={`stroke:${P}`} stroke-width="3" />
+      <path d="M248 44c14 20 22 30 22 42a22 22 0 0 1-44 0c0-12 8-22 22-42z" />
+      <path d="M20 108q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0" opacity=".5" />
+    </Fragment>
+  )}
+  {name === 'money-identity' && (
+    <Fragment>
+      {/* fingerprint and coins */}
+      <path d="M46 92c-8-40 12-72 46-72s52 30 44 76M60 102c-10-34 2-66 32-66s38 30 28 70M76 108c-8-30-4-56 16-56s22 26 12 56M92 68c6 14 4 28-2 42" style={`stroke:${P}`} stroke-width="3" />
+      {[0, 1, 2].map((s) => Array.from({ length: s * 2 + 2 }, (_, i) => <ellipse cx={180 + s * 48} cy={102 - i * 11} rx="20" ry="6" />))}
+    </Fragment>
+  )}
+  {name === 'digital' && (
+    <Fragment>
+      {/* devices on a network, joined through a lock */}
+      <path d="M78 36h40l22 20M78 90h40l22-16M242 34h-40l-22 22M242 92h-40l-22-18" opacity=".55" />
+      <rect x="26" y="20" width="52" height="34" rx="4" /><path d="M18 62h68" /><rect x="48" y="72" width="24" height="40" rx="5" />
+      <rect x="242" y="16" width="46" height="36" rx="4" /><path d="M250 92a20 20 0 0 1 40 0M258 92a12 12 0 0 1 24 0" /><circle cx="270" cy="96" r="3" fill="currentColor" />
+      <path d="M145 52V40a15 15 0 0 1 30 0v12" style={`stroke:${P}`} stroke-width="4" /><rect x="136" y="52" width="48" height="40" rx="7" style={`fill:${P};stroke:${P}`} />
+    </Fragment>
+  )}
+  {name === 'ai-safety' && (
+    <Fragment>
+      {/* a network held inside a boundary, checked by a person */}
+      <rect x="20" y="10" width="200" height="100" rx="18" stroke-dasharray="8 8" style={`stroke:${P}`} />
+      {[30, 60, 90].map((a) => [42, 78].map((b) => <path d={`M52 ${a}L112 ${b}L172 ${a}`} opacity=".3" />))}
+      {[30, 60, 90].map((y) => <Fragment><circle cx="52" cy={y} r="6" fill="currentColor" /><circle cx="172" cy={y} r="6" fill="currentColor" /></Fragment>)}
+      <circle cx="112" cy="42" r="8" style={`fill:${P};stroke:none`} /><circle cx="112" cy="78" r="8" style={`fill:${P};stroke:none`} />
+      <path d="M220 60h28" /><circle cx="274" cy="42" r="12" /><path d="M254 98V88c0-27 40-27 40 0v10" />
+    </Fragment>
+  )}
+</svg>

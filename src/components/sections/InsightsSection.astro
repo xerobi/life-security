@@ -1,49 +1,26 @@
 ---
-import { ArrowRightIcon } from '@phosphor-icons/react'
 import { getStrings, localePath, type Locale } from '@/i18n/ui'
-import { insights } from './data'
+import { getDoc } from '@/lib/docs'
+import { essentials } from './data'
 
-interface Props {
-  locale: Locale
-}
-
+interface Props { locale: Locale }
 const { locale } = Astro.props
 const t = getStrings(locale).landing.insights
-const formatDate = (d: string) => new Date(d).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+const docs = (await Promise.all(essentials.map((p) => getDoc(locale, p)))).filter((d) => d !== undefined)
 ---
 
-<section aria-labelledby="insights-heading" class="bg-muted/50 py-12">
+<section aria-labelledby="essentials-heading" class="bg-muted/50 py-12">
   <div class="container px-4 sm:px-6 lg:px-8">
-    <div class="mb-8 flex items-end justify-between gap-4">
-      <div>
-        <p class="text-xs font-medium tracking-widest text-muted-foreground uppercase">{t.eyebrow}</p>
-        <h2 id="insights-heading" class="mt-1 text-2xl font-semibold tracking-tight">{t.heading}</h2>
-      </div>
-      <a href={localePath(locale, 'resources')} class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        {t.viewAll}
-        <ArrowRightIcon className="size-3.5 rtl:rotate-180" aria-hidden="true" />
-      </a>
-    </div>
-
-    <ul class="grid gap-6 md:grid-cols-3">
-      {
-        insights.map((item, i) => (
-          <li>
-            <a href={localePath(locale, item.path)} class="group flex h-full flex-col gap-3 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-              <div class="flex aspect-[5/3] items-center justify-center rounded-lg bg-muted">
-                <item.icon className="size-12 text-muted-foreground/40" weight="thin" aria-hidden="true" />
-              </div>
-              <p class="mt-2 text-xs font-medium tracking-widest text-muted-foreground uppercase">{t.items[i].category}</p>
-              <h3 class="text-lg font-semibold tracking-tight text-balance group-hover:underline">{t.items[i].title}</h3>
-              <p class="text-sm text-pretty text-muted-foreground">{t.items[i].description}</p>
-              <div class="mt-auto flex items-center justify-between pt-2 text-xs text-muted-foreground">
-                <span>{formatDate(item.date)}</span>
-                <ArrowRightIcon className="size-3.5 rtl:rotate-180" aria-hidden="true" />
-              </div>
-            </a>
-          </li>
-        ))
-      }
+    <h2 id="essentials-heading" class="mb-6 text-2xl font-semibold tracking-tight">{locale === 'en' || locale === 'bn' ? (locale === 'bn' ? 'আগে জেনে রাখুন' : 'Know these first') : t.heading}</h2>
+    <ul class="grid gap-x-10 md:grid-cols-2">
+      {docs.map((doc) => (
+        <li class="border-t py-4">
+          <a href={localePath(locale, doc.path)} class="group block rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <h3 class="font-semibold group-hover:underline">{doc.entry.data.title}</h3>
+            <p class="text-sm text-muted-foreground">{doc.sectionLabel}</p>
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
