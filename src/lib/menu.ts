@@ -91,6 +91,11 @@ export const menu: MenuItem[] = [
         ],
     },
     {
+        title: "AI Safety",
+        slug: "ai-safety",
+        icon: "shield-check",
+    },
+    {
         title: "Personal Safety",
         slug: "personal-safety",
         icon: "shield",
