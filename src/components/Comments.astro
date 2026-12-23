@@ -1,0 +1,75 @@
+---
+import { giscus } from '@/giscus.config'
+import type { Locale } from '@/i18n/ui'
+
+interface Props { locale: Locale; term: string }
+const { locale, term } = Astro.props
+
+const text = {
+  en: ['Comments and reactions', 'Show comments', 'Comments are hosted by GitHub through Giscus. Loading them connects you to giscus.app. Posting needs a GitHub account.'],
+  bn: ['মন্তব্য ও প্রতিক্রিয়া', 'মন্তব্য দেখুন', 'মন্তব্যগুলো Giscus-এর মাধ্যমে GitHub-এ থাকে। দেখলে giscus.app-এ সংযোগ হবে। লিখতে GitHub অ্যাকাউন্ট লাগবে।'],
+}
+const [title, button, note] = locale === 'bn' ? text.bn : text.en
+const lang = ['ar', 'es', 'fr', 'id', 'ru', 'pt'].includes(locale) ? locale : locale === 'zh-Hans' ? 'zh-CN' : 'en'
+---
+
+{giscus.repoId && giscus.categoryId && (
+  <section class="mt-12 max-w-3xl border-t pt-6" aria-labelledby="comments-title">
+    <h2 id="comments-title" class="text-xl font-semibold">{title}</h2>
+    <div
+      data-giscus
+      data-repo={giscus.repo}
+      data-repo-id={giscus.repoId}
+      data-category={giscus.category}
+      data-category-id={giscus.categoryId}
+      data-term={term}
+      data-lang={lang}
+    >
+      <p class="mt-2 text-sm text-muted-foreground">{note}</p>
+      <button type="button" class="mt-3 rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">{button}</button>
+    </div>
+  </section>
+)}
+
+<script>
+  const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+
+  function load(box: HTMLElement) {
+    const script = document.createElement('script')
+    const attrs = {
+      ...box.dataset,
+      mapping: 'specific',
+      strict: '1',
+      reactionsEnabled: '1',
+      emitMetadata: '0',
+      inputPosition: 'top',
+      theme: theme(),
+    }
+    for (const [key, value] of Object.entries(attrs)) {
+      if (key === 'giscus') continue
+      script.setAttribute(`data-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`, value ?? '')
+    }
+    script.src = 'https://giscus.app/client.js'
+    script.crossOrigin = 'anonymous'
+    script.async = true
+    box.replaceChildren(script)
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector<HTMLElement>('[data-giscus]')
+    box?.querySelector('button')?.addEventListener('click', () => load(box), { once: true })
+  })
+
+  // Keep the comment frame in step with the site theme, including after view transitions.
+  let last = theme()
+  const sync = () => {
+    if (theme() === last) return
+    last = theme()
+    document
+      .querySelector<HTMLIFrameElement>('iframe.giscus-frame')
+      ?.contentWindow?.postMessage({ giscus: { setConfig: { theme: last } } }, 'https://giscus.app')
+  }
+  const watch = () => new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ['class'] })
+  watch()
+  document.addEventListener('astro:after-swap', () => { watch(); sync() })
+</script>

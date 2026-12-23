@@ -10,10 +10,9 @@ import {
   type Locale,
 } from "@/i18n/ui";
 import {
-  getDocs,
   getNavGroups,
-  getSearchIndex,
   getSectionLinks,
+  getDocs,
 } from "@/lib/docs";
 import {
   jsonLd,
@@ -29,6 +28,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LinkPreview } from "@/components/LinkPreview";
 import { MobileNav } from "@/components/MobileNav";
 import { SearchDialog } from "@/components/SearchDialog";
+import { hotTopics, searchHints } from "@/search.config";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PrimaryNav } from "@/components/PrimaryNav";
 import { Icon } from "@/components/icons";
@@ -71,10 +71,15 @@ const {
 const t = getStrings(locale);
 const { dir } = localeMeta[locale];
 
-const [groups, sectionLinks, searchIndex] = await Promise.all([
+const docs = await getDocs(locale);
+const popular = hotTopics.flatMap((p) => {
+  const d = docs.find((doc) => doc.path === p);
+  return d ? [{ href: localePath(locale, p), title: d.entry.data.title, section: d.sectionLabel }] : [];
+});
+
+const [groups, sectionLinks] = await Promise.all([
   getNavGroups(locale, path),
   getSectionLinks(locale),
-  getSearchIndex(locale),
 ]);
 
 const links = [
@@ -322,8 +327,9 @@ const ld = jsonLd({
         <div class="ms-auto flex items-center">
           <SearchDialog
             client:idle
-            index={searchIndex}
             dir={dir}
+            popular={popular}
+            hints={searchHints(locale)}
             labels={{
               search: t.search,
               title: t.searchTitle,

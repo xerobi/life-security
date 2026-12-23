@@ -20,6 +20,8 @@ import { TableOfContents } from "@/components/TableOfContents";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import Sponsor from "@/components/Sponsor.astro";
+import Comments from "@/components/Comments.astro";
+import { gitDate } from "@/lib/git-dates.mjs";
 
 interface Props {
   locale: Locale;
@@ -45,11 +47,12 @@ const crumbs = [
   ...ancestors,
   { label: data.title },
 ];
-const updated = data.updatedDate
+const modified = gitDate(doc.entry.filePath) ?? data.updatedDate;
+const updated = modified
   ? new Intl.DateTimeFormat(locale, {
       dateStyle: "long",
       timeZone: "UTC",
-    }).format(data.updatedDate)
+    }).format(modified)
   : null;
 ---
 
@@ -61,7 +64,7 @@ const updated = data.updatedDate
   section={doc.section}
   type="article"
   published={data.pubDate}
-  modified={data.updatedDate}
+  modified={modified}
   breadcrumbs={crumbs.map((c) => ({
     name: c.label,
     url: new URL(
@@ -98,6 +101,7 @@ const updated = data.updatedDate
     >
       <DocsBreadcrumb crumbs={crumbs} label={t.breadcrumb} />
 
+      <div data-pagefind-body data-pagefind-meta={`section:${doc.sectionLabel}`}>
       <h1
         lang={contentLocale}
         dir={localeMeta[contentLocale].dir}
@@ -107,16 +111,16 @@ const updated = data.updatedDate
       </h1>
       {
         updated && (
-          <p class="mt-2 text-sm text-muted-foreground">
+          <p class="mt-2 text-sm text-muted-foreground" data-pagefind-ignore>
             {t.lastUpdated}:{" "}
-            <time datetime={data.updatedDate?.toISOString()}>{updated}</time>
+            <time datetime={modified?.toISOString()}>{updated}</time>
           </p>
         )
       }
 
       {
         doc.fallback && (
-          <Alert className="mt-6">
+          <Alert className="mt-6" data-pagefind-ignore>
             <AlertDescription>{t.fallbackNotice}</AlertDescription>
           </Alert>
         )
@@ -145,6 +149,10 @@ const updated = data.updatedDate
           </section>
         )
       }
+
+      </div>
+
+      <Comments locale={locale} term={doc.path} />
 
       <PageNav prev={prev} next={next} labels={t.pager} />
     </main>

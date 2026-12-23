@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { readBlogPages, readContentPages } from './sitemap-pages.mjs'
 
-const locales = ['en', 'bn', 'hi', 'ar']
+const locales = ['en', 'bn', 'ar', 'hi', 'zh-Hans', 'es', 'fr', 'ru', 'pt', 'ur', 'id']
 const defaultLocale = 'en'
 
 // The public URL of the deployed site.

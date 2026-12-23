@@ -9,6 +9,8 @@ import H3 from '@/components/heading/H3.astro'
 import H4 from '@/components/heading/H4.astro'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
+import Comments from '@/components/Comments.astro'
+import { gitDate } from '@/lib/git-dates.mjs'
 import { ArrowLeftIcon } from '@phosphor-icons/react'
 
 interface Props {
@@ -18,7 +20,8 @@ interface Props {
 
 const { locale, post } = Astro.props
 const t = getStrings(locale)
-const { title, description, pubDate, updatedDate, author, tags } = post.entry.data
+const { title, description, pubDate, author, tags } = post.entry.data
+const updatedDate = gitDate(post.entry.filePath) ?? post.entry.data.updatedDate
 const { Content } = await render(post.entry)
 const contentLocale = post.fallback ? 'en' : locale
 const base = Astro.site ?? Astro.url
@@ -46,6 +49,7 @@ const base = Astro.site ?? Astro.url
       {t.blog.allPosts}
     </a>
 
+    <div data-pagefind-body data-pagefind-meta={`section:${t.blog.title}`}>
     <header lang={contentLocale} dir={localeMeta[contentLocale].dir} class="mt-6 flex flex-col items-start gap-3">
       {
         tags.length > 0 && (
@@ -87,5 +91,8 @@ const base = Astro.site ?? Astro.url
     >
       <Content components={{ a: MdxLink, h2: H2, h3: H3, h4: H4 }} />
     </article>
+    </div>
+
+    <Comments locale={locale} term={`blog/${post.slug}`} />
   </main>
 </Layout>
