@@ -20,6 +20,7 @@ import {
 import { cn } from 'cn'
 import type { NavGroup, NavNode } from '@/lib/docs'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { Ripple } from "@xerobi/ui/ripple"
 
 /** Map the `icon` value (page frontmatter or `meta.json`) to a Phosphor icon. Add more here as needed. */
 export const docIcons: Record<string, Icon> = {
@@ -73,7 +74,7 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
                   className={cn(row(touch), node.active && 'bg-sidebar-accent font-medium text-sidebar-primary hover:text-sidebar-primary')}
                 >
                   <NodeIcon name={node.icon} active={node.active} />
-                  <span className="min-w-0 flex-1">{node.title}</span>
+                  <span className="min-w-0 flex-1 line-clamp-1">{node.title}</span>
                 </a>
               </li>
             )
@@ -87,7 +88,7 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
                   className={row(touch)}
                 >
                   <NodeIcon name={node.icon} />
-                  <span className="min-w-0 flex-1">{node.title}</span>
+                  <span className="min-w-0 flex-1 line-clamp-1">{node.title}</span>
                   {node.external && <ArrowUpRightIcon className="size-3.5 shrink-0" aria-hidden />}
                 </a>
               </li>

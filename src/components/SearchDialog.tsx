@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { ArrowElbowDownLeftIcon, FileTextIcon, FireIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { DirectionProvider } from '@/components/ui/direction'
-import { Button } from '@/components/ui/button'
-import { Kbd } from '@/components/ui/kbd'
+import { DirectionProvider } from '@xerobi/ui/direction'
+import { Button } from '@xerobi/ui/button'
+import { Kbd } from '@xerobi/ui/kbd'
 import {
   CommandDialog,
   Command,
@@ -11,8 +11,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/components/ui/command'
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
+} from '@xerobi/ui/command'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@xerobi/ui/tooltip'
 
 type Result = { url: string; excerpt: string; meta: { title: string; section?: string } }
 

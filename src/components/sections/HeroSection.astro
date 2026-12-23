@@ -1,26 +1,42 @@
 ---
 import { getStrings, localePath, type Locale } from '@/i18n/ui'
-import { buttonVariants } from '@/components/ui/button'
+import { Button } from '@xerobi/ui/button'
 import { cn } from '@/lib/utils'
 import Art from './Art.astro'
 
-interface Props { locale: Locale; startPath?: string }
+interface Props {
+  locale: Locale
+  startPath?: string
+}
+
 const { locale, startPath } = Astro.props
 const t = getStrings(locale).landing.hero
 ---
 
 <section class="container grid items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[7fr_5fr] lg:gap-12 lg:px-8 lg:py-20">
   <div class="flex flex-col items-start gap-5">
-    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{t.title}</h1>
-    <p class="max-w-xl text-lg text-pretty text-muted-foreground">{t.description}</p>
+    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+      {t.title}
+    </h1>
+
+    <p class="max-w-xl text-lg text-pretty text-muted-foreground">
+      {t.description}
+    </p>
+
     <div class="mt-2 flex flex-wrap gap-3">
       {startPath && (
-        <a href={localePath(locale, startPath)} class={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5 text-base')}>{t.cta}</a>
+        <Button client:load size="lg" className="h-11 px-5 text-base">
+          <a href={localePath(locale, startPath)}>{t.cta}</a>
+        </Button>
       )}
-      <a href={localePath(locale, 'emergency-survival')} class={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-5 text-base')}>
-        {locale === 'bn' ? 'জরুরি সহায়তা' : 'Emergency help'}
-      </a>
+
+      <Button client:load size="lg" variant="outline" className="h-11 px-5 text-base">
+        <a href={localePath(locale, 'emergency-survival')}>
+          {locale === 'bn' ? 'জরুরি সহায়তা' : 'Emergency help'}
+        </a>
+      </Button>
     </div>
   </div>
-  <Art name="life" class="aspect-[4/3] w-full text-foreground" />
+
+  <Art name="life" class="aspect-4/3 w-full text-foreground" />
 </section>

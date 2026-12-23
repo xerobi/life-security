@@ -22,6 +22,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import Sponsor from "@/components/Sponsor.astro";
 import Comments from "@/components/Comments.astro";
 import { gitDate } from "@/lib/git-dates.mjs";
+import { ClockAfternoonIcon, ClockClockwiseIcon } from "@phosphor-icons/react";
 
 interface Props {
   locale: Locale;
@@ -111,8 +112,8 @@ const updated = modified
       </h1>
       {
         updated && (
-          <p class="mt-2 text-sm text-muted-foreground" data-pagefind-ignore>
-            {t.lastUpdated}:{" "}
+          <p class="mt-2 flex items-center text-sm text-muted-foreground" data-pagefind-ignore>
+            <ClockClockwiseIcon className="size-4 shrink-0 mr-2" />
             <time datetime={modified?.toISOString()}>{updated}</time>
           </p>
         )

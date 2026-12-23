@@ -3,7 +3,7 @@ import { CaretLeftIcon, CaretRightIcon, HouseIcon, ListIcon } from '@phosphor-ic
 import { cn } from 'cn'
 import type { NavGroup } from '@/lib/docs'
 import { DirectionProvider } from '@/components/ui/direction'
-import { Button } from '@/components/ui/button'
+import { Button } from '@xerobi/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { NavNodes, docIcons } from '@/components/DocsNav'
 import { Icon } from './icons'

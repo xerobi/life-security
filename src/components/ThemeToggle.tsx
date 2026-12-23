@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
-import { DirectionProvider } from '@/components/ui/direction'
-import { Button } from '@/components/ui/button'
+import { DirectionProvider } from '@xerobi/ui/direction'
+import { Button } from '@xerobi/ui/button'
 
 type Theme = 'light' | 'dark' | 'system'
 

@@ -1,7 +1,7 @@
 import { CheckIcon } from '@phosphor-icons/react'
-import { DirectionProvider } from '@/components/ui/direction'
-import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DirectionProvider } from '@xerobi/ui/direction'
+import { Button } from '@xerobi/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@xerobi/ui/dropdown-menu'
 import { Icon, type IconName } from './icons'
 import type { Locale } from '@/i18n/ui'
 
