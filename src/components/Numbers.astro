@@ -1,0 +1,16 @@
+---
+import { parts, words, type Country } from '@/lib/emergency'
+const { country, locale } = Astro.props as { country: Country; locale: string }
+const w = words(locale)
+const rows = [[w[1], country.police], [w[2], country.ambulance], [w[3], country.fire], [w[4], country.other]].filter((r): r is [string, string] => !!r[1])
+---
+<dl class="flex flex-wrap gap-x-8 gap-y-2">
+  {rows.map(([label, value]) => (
+    <div>
+      <dt class="text-sm text-muted-foreground">{label}</dt>
+      <dd class="flex flex-wrap gap-x-3 text-xl font-semibold" dir="ltr">
+        {parts(value).map((p) => (p.tel ? <a class="underline underline-offset-4" href={p.tel}>{p.text}</a> : <span class="text-base font-medium">{p.text}</span>))}
+      </dd>
+    </div>
+  ))}
+</dl>

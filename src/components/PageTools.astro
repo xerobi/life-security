@@ -1,84 +1,209 @@
+
 ---
 import { getDocs, type Doc } from '@/lib/docs'
 import { locales, localeMeta, localePath, type Locale } from '@/i18n/ui'
 import { BRANCH, REPO, contributors } from '@/lib/contributors.mjs'
 import links from '@/data/share-links.json'
+import ToolbarActions from './ToolbarActions'
 
-const { locale, doc } = Astro.props as { locale: Locale; doc: Doc }
+interface Props {
+  locale: Locale
+  doc: Doc
+}
+
+const { locale, doc } = Astro.props
+
 const file = doc.entry.filePath!.replace(/\\/g, '/')
 const authors = await contributors(file)
 const top = authors.slice(0, 3)
 const rest = authors.slice(3)
-const available = (await Promise.all(locales.map(async (l) => ((await getDocs(l)).some((d) => d.path === doc.path && !d.fallback) ? l : null)))).filter((l): l is Locale => !!l)
-const code = Object.entries(links).find(([, p]) => p === doc.path)?.[0]
-const share = code && new URL(localePath(doc.fallback ? 'en' : locale, `share/${code}`).replace(/\/$/, ''), Astro.site).href
+
+const available = (
+  await Promise.all(
+    locales.map(async (l) =>
+      (await getDocs(l)).some(
+        (d) => d.path === doc.path && !d.fallback,
+      )
+        ? l
+        : null,
+    ),
+  )
+).filter((l): l is Locale => !!l)
+
+const code = Object.entries(links).find(
+  ([, p]) => p === doc.path,
+)?.[0]
+
+const share =
+  code &&
+  new URL(
+    localePath(
+      doc.fallback ? 'en' : locale,
+      `share/${code}`,
+    ).replace(/\/$/, ''),
+    'https://lifesecurity.org',
+  ).href
+
 const words: Partial<Record<Locale, [string, string, string]>> = {
-  en: ['Share', 'Edit on GitHub', 'Link copied'], bn: ['শেয়ার', 'GitHub-এ সম্পাদনা', 'লিংক কপি হয়েছে'],
-  'zh-Hans': ['分享', '在 GitHub 上编辑', '链接已复制'], hi: ['साझा करें', 'GitHub पर संपादित करें', 'लिंक कॉपी हुआ'],
-  es: ['Compartir', 'Editar en GitHub', 'Enlace copiado'], ar: ['مشاركة', 'تعديل على GitHub', 'تم نسخ الرابط'],
-  fr: ['Partager', 'Modifier sur GitHub', 'Lien copié'], ru: ['Поделиться', 'Править на GitHub', 'Ссылка скопирована'],
-  pt: ['Compartilhar', 'Editar no GitHub', 'Link copiado'], ur: ['شیئر کریں', 'GitHub پر ترمیم', 'لنک کاپی ہو گیا'],
+  en: ['Share', 'Edit on GitHub', 'Link copied'],
+  bn: ['শেয়ার', 'GitHub-এ সম্পাদনা', 'লিংক কপি হয়েছে'],
+  'zh-Hans': ['分享', '在 GitHub 上编辑', '链接已复制'],
+  hi: ['साझा करें', 'GitHub पर संपादित करें', 'लिंक कॉपी हुआ'],
+  es: ['Compartir', 'Editar en GitHub', 'Enlace copiado'],
+  ar: ['مشاركة', 'تعديل على GitHub', 'تم نسخ الرابط'],
+  fr: ['Partager', 'Modifier sur GitHub', 'Lien copié'],
+  ru: ['Поделиться', 'Править на GitHub', 'Ссылка скопирована'],
+  pt: ['Compartilhar', 'Editar no GitHub', 'Link copiado'],
+  ur: ['شیئر کریں', 'GitHub پر ترمیم', 'لنک کاپی ہو گیا'],
   id: ['Bagikan', 'Edit di GitHub', 'Tautan disalin'],
 }
+
 const [shareText, editText, copiedText] = words[locale] ?? words.en!
-// "A, B, and C" in the page's language. With more authors, the +N popover is the last item.
-const names = [...top.map((a) => a.name), ...(rest.length ? [`+${rest.length}`] : [])]
+
+const names = [
+  ...top.map((a) => a.name),
+  ...(rest.length ? [`+${rest.length}`] : []),
+]
+
 let index = 0
-const parts = new Intl.ListFormat(locale, { type: 'conjunction' }).formatToParts(names).map((p) => ({ ...p, i: p.type === 'element' ? index++ : -1 }))
-const btn = 'cursor-pointer list-none rounded-md border px-3 py-1.5 hover:bg-muted'
-const menu = 'absolute top-full z-20 mt-1 max-h-72 w-52 overflow-y-auto rounded-md border bg-popover p-1 shadow-md'
-const item = 'flex items-center gap-2 rounded px-2 py-1.5 hover:bg-muted'
-const face = 'size-7 rounded-full border-2 border-background bg-muted'
+
+const parts = new Intl.ListFormat(locale, {
+  type: 'conjunction',
+})
+  .formatToParts(names)
+  .map((p) => ({
+    ...p,
+    i: p.type === 'element' ? index++ : -1,
+  }))
+
+const menu =
+  'absolute top-full z-20 mt-1 max-h-72 w-52 overflow-y-auto rounded-md border bg-popover p-1 shadow-md'
+
+const item =
+  'flex items-center gap-2 rounded px-2 py-1.5 hover:bg-muted'
+
+const face =
+  'size-7 rounded-full border-2 border-background bg-muted'
+
+const languages = available.map((l) => ({
+  code: l,
+  label: localeMeta[l].label,
+  href: localePath(l, doc.path),
+  current: l === locale,
+}))
+
+const languageLabel =
+  localeMeta[doc.fallback ? 'en' : locale].label
+
+const editUrl =
+  `https://github.com/${REPO}/edit/${BRANCH}/${encodeURI(file)}`
 ---
-<div class="mt-3 flex flex-wrap items-center gap-2 text-sm" data-pagefind-ignore>
+
+<div
+  class="mt-3 flex flex-wrap items-center gap-2 text-sm"
+  data-pagefind-ignore
+>
   {top.length > 0 && (
     <div class="me-auto flex flex-wrap items-center gap-1">
       <div class="flex -space-x-2">
         {top.map((a) => (
-          <a href={a.url} title={a.name} aria-label={a.name} target="_blank" rel="noopener">
-            {a.avatar ? <img src={a.avatar} alt="" width="28" height="28" loading="lazy" class={face} /> : <span class={`${face} grid place-items-center text-xs font-medium`}>{[...a.name][0]}</span>}
+          <a
+            href={a.url}
+            title={a.name}
+            aria-label={a.name}
+            target="_blank"
+            rel="noopener"
+          >
+            {a.avatar ? (
+              <img
+                src={a.avatar}
+                alt=""
+                width="28"
+                height="28"
+                loading="lazy"
+                class={face}
+              />
+            ) : (
+              <span
+                class={`${face} grid place-items-center text-xs font-medium`}
+              >
+                {[...a.name][0]}
+              </span>
+            )}
           </a>
         ))}
       </div>
+
       <span class="ms-1">
-        {parts.map((p) => p.i < 0 ? p.value : p.i < top.length ? (
-          <a class="font-medium hover:underline" href={top[p.i].url} target="_blank" rel="noopener"><bdi>{top[p.i].name}</bdi></a>
-        ) : (
-          <details class="relative inline-block" data-menu>
-            <summary class="cursor-pointer list-none font-medium underline underline-offset-4">{p.value}</summary>
-            <ul class={`${menu} start-0`}>
-              {rest.map((a) => <li><a class={item} href={a.url} target="_blank" rel="noopener">{a.avatar && <img src={a.avatar} alt="" loading="lazy" class={face} />}{a.name}</a></li>)}
-            </ul>
-          </details>
-        ))}
+        {parts.map((p) =>
+          p.i < 0 ? (
+            p.value
+          ) : p.i < top.length ? (
+            <a
+              class="font-medium hover:underline"
+              href={top[p.i].url}
+              target="_blank"
+              rel="noopener"
+            >
+              <bdi>{top[p.i].name}</bdi>
+            </a>
+          ) : (
+            <details class="relative inline-block" data-menu>
+              <summary class="cursor-pointer list-none font-medium underline underline-offset-4">
+                {p.value}
+              </summary>
+
+              <ul class={`${menu} start-0`}>
+                {rest.map((a) => (
+                  <li>
+                    <a
+                      class={item}
+                      href={a.url}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {a.avatar && (
+                        <img
+                          src={a.avatar}
+                          alt=""
+                          loading="lazy"
+                          class={face}
+                        />
+                      )}
+                      {a.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ),
+        )}
       </span>
     </div>
   )}
-  {available.length > 1 && (
-    <details class="relative" data-menu>
-      <summary class={btn}>🌐 {localeMeta[doc.fallback ? 'en' : locale].label} ({available.length})</summary>
-      <ul class={`${menu} start-0`}>
-        {available.map((l) => <li><a class={item} href={localePath(l, doc.path)} lang={l} hreflang={l} aria-current={l === locale ? 'page' : undefined}>{localeMeta[l].label}</a></li>)}
-      </ul>
-    </details>
-  )}
-  {share && <button type="button" class={btn} data-share={share} data-copied={copiedText}>{shareText}</button>}
-  <a class={btn} href={`https://github.com/${REPO}/edit/${BRANCH}/${encodeURI(file)}`} target="_blank" rel="noopener">{editText}</a>
+
+  <ToolbarActions
+    client:load
+    share={share || undefined}
+    shareText={shareText}
+    copiedText={copiedText}
+    editText={editText}
+    editUrl={editUrl}
+    languages={languages}
+    languageLabel={languageLabel}
+  />
 </div>
 
 <script>
-  document.addEventListener('click', async (e) => {
+  document.addEventListener('click', (e) => {
     const target = e.target as Element
-    document.querySelectorAll('details[data-menu][open]').forEach((d) => { if (!d.contains(target)) d.removeAttribute('open') })
-    const button = target.closest<HTMLButtonElement>('[data-share]')
-    if (!button) return
-    const url = button.dataset.share + location.hash
-    try {
-      if (navigator.share) return await navigator.share({ title: document.title, url })
-      await navigator.clipboard.writeText(url)
-      const label = button.textContent
-      button.textContent = button.dataset.copied!
-      setTimeout(() => (button.textContent = label), 2000)
-    } catch {}
+
+    document
+      .querySelectorAll('details[data-menu][open]')
+      .forEach((d) => {
+        if (!d.contains(target)) {
+          d.removeAttribute('open')
+        }
+      })
   })
 </script>

@@ -106,7 +106,7 @@ const fullTitle =
   path === "" ? `${t.siteName} — ${title}` : `${title} · ${t.siteName}`;
 
 // hreflang only for languages that really have this page (not English fallbacks), so alternates match the sitemap.
-const isDocPage = path !== "" && path !== "404";
+const isDocPage = path !== "" && path !== "404" && path !== "emergency-numbers";
 const translated =
   path === "404"
     ? []

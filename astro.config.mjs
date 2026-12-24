@@ -30,7 +30,7 @@ export default defineConfig({
         const segments = new URL(item.url).pathname.split('/').filter(Boolean)
         const locale = locales.includes(segments[0]) ? segments[0] : defaultLocale
         const path = (locales.includes(segments[0]) ? segments.slice(1) : segments).join('/')
-        if (path === '') return item // a locale's home page
+        if (path === '' || path === 'emergency-numbers') return item // a locale's home page
         if (path === '404') return undefined
         // Only list pages that really exist in that language. A page that merely falls back to the English
         // text would be duplicate content.

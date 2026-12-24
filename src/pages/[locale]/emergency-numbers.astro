@@ -1,0 +1,6 @@
+---
+import EmergencyPage from '@/components/EmergencyPage.astro'
+import { defaultLocale, locales } from '@/i18n/ui'
+export const getStaticPaths = () => locales.filter((l) => l !== defaultLocale).map((locale) => ({ params: { locale }, props: { locale } }))
+---
+<EmergencyPage locale={Astro.props.locale} />
