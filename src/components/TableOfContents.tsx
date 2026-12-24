@@ -1,8 +1,7 @@
 import * as React from 'react'
-import { CaretDownIcon } from '@phosphor-icons/react'
+import { ArrowUpIcon, ListBulletsIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import type { TocHeading } from '@/lib/docs'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 
 /** x position of the track line for each heading depth; h3 steps inward. */
 const lineX = (depth: number) => (depth >= 3 ? 9 : 1)
@@ -216,35 +215,21 @@ function useScrollProgress() {
   return progress
 }
 
-function ProgressRing({ value }: { value: number }) {
-  const r = 7
-  const c = 2 * Math.PI * r
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className="shrink-0 -rotate-90">
-      <circle cx="9" cy="9" r={r} stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
-      <circle
-        cx="9"
-        cy="9"
-        r={r}
-        stroke="var(--sidebar-primary)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeDasharray={c}
-        strokeDashoffset={c * (1 - value)}
-        style={{ transition: 'stroke-dashoffset 150ms linear' }}
-      />
-    </svg>
-  )
+const TOP_LABEL: Record<string, string> = {
+  en: 'Back to top', bn: 'উপরে যান', 'zh-Hans': '回到顶部', hi: 'ऊपर जाएँ', es: 'Volver arriba', ar: 'العودة إلى الأعلى',
+  fr: 'Haut de page', ru: 'Наверх', pt: 'Voltar ao topo', ur: 'اوپر جائیں', id: 'Kembali ke atas',
 }
+const FAB = 'grid size-11 cursor-pointer place-items-center rounded-full border bg-background text-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 
 interface Props {
   items: TocHeading[]
   title: string
-  /** `sidebar`: sticky desktop column. `bar`: Fumadocs-style sticky bar with a dropdown, for small screens. */
-  variant: 'sidebar' | 'bar'
+  /** `sidebar`: sticky desktop column. `fab`: floating contents and back-to-top buttons. */
+  variant: 'sidebar' | 'fab'
+  lang?: string
 }
 
-export function TableOfContents({ items, title, variant }: Props) {
+export function TableOfContents({ items, title, variant, lang = 'en' }: Props) {
   const { active, select } = useActiveHeading(items)
   const progress = useScrollProgress()
   const [open, setOpen] = React.useState(false)
@@ -265,33 +250,54 @@ export function TableOfContents({ items, title, variant }: Props) {
     }
   }, [open])
 
-  if (!items.length) return null
-
-  if (variant === 'bar') {
-    // Like Fumadocs: "On this page" until you scroll, then the heading you are reading.
-    const current = progress > 0.005 ? items.find((i) => i.slug === active)?.text : undefined
+  if (variant === 'fab') {
+    const topLabel = TOP_LABEL[lang] ?? TOP_LABEL.en
+    const toTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     return (
-      <div ref={rootRef} className="relative border-b bg-background/95 backdrop-blur">
-        <Collapsible open={open} onOpenChange={setOpen}>
-          <CollapsibleTrigger
-            render={
-              <button
-                type="button"
-                className="group/toc flex h-11 w-full items-center gap-3 px-4 text-sm text-muted-foreground outline-none focus-visible:bg-muted sm:px-6 data-[panel-open]:text-foreground"
-              />
-            }
-          >
-            <ProgressRing value={progress} />
-            <span className={cn('min-w-0 flex-1 truncate text-start', current && 'font-medium text-foreground')}>{current ?? title}</span>
-            <CaretDownIcon className="size-4 shrink-0 transition-transform group-data-[panel-open]/toc:rotate-180 motion-reduce:transition-none" aria-hidden />
-          </CollapsibleTrigger>
-          <CollapsibleContent className="absolute inset-x-0 top-full z-10 max-h-[min(55dvh,26rem)] overflow-y-auto overscroll-contain border-b bg-background px-5 pt-1 pb-3 shadow-lg sm:px-7">
-            <TocList items={items} active={active} onSelect={select} onNavigate={() => setOpen(false)} />
-          </CollapsibleContent>
-        </Collapsible>
+      <>
+      {/* Desktop: reading progress along the top edge. */}
+      <div aria-hidden className="pointer-events-none fixed start-0 top-0 z-50 hidden h-0.5 bg-sidebar-primary lg:block" style={{ width: `${progress * 100}%` }} />
+      <div ref={rootRef} data-pagefind-ignore className="fixed end-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex flex-col items-end gap-3 lg:bottom-6">
+        {items.length > 0 && (
+          <div className="relative xl:hidden">
+            {open && (
+              <nav aria-label={title} className="absolute end-0 bottom-full mb-2 max-h-[60dvh] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-2xl border bg-popover p-2 shadow-xl">
+                <ul>
+                  {items.map((item) => (
+                    <li key={item.slug}>
+                      <a
+                        href={`#${item.slug}`}
+                        onClick={() => { select(item.slug); setOpen(false) }}
+                        aria-current={active === item.slug ? 'location' : undefined}
+                        style={{ paddingInlineStart: item.depth >= 3 ? 24 : 12 }}
+                        className={cn('block rounded-lg py-2 pe-3 text-sm font-medium leading-snug text-muted-foreground hover:bg-muted', active === item.slug && 'text-sidebar-primary')}
+                      >
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <button type="button" className={cn(FAB, 'relative')} aria-label={title} title={title} aria-expanded={open} onClick={() => setOpen(!open)}>
+              <ListBulletsIcon className="size-5" aria-hidden />
+              {/* Reading progress around the edge. */}
+              <svg aria-hidden viewBox="0 0 44 44" fill="none" className="pointer-events-none absolute -inset-px size-11 -rotate-90">
+                <circle cx="22" cy="22" r="20.75" pathLength="1" stroke="var(--sidebar-primary)" strokeWidth="2.5" strokeDasharray="1" strokeDashoffset={1 - progress} />
+              </svg>
+            </button>
+          </div>
+        )}
+        {/* Kept in the layout while hidden, so the contents button never jumps. */}
+        <button type="button" className={cn(FAB, progress < 0.05 && 'invisible')} aria-label={topLabel} title={topLabel} onClick={toTop}>
+          <ArrowUpIcon className="size-5" aria-hidden />
+        </button>
       </div>
+      </>
     )
   }
+
+  if (!items.length) return null
 
   return (
     <nav aria-label={title} className="grid gap-3">

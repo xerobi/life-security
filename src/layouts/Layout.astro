@@ -298,6 +298,26 @@ const ld = jsonLd({
       })();
     </script>
     <ClientRouter />
+    <!-- Navigation progress. Lives on <html>, so page swaps don't remove it. -->
+    <script>
+      const bar = document.createElement('div')
+      bar.setAttribute('aria-hidden', 'true')
+      bar.style.cssText = 'position:fixed;top:0;inset-inline-start:0;height:3px;width:0;opacity:0;z-index:100;pointer-events:none;background:var(--sidebar-primary)'
+      let timer = 0
+      const set = (width: string, opacity: string, transition: string) => Object.assign(bar.style, { transition, width, opacity })
+      document.addEventListener('astro:before-preparation', () => {
+        clearTimeout(timer)
+        document.documentElement.append(bar)
+        set('0', '1', 'none')
+        void bar.offsetWidth // restart the animation
+        set('85%', '1', 'width 8s cubic-bezier(0.1, 0.7, 0.1, 1)')
+      })
+      document.addEventListener('astro:page-load', () => {
+        if (!bar.isConnected) return
+        set('100%', '1', 'width 0.2s')
+        timer = window.setTimeout(() => set('100%', '0', 'opacity 0.3s'), 250)
+      })
+    </script>
   </head>
   <body
     class="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased"

@@ -79,12 +79,7 @@ const updated = modified
   faq={data.faq}
   fallback={doc.fallback}
 >
-  {
-    /* Below xl the table of contents is a sticky bar under the header (Fumadocs style) instead of a side column. */
-  }
-  <div class="sticky top-14 z-30 xl:hidden">
-    <TableOfContents client:load items={headings} title={t.toc} variant="bar" />
-  </div>
+  <TableOfContents client:load items={headings} title={t.toc} variant="fab" lang={locale} />
 
   <div
     class="mx-auto grid w-full container grid-cols-[minmax(0,1fr)] gap-x-10 px-4 sm:px-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:px-8 xl:grid-cols-[15rem_minmax(0,1fr)_14rem]"
