@@ -45,3 +45,10 @@ const L: Record<string, string[]> = {
   id: ['Nomor darurat', 'Polisi', 'Ambulans', 'Pemadam kebakaran', 'Lainnya', 'Pilih negara Anda', 'Semua negara', 'Cari negara', 'Nomor dapat berubah. Pastikan di tempat Anda.'],
 }
 export const words = (locale: string) => L[locale] ?? L.en
+
+// close, country
+const EXTRA: Record<string, [string, string]> = {
+  en: ['Close', 'Country'], bn: ['বন্ধ করুন', 'দেশ'], 'zh-Hans': ['关闭', '国家或地区'], hi: ['बंद करें', 'देश'], es: ['Cerrar', 'País'],
+  ar: ['إغلاق', 'البلد'], fr: ['Fermer', 'Pays'], ru: ['Закрыть', 'Страна'], pt: ['Fechar', 'País'], ur: ['بند کریں', 'ملک'], id: ['Tutup', 'Negara'],
+}
+export const extra = (locale: string) => EXTRA[locale] ?? EXTRA.en

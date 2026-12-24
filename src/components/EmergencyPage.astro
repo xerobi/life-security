@@ -1,30 +1,46 @@
 ---
 import Layout from '@/layouts/Layout.astro'
-import Numbers from '@/components/Numbers.astro'
+import { AmbulanceIcon, FireTruckIcon, GlobeIcon, MagnifyingGlassIcon, PhoneIcon, PoliceCarIcon, SirenIcon } from '@phosphor-icons/react'
+import Dial from '@/components/Dial.astro'
 import MyEmergencyNumbers from '@/components/MyEmergencyNumbers.astro'
-import { countries, source, words } from '@/lib/emergency'
+import { countries, extra, source, words } from '@/lib/emergency'
 import type { Locale } from '@/i18n/ui'
 const { locale } = Astro.props as { locale: Locale }
 const w = words(locale)
+const columns = [[GlobeIcon, extra(locale)[1]], [PoliceCarIcon, w[1]], [AmbulanceIcon, w[2]], [FireTruckIcon, w[3]], [PhoneIcon, w[4]]] as const
 ---
 <Layout locale={locale} title={w[0]} description={`${w[0]}: ${w[1]}, ${w[2]}, ${w[3]}`} path="emergency-numbers">
   <main id="main" class="pb-12">
-    <h1 class="container mx-auto px-4 pt-8 text-3xl font-semibold sm:px-6 lg:px-8">{w[0]}</h1>
     <MyEmergencyNumbers locale={locale} />
+    <h1 class="container mx-auto flex items-center gap-2 px-4 pt-8 text-3xl font-semibold sm:px-6 lg:px-8"><SirenIcon className="size-8 text-destructive" weight="fill" aria-hidden="true" />{w[0]}</h1>
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <p class="mt-4 text-sm text-muted-foreground">{w[8]} <a class="underline" href={source}>Wikipedia</a> (CC BY-SA 4.0)</p>
-      <input type="search" data-filter placeholder={w[7]} aria-label={w[7]} class="mt-4 w-full max-w-md rounded-md border bg-background px-3 py-2" />
+      <label class="relative mt-4 block max-w-md">
+        <MagnifyingGlassIcon className="absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" />
+        <input type="search" data-filter placeholder={w[7]} aria-label={w[7]} class="w-full rounded-md border bg-background py-2 pe-3 ps-9" />
+      </label>
       {countries(locale).map((g) => (
         <section class="mt-8" data-group>
           <h2 class="text-xl font-semibold" lang="en">{g.continent}</h2>
-          <ul class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {g.list.map((c) => (
-              <li class="rounded-lg border p-4" data-name={`${c.label} ${c.country}`.toLowerCase()}>
-                <h3 class="mb-2 font-medium">{c.label}</h3>
-                <Numbers country={c} locale={locale} />
-              </li>
-            ))}
-          </ul>
+          <div class="mt-3 overflow-x-auto rounded-md border">
+            <table class="w-full min-w-[40rem] text-start text-sm">
+              <thead class="bg-muted">
+                <tr>
+                  {columns.map(([Icon, label]) => (
+                    <th scope="col" class="px-3 py-2 text-start font-medium"><span class="flex items-center gap-1.5"><Icon className="size-4 shrink-0" aria-hidden="true" />{label}</span></th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {g.list.map((c) => (
+                  <tr class="border-t align-top hover:bg-muted/50" data-name={`${c.label} ${c.country}`.toLowerCase()}>
+                    <th scope="row" class="w-1/5 px-3 py-2 text-start font-medium">{c.label}</th>
+                    {[c.police, c.ambulance, c.fire, c.other].map((v) => <td class="px-3 py-2"><Dial value={v} /></td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       ))}
     </div>

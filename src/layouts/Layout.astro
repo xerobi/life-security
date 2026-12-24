@@ -30,6 +30,8 @@ import { SearchDialog } from "@/components/SearchDialog";
 import { hotTopics, searchHints } from "@/search.config";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PrimaryNav } from "@/components/PrimaryNav";
+import { SirenIcon } from "@phosphor-icons/react";
+import { words } from "@/lib/emergency";
 import XerobiMark from "@/components/XerobiMark.astro";
 import { Icon } from "@/components/icons";
 
@@ -395,6 +397,7 @@ const ld = jsonLd({
           © {new Date().getFullYear()} {t.copyrightHolders}.
           <a class="underline underline-offset-4 hover:text-foreground" href="https://github.com/xerobi/life-security/blob/main/LICENSE">MIT License</a>
         </p>
+        <a href={localePath(locale, "emergency-numbers")} class="flex items-center gap-1.5 hover:text-foreground"><SirenIcon className="size-4" aria-hidden="true" />{words(locale)[0]}</a>
         <a href="https://xerobi.com" class="flex items-center gap-2 text-base font-semibold text-foreground" dir="ltr">
           <XerobiMark class="size-5" /> Xerobi Labs
         </a>
