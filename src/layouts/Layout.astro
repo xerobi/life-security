@@ -1,7 +1,6 @@
 ---
 import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
-import { ShieldCheckIcon } from "@phosphor-icons/react";
 import {
   getStrings,
   localeMeta,
@@ -22,11 +21,11 @@ import {
   type Crumb,
   type FaqItem,
 } from "@/lib/seo";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LinkPreview } from "@/components/LinkPreview";
 import { MobileNav } from "@/components/MobileNav";
+import BottomNav from "@/components/BottomNav.astro";
+import { appLabels } from "@/i18n/app-labels";
 import { SearchDialog } from "@/components/SearchDialog";
 import { hotTopics, searchHints } from "@/search.config";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -357,7 +356,7 @@ const ld = jsonLd({
             client:load
             dir={dir}
             siteName={t.siteName}
-            home={links[0]}
+            home={{ href: localePath(locale, ""), label: appLabels(locale).home, active: path === "" }}
             groups={groups}
             currentSection={section}
             labels={{
@@ -377,7 +376,8 @@ const ld = jsonLd({
 
     <LinkPreview client:idle dir={dir} />
 
-    <footer class="border-t py-6 text-sm text-muted-foreground">
+    <BottomNav locale={locale} path={path} />
+    <footer class="border-t py-6 max-lg:pb-24 text-sm text-muted-foreground">
       <div
         class="mx-auto w-full container px-4 sm:px-6 lg:px-8 flex justify-center md:justify-start"
       >

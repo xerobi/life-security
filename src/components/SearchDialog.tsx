@@ -77,7 +77,12 @@ export function SearchDialog({ dir, labels, popular, hints }: Props) {
       }
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    const show = () => setOpen(true)
+    window.addEventListener('ls:open-search', show)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('ls:open-search', show)
+    }
   }, [])
 
   const go = async (href: string) => {

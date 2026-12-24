@@ -4,9 +4,8 @@ import { cn } from 'cn'
 import type { NavGroup } from '@/lib/docs'
 import { DirectionProvider } from '@/components/ui/direction'
 import { Button } from '@xerobi/ui/button'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { NavNodes, docIcons } from '@/components/DocsNav'
-import { Icon } from './icons'
 
 export interface HomeLink {
   label: string
@@ -48,6 +47,13 @@ export function MobileNav({ dir, siteName, home, groups, currentSection, labels 
       setPanelId(currentSection ?? groups[0]?.id)
     }
   }
+  // Opened by the "Topics" tab in the bottom bar.
+  React.useEffect(() => {
+    const show = () => onOpenChange(true)
+    window.addEventListener('ls:open-topics', show)
+    return () => window.removeEventListener('ls:open-topics', show)
+  })
+
   const drill = (id: string) => {
     setPanelId(id)
     setView(id)
@@ -64,10 +70,7 @@ export function MobileNav({ dir, siteName, home, groups, currentSection, labels 
   return (
     <DirectionProvider direction={dir}>
       <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" aria-label={labels.open} />}>
-          <Icon name='menu' />
-        </SheetTrigger>
-        <SheetContent side={dir === 'rtl' ? 'right' : 'left'} className="w-[85%] max-w-xs gap-0 p-0 sm:max-w-xs">
+        <SheetContent side="bottom" className="h-[80dvh]! gap-0 rounded-t-2xl p-0 lg:hidden">
           <SheetHeader className="border-b p-4 pe-14">
             <SheetTitle>{siteName}</SheetTitle>
             <SheetDescription className="sr-only">{labels.description}</SheetDescription>

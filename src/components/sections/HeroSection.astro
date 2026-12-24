@@ -1,42 +1,167 @@
 ---
 import { getStrings, localePath, type Locale } from '@/i18n/ui'
-import { Button } from '@xerobi/ui/button'
+import { appLabels } from '@/i18n/app-labels'
+import { getSectionLinks } from '@/lib/docs'
+import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import Art from './Art.astro'
+import { topics } from './data'
 
-interface Props {
-  locale: Locale
-  startPath?: string
-}
-
+interface Props { locale: Locale; startPath?: string }
 const { locale, startPath } = Astro.props
 const t = getStrings(locale).landing.hero
+const x = appLabels(locale)
+const links = await getSectionLinks(locale)
+// One line drawing per subject, on a 400×400 grid. The dots are sampled from these strokes.
+const art: Record<string, string> = {
+  'emergency-survival': 'M20 210H110L135 150L170 290L215 80L255 260L280 210H380',
+  'personal-safety': 'M60 200L200 70L340 200M95 175V330H305V175M170 330V240H230V330',
+  'health-environment': 'M90 300C60 150 180 60 340 60C340 220 240 310 90 300M60 340L240 160',
+  'money-identity': 'M90 300C40 130 130 60 200 60S370 150 310 320M130 320C90 180 140 110 200 110S300 180 265 340M175 340C140 220 160 165 200 165S240 230 220 290',
+  digital: 'M90 180H310V340H90ZM130 180V130C130 40 270 40 270 130V180M200 235V285',
+  'ai-safety': 'M80 90L200 140L320 90M80 200L200 140L320 200L200 270L80 200M80 310L200 270L320 310M200 140V270',
+}
+const subjects = topics
+  .map((topic) => ({ path: topic.path, label: links.find((l) => l.section === topic.path)?.label }))
+  .filter((s) => s.label)
 ---
 
-<section class="container grid items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[7fr_5fr] lg:gap-12 lg:px-8 lg:py-20">
-  <div class="flex flex-col items-start gap-5">
-    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-      {t.title}
-    </h1>
-
-    <p class="max-w-xl text-lg text-pretty text-muted-foreground">
-      {t.description}
-    </p>
-
-    <div class="mt-2 flex flex-wrap gap-3">
-      {startPath && (
-        <Button client:load size="lg" className="h-11 px-5 text-base">
-          <a href={localePath(locale, startPath)}>{t.cta}</a>
-        </Button>
-      )}
-
-      <Button client:load size="lg" variant="outline" className="h-11 px-5 text-base">
-        <a href={localePath(locale, 'emergency-survival')}>
-          {locale === 'bn' ? 'জরুরি সহায়তা' : 'Emergency help'}
-        </a>
-      </Button>
-    </div>
+<section class="container px-4 pt-10 pb-12 text-center sm:px-6 lg:px-8 lg:pt-16" data-hero>
+  <h1 class="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">{x.headline}</h1>
+  <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-muted-foreground">{t.description}</p>
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    {startPath && <a href={localePath(locale, startPath)} class={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5 text-base')}>{t.cta}</a>}
+    <a href={localePath(locale, 'emergency-survival')} class={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-5 text-base')}>{x.emergency}</a>
   </div>
 
-  <Art name="life" class="aspect-4/3 w-full text-foreground" />
+  <span class="hidden text-primary" data-accent></span>
+  <canvas class="mt-4 block h-72 w-full touch-pan-y text-foreground sm:h-[26rem]" aria-hidden="true"></canvas>
+
+  <ul class="flex flex-wrap justify-center gap-2">
+    {subjects.map((s, i) => (
+      <li>
+        <button type="button" data-shape={art[s.path]} data-href={localePath(locale, s.path)} aria-pressed={i === 0 ? 'true' : 'false'}
+          class="min-h-11 rounded-full bg-muted px-4 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-foreground aria-pressed:text-background">{s.label}</button>
+      </li>
+    ))}
+  </ul>
+  {subjects[0] && (
+    <p class="mt-4"><a data-open href={localePath(locale, subjects[0].path)} class="inline-block py-2 font-medium text-primary hover:underline"><span data-name>{subjects[0].label}</span> <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span></a></p>
+  )}
 </section>
+
+<script>
+  let stop = () => {}
+
+  function sample(d: string) {
+    const c = document.createElement('canvas')
+    c.width = c.height = 400
+    const x = c.getContext('2d', { willReadFrequently: true })!
+    x.lineWidth = 18
+    x.lineCap = x.lineJoin = 'round'
+    x.stroke(new Path2D(d))
+    const data = x.getImageData(0, 0, 400, 400).data
+    const points: [number, number][] = []
+    for (let j = 0; j < 400; j += 5)
+      for (let i = 0; i < 400; i += 5) if (data[(j * 400 + i) * 4 + 3] > 128) points.push([i - 200, j - 200])
+    return points
+  }
+
+  function init() {
+    stop()
+    const root = document.querySelector<HTMLElement>('[data-hero]')
+    const canvas = root?.querySelector('canvas')
+    const buttons = [...(root?.querySelectorAll<HTMLButtonElement>('[data-shape]') ?? [])]
+    if (!root || !canvas || !buttons.length) return
+    const ctx = canvas.getContext('2d')!
+    const accent = root.querySelector('[data-accent]')!
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const events = new AbortController()
+    const { signal } = events
+    let shape = sample(buttons[0].dataset.shape!)
+    let pointer: { x: number; y: number } | null = null
+    let frame = 0
+    let visible = true
+    const dots = Array.from({ length: 1100 }, (_, i) => ({ i, x: Math.random() * 800 - 400, y: Math.random() * 600 - 300, z: Math.random() }))
+
+    const draw = (time: number) => {
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      const ratio = Math.min(devicePixelRatio || 1, 2)
+      if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+        canvas.width = Math.round(w * ratio)
+        canvas.height = Math.round(h * ratio)
+      }
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      ctx.clearRect(0, 0, w, h)
+      // Read each frame so a theme change applies at once.
+      const ink = getComputedStyle(canvas).color
+      const blue = getComputedStyle(accent).color
+      const k = Math.min(w, h) / 380
+      const still = reduced.matches
+      for (const p of dots) {
+        const q = shape[(p.i * 7) % shape.length]
+        const spread = p.i < shape.length ? 2 : 7
+        const tx = q[0] + Math.sin(p.i * 12.9) * spread + (still ? 0 : Math.sin(time / 900 + p.i) * 2)
+        const ty = q[1] + Math.cos(p.i * 7.3) * spread + (still ? 0 : Math.cos(time / 1100 + p.i) * 2)
+        const ease = still ? 1 : 0.04 + p.z * 0.07
+        p.x += (tx - p.x) * ease
+        p.y += (ty - p.y) * ease
+        let x = w / 2 + p.x * k
+        let y = h / 2 + p.y * k
+        if (pointer && !still) {
+          const dx = x - pointer.x
+          const dy = y - pointer.y
+          const d = Math.hypot(dx, dy)
+          if (d < 80 && d > 0) {
+            x += (dx / d) * (80 - d) * 0.6
+            y += (dy / d) * (80 - d) * 0.6
+          }
+        }
+        ctx.fillStyle = p.i % 5 ? ink : blue
+        ctx.globalAlpha = 0.35 + p.z * 0.65
+        ctx.beginPath()
+        ctx.arc(x, y, 0.9 + p.z * 1.8, 0, 7)
+        ctx.fill()
+      }
+    }
+    const loop = (time: number) => {
+      draw(time)
+      frame = visible && !document.hidden ? requestAnimationFrame(loop) : 0
+    }
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(loop)
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        shape = sample(button.dataset.shape!)
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button))
+        root.querySelector('[data-open]')!.setAttribute('href', button.dataset.href!)
+        root.querySelector('[data-name]')!.textContent = button.textContent
+      }, { signal })
+    }
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect()
+      pointer = { x: e.clientX - r.left, y: e.clientY - r.top }
+    }, { signal })
+    canvas.addEventListener('pointerleave', () => (pointer = null), { signal })
+    document.addEventListener('visibilitychange', () => !document.hidden && start(), { signal })
+
+    // No work while the hero is off screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible) start()
+    })
+    observer.observe(canvas)
+    stop = () => {
+      events.abort()
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      frame = 0
+      stop = () => {}
+    }
+  }
+
+  document.addEventListener('astro:page-load', init)
+  document.addEventListener('astro:before-swap', () => stop())
+</script>

@@ -2,30 +2,10 @@
 /** One abstract drawing per subject, in theme colours. Decorative only. */
 interface Props { name: string; class?: string }
 const { name, class: className } = Astro.props
-const hero = name === 'life'
 const P = 'var(--primary)'
 ---
 
-<svg class={className} viewBox={hero ? '0 0 400 300' : '0 0 320 120'} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  {hero && (
-    <Fragment>
-      {/* One shelter over people, animals and plants, on shared ground */}
-      <path d="M40 250C40 120 112 40 200 40s160 80 160 210" style={`stroke:${P}`} stroke-width="5" />
-      <path d="M68 250C68 140 128 68 200 68s132 72 132 182" opacity=".25" />
-      <path d="M20 250h360" />
-      {/* adult and child */}
-      <circle cx="172" cy="136" r="17" fill="currentColor" /><path d="M144 250v-55c0-38 56-38 56 0v55" />
-      <circle cx="222" cy="182" r="12" fill="currentColor" /><path d="M204 250v-32c0-24 36-24 36 0v32" />
-      {/* dog */}
-      <g transform="translate(-9 0)">
-      <path d="M128 250v-44l16-4c4-1 5-9-1-11l-13-4c-3-10-19-10-21 1v18c-18 8-25 25-22 44zM112 250v-20c0-10 7-17 16-19M87 246c-16 0-22-12-17-24" /><path d="M110 188c-10 1-10 20-1 22" fill="currentColor" /><circle cx="124" cy="191" r="2.5" fill="currentColor" stroke="none" />
-      </g>
-      {/* plant */}
-      <path d="M288 250v-70" /><path style={`fill:${P};stroke:${P}`} d="M288 204c-30 2-40-18-40-32 26-2 40 10 40 32zM288 182c28 0 38-20 38-36-26 0-40 14-38 36z" />
-      {/* bird */}
-      <path d="M248 108q10-12 20 0q10-12 20 0" />
-    </Fragment>
-  )}
+<svg class={className} viewBox="0 0 320 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   {name === 'emergency-survival' && (
     <Fragment>
       {/* heartbeat ending in a rescue flare */}
