@@ -5,6 +5,7 @@ import {
   getBreadcrumb,
   getHeadings,
   getNavGroups,
+  getDoc,
   getPrevNext,
   type Doc,
 } from "@/lib/docs";
@@ -46,6 +47,9 @@ const [{ Content }, headings, groups, { prev, next }, ancestors] =
 
 // Untranslated pages show the default-locale file, so mark that block with its own language/direction.
 const contentLocale = doc.fallback ? "en" : locale;
+// A translation without its own cover uses the English one.
+const cover = data.cover ?? (await getDoc("en", doc.path))?.entry.data.cover;
+const coverLang = data.cover ? contentLocale : "en";
 const crumbs = [
   { label: t.nav.home, href: localePath(locale) },
   ...ancestors,
@@ -77,6 +81,7 @@ const updated = modified
     ).href,
   }))}
   faq={data.faq}
+  cover={cover?.src}
   fallback={doc.fallback}
 >
   <TableOfContents client:load items={headings} title={t.toc} variant="fab" lang={locale} />
@@ -109,7 +114,6 @@ const updated = modified
         {data.title}
       </h1>
 
-
       <PageTools locale={locale} doc={doc} />
 
       {
@@ -121,6 +125,15 @@ const updated = modified
       }
 
       <Separator className="mt-4"/>
+
+      {
+        cover && (
+          <figure class="mt-6 max-w-3xl" lang={coverLang} dir={localeMeta[coverLang].dir}>
+            <img src={cover.src} alt={cover.alt} width="1200" height="630" fetchpriority="high" class="aspect-[1200/630] w-full rounded-lg border object-cover" />
+            {cover.caption && <figcaption class="mt-2 text-center text-sm text-muted-foreground">{cover.caption}</figcaption>}
+          </figure>
+        )
+      }
 
       <article
         lang={contentLocale}
@@ -149,6 +162,7 @@ const updated = modified
       </div>
 
       <Mermaid />
+
 
             {
         updated && (

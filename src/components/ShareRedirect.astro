@@ -4,6 +4,7 @@ import { localePath, type Locale } from '@/i18n/ui'
 const { locale, page } = Astro.props as { locale: Locale; page: string }
 const doc = await getDoc(locale, page)
 const target = localePath(locale, page)
+const cover = doc?.entry.data.cover ?? (await getDoc('en', page))?.entry.data.cover
 ---
 <!doctype html>
 <html lang={locale}>
@@ -14,6 +15,7 @@ const target = localePath(locale, page)
     <link rel="canonical" href={new URL(target, Astro.site)} />
     <meta property="og:title" content={doc?.entry.data.title} />
     <meta property="og:description" content={doc?.entry.data.description} />
+    {cover && <meta property="og:image" content={new URL(cover.src, Astro.site).href} />}
     <script is:inline define:vars={{ target }}>location.replace(target + location.hash)</script>
     <noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
   </head>

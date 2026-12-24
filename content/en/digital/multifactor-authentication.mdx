@@ -34,52 +34,73 @@ The idea is simple. A leaked password is useless to someone who also needs your 
 
 Two large studies give the best numbers, with limits.
 
-Microsoft researchers studied commercial accounts showing suspicious activity over several months in 2022. They found MFA reduced the risk of compromise by 99.22% across the population, and by 98.56% for accounts whose credentials had already leaked. They also found a dedicated authenticator app outperformed SMS codes, though both were far better than no MFA. These were work accounts on one provider's platform, so the figures won't transfer exactly to your personal accounts.
+Microsoft researchers studied commercial accounts showing suspicious activity over several months in 2022. They found MFA reduced the risk of compromise by 99.22% across the population, and by 98.56% for accounts whose credentials had already leaked [5]. They also found a dedicated authenticator app outperformed SMS codes, though both were far better than no MFA. These were work accounts on one provider's platform, so the figures won't transfer exactly to your personal accounts.
 
-Google's 2019 study with New York University and the University of California, San Diego looked at personal accounts. An SMS code sent to a recovery phone blocked all automated bots, 96% of bulk phishing attacks and 76% of targeted attacks. On-device prompts blocked 100%, 99% and 90%. No user who relied only on security keys fell victim to targeted phishing during the study.
+Google's 2019 study with New York University and the University of California, San Diego looked at personal accounts. An SMS code sent to a recovery phone blocked all automated bots, 96% of bulk phishing attacks and 76% of targeted attacks. On-device prompts blocked 100%, 99% and 90%. No user who relied only on security keys fell victim to targeted phishing during the study [6].
 
 The pattern is clear. Any second factor stops nearly all mass attacks, and the choice of method matters more as attackers get more determined.
 
 ## The main methods and what each stops
 
-The US cybersecurity agency CISA groups methods by how well they resist the attacks seen in the wild. Its guidance is written for organisations, but the ranking applies to you too.
+The US cybersecurity agency CISA groups methods by how well they resist the attacks seen in the wild [1-4]. Its guidance is written for organisations, but the ranking applies to you too.
 
 | Method | Mass password attacks | Push bombing | Phishing | Main weakness |
 | --- | --- | --- | --- | --- |
-| Text message or voice code | Stopped | Not applicable | Vulnerable | SIM swaps, phishing and interception |
-| Email code | Stopped if the inbox is protected | Not applicable | Vulnerable | Only as safe as the email account |
-| Push prompt without number matching | Stopped | Vulnerable | Vulnerable | Approving by accident or out of annoyance |
-| Push prompt with number matching | Stopped | Resistant | Vulnerable | Phishing |
-| Authenticator app code (TOTP) | Stopped | Resistant | Vulnerable | Phishing; losing the device |
 | Security key or passkey (FIDO/WebAuthn) | Stopped | Resistant | Resistant | Cost, support and recovery planning |
+| Authenticator app code (TOTP) | Stopped | Resistant | Vulnerable | Phishing; losing the device |
+| Push prompt with number matching | Stopped | Resistant | Vulnerable | Phishing |
+| Push prompt without number matching | Stopped | Vulnerable | Vulnerable | Approving by accident or out of annoyance |
+| Email code | Stopped if the inbox is protected | Not applicable | Vulnerable | Only as safe as the email account |
+| Text message or voice code | Stopped | Not applicable | Vulnerable | SIM swaps, phishing and interception |
 
 Email-code ratings are our reading. CISA's published ranking covers the other rows.
 
-### Text message and voice codes
+The table and diagram both run from strongest to weakest.
 
-These send a one-time code to your phone number. They're the easiest to set up and the weakest common option. CISA's fact sheet says SMS and voice codes are vulnerable to phishing, to weaknesses in the phone network and to SIM swaps, and says they should be a last resort. NIST, the US standards body, classes SMS-based verification as a "restricted" authenticator, which is permitted but with the risk accepted knowingly. A SIM swap, where a scammer persuades your provider to move your number to their SIM, sends your codes to them. [Common threats](../common-threats/) explains how it works.
+<figure>
 
-That doesn't make text codes useless. Google's figures above show they stop most automated attacks. They're a large step up from nothing, and a poor choice for accounts that really matter.
+```mermaid
+flowchart TD
+  A["Security key or passkey"]:::best --> B["Authenticator app code (TOTP)"]:::good
+  B --> C["Push prompt with number matching"]:::good
+  C --> D["Push prompt without number matching"]:::fair
+  D --> E["Email code"]:::weak
+  E --> F["Text message or voice code"]:::worst
+  classDef best fill:#166534,stroke:#166534,color:#fff
+  classDef good fill:#1d4ed8,stroke:#1d4ed8,color:#fff
+  classDef fair fill:#fde68a,stroke:#b45309,color:#111
+  classDef weak fill:#fed7aa,stroke:#c2410c,color:#111
+  classDef worst fill:#991b1b,stroke:#991b1b,color:#fff
+```
 
-### Push prompts
-
-An app on your phone asks you to approve or deny a sign-in. It's convenient, and it has a known weakness. In push bombing, also called MFA fatigue, an attacker who already has your password keeps triggering prompts until you approve one. CISA describes it as bombarding a user until they approve by accident or out of annoyance.
-
-The 2022 breach of Uber is the best-known case. According to reports, an attacker bought a contractor's credentials, sent a stream of push requests and then messaged the contractor on WhatsApp posing as IT, saying the requests would stop if one was approved. The contractor approved one. CISA recommends number matching, where you must type a number shown on the login screen into the app, which blocks blind approval.
-
-### Authenticator app codes
-
-An authenticator app shows a six-digit code that changes about every 30 seconds. This is the Time-based One-Time Password (TOTP) method, defined in an internet standard called RFC 6238. When you set it up, usually by scanning a QR code, the service and your app share a secret. After that, both calculate the same code from the secret and the current time, so the code works even without a connection.
-
-TOTP resists push bombing and SIM swaps, since the code never travels over the phone network. Its weakness is that you type the code into a page, and a fake page can capture it and use it immediately. CISA lists app-based one-time codes as resistant to push bombing but still vulnerable to phishing.
+<figcaption>Sign-in methods from strongest (top) to weakest (bottom). The place of email codes is our reading.</figcaption>
+</figure>
 
 ### Security keys and passkeys
 
-These use the FIDO and WebAuthn standards, which rely on public-key cryptography. Your device or security key holds a private key, and the service holds only the matching public key. Each credential is unique to one service. There's no shared secret to steal, and the login is tied to the real website's address. A fake site can't use it, and that's why CISA calls FIDO/WebAuthn the only widely available phishing-resistant method.
+These use the FIDO and WebAuthn standards, which rely on public-key cryptography. Your device or security key holds a private key, and the service holds only the matching public key. Each credential is unique to one service. There's no shared secret to steal, and the login is tied to the real website's address [11]. A fake site can't use it, and that's why CISA calls FIDO/WebAuthn the only widely available phishing-resistant method [1].
 
-A security key is a small physical device you plug in or tap. A passkey is the same technology stored on your phone or computer, often synced across your devices. The FIDO Alliance says passkeys can replace older password-plus-code flows, and NIST's 2025 guidance recognises syncable passkeys as multi-factor. [Account creation](../account-creation/) covers passkeys when you sign up.
+A security key is a small physical device you plug in or tap. A passkey is the same technology stored on your phone or computer, often synced across your devices. The FIDO Alliance says passkeys can replace older password-plus-code flows, and NIST's 2025 guidance recognises syncable passkeys as multi-factor [12, 13]. [Account creation](../account-creation/) covers passkeys when you sign up.
 
 The trade-offs are cost, uneven support across services and the need to plan for losing the device.
+
+### Authenticator app codes
+
+An authenticator app shows a six-digit code that changes about every 30 seconds. This is the Time-based One-Time Password (TOTP) method, defined in an internet standard called RFC 6238 [9, 10]. When you set it up, usually by scanning a QR code, the service and your app share a secret. After that, both calculate the same code from the secret and the current time, so the code works even without a connection.
+
+TOTP resists push bombing and SIM swaps, since the code never travels over the phone network. Its weakness is that you type the code into a page, and a fake page can capture it and use it immediately. CISA lists app-based one-time codes as resistant to push bombing but still vulnerable to phishing [1].
+
+### Push prompts
+
+An app on your phone asks you to approve or deny a sign-in. It's convenient, and it has a known weakness. In push bombing, also called MFA fatigue, an attacker who already has your password keeps triggering prompts until you approve one. CISA describes it as bombarding a user until they approve by accident or out of annoyance [1].
+
+The 2022 breach of Uber is the best-known case. According to reports, an attacker bought a contractor's credentials, sent a stream of push requests and then messaged the contractor on WhatsApp posing as IT, saying the requests would stop if one was approved. The contractor approved one [7, 8]. CISA recommends number matching, where you must type a number shown on the login screen into the app, which blocks blind approval [1].
+
+### Text message and voice codes
+
+These send a one-time code to your phone number. They're the easiest to set up and the weakest common option. CISA's fact sheet says SMS and voice codes are vulnerable to phishing, to weaknesses in the phone network and to SIM swaps, and says they should be a last resort [1]. NIST, the US standards body, classes SMS-based verification as a "restricted" authenticator, which is permitted but with the risk accepted knowingly [13, 14]. A SIM swap, where a scammer persuades your provider to move your number to their SIM, sends your codes to them [15]. [Common threats](../common-threats/) explains how it works.
+
+That doesn't make text codes useless. Google's figures above show they stop most automated attacks. They're a large step up from nothing, and a poor choice for accounts that really matter.
 
 ## What MFA doesn't stop
 
@@ -113,21 +134,21 @@ How far to go depends on what an account protects. A throwaway forum account doe
 
 ## Sources
 
-- [Implementing Phishing-Resistant MFA](https://cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf), Cybersecurity and Infrastructure Security Agency, October 2022.
-- [CISA Discourages Use of App-Based, SMS and Voice MFAs and Encourages Phishing-Resistant MFAs](https://www.bricker.com/hitech-law/cisa-guidance-discourages-use-of-app-based-sms-and-voice-mfas-and-encourages-phishing-resistant-mfas), Bricker Graydon, 2022.
-- [Implementing Phishing-resistant MFA](https://www.compliancepoint.com/?p=14561), CompliancePoint, 2022 (summarising the CISA fact sheet).
-- [Why you need phishing-resistant MFA](https://www.route-fifty.com/cybersecurity/2022/10/why-you-need-phishing-resistant-mfa/379144/), Route Fifty, 2022.
-- [How effective is multifactor authentication at deterring cyberattacks?](https://www.microsoft.com/research/publication/how-effective-is-multifactor-authentication-at-deterring-cyberattacks/), Microsoft Research (Meyer et al.), 2023.
-- [New research: How effective is basic account hygiene at preventing hijacking](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html), Google Security Blog, 2019.
-- [What Is MFA Fatigue (Push Bombing)?](https://powerdmarc.com/mfa-fatigue-push-bombing/), PowerDMARC, accessed October 2026 (reporting on the 2022 Uber breach).
-- [How Uber Was Breached Through MFA Fatigue](https://centrexit.com/mfa-fatigue-uber-breach-2022/), Centrex IT, accessed October 2026.
-- [What is TOTP?](https://auth-wiki.logto.io/totp), Logto, accessed October 2026 (explaining RFC 6238).
-- [What is TOTP? A short guide for developers (RFC 6238 explained)](https://www.authgear.com/post/what-is-totp), Authgear, accessed October 2026.
-- [How FIDO works](https://www.fidoalliance.org/how-fido-works), FIDO Alliance, accessed October 2026.
-- [Passkeys](https://fidoalliance.org/passkeys/), FIDO Alliance, accessed October 2026.
-- [SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html), National Institute of Standards and Technology, 2025.
-- [NIST 800-63 Article 22](https://presencis.com/regulations/nist-800-63/article-22/), Presencis, accessed October 2026 (summarising NIST's treatment of SMS and syncable passkeys).
-- [FTC Issues Guidance On Protecting Against SIM Swap Attacks](https://www.bleepingcomputer.com/news/security/ftc-issues-guidance-on-protecting-against-sim-swap-attacks), BleepingComputer, reporting FTC guidance.
+1. [Implementing Phishing-Resistant MFA](https://cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf), Cybersecurity and Infrastructure Security Agency, October 2022.
+2. [CISA Discourages Use of App-Based, SMS and Voice MFAs and Encourages Phishing-Resistant MFAs](https://www.bricker.com/hitech-law/cisa-guidance-discourages-use-of-app-based-sms-and-voice-mfas-and-encourages-phishing-resistant-mfas), Bricker Graydon, 2022.
+3. [Implementing Phishing-resistant MFA](https://www.compliancepoint.com/?p=14561), CompliancePoint, 2022 (summarising the CISA fact sheet).
+4. [Why you need phishing-resistant MFA](https://www.route-fifty.com/cybersecurity/2022/10/why-you-need-phishing-resistant-mfa/379144/), Route Fifty, 2022.
+5. [How effective is multifactor authentication at deterring cyberattacks?](https://www.microsoft.com/research/publication/how-effective-is-multifactor-authentication-at-deterring-cyberattacks/), Microsoft Research (Meyer et al.), 2023.
+6. [New research: How effective is basic account hygiene at preventing hijacking](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html), Google Security Blog, 2019.
+7. [What Is MFA Fatigue (Push Bombing)?](https://powerdmarc.com/mfa-fatigue-push-bombing/), PowerDMARC, accessed October 2026 (reporting on the 2022 Uber breach).
+8. [How Uber Was Breached Through MFA Fatigue](https://centrexit.com/mfa-fatigue-uber-breach-2022/), Centrex IT, accessed October 2026.
+9. [What is TOTP?](https://auth-wiki.logto.io/totp), Logto, accessed October 2026 (explaining RFC 6238).
+10. [What is TOTP? A short guide for developers (RFC 6238 explained)](https://www.authgear.com/post/what-is-totp), Authgear, accessed October 2026.
+11. [How FIDO works](https://www.fidoalliance.org/how-fido-works), FIDO Alliance, accessed October 2026.
+12. [Passkeys](https://fidoalliance.org/passkeys/), FIDO Alliance, accessed October 2026.
+13. [SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html), National Institute of Standards and Technology, 2025.
+14. [NIST 800-63 Article 22](https://presencis.com/regulations/nist-800-63/article-22/), Presencis, accessed October 2026 (summarising NIST's treatment of SMS and syncable passkeys).
+15. [FTC Issues Guidance On Protecting Against SIM Swap Attacks](https://www.bleepingcomputer.com/news/security/ftc-issues-guidance-on-protecting-against-sim-swap-attacks), BleepingComputer, reporting FTC guidance.
 
 ## Related pages
 
