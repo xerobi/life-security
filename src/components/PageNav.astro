@@ -1,5 +1,7 @@
 ---
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
+import { buttonVariants } from "@xerobi/ui/button";
+import { cn } from "@/lib/utils";
 import type { PagerLink } from "@/lib/docs";
 
 interface Props {
@@ -9,44 +11,48 @@ interface Props {
 }
 
 const { prev, next, labels } = Astro.props;
-const card =
-    "group flex min-h-16 flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50";
 ---
 
-{
-    (prev || next) && (
-        <nav
-            aria-label={labels.label}
-            class="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2"
-        >
-            {prev && (
-                <a href={prev.href} rel="prev" class={card}>
-                    <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <ArrowLeftIcon
-                            className="size-3.5 rtl:rotate-180"
-                            aria-hidden="true"
-                        />
-                        {labels.previous}
-                    </span>
-                    <span class="font-medium">{prev.title}</span>
-                </a>
-            )}
-            {next && (
-                <a
-                    href={next.href}
-                    rel="next"
-                    class={`${card} items-end text-end ${prev ? "" : "sm:col-start-2"}`}
-                >
-                    <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        {labels.next}
-                        <ArrowRightIcon
-                            className="size-3.5 rtl:rotate-180"
-                            aria-hidden="true"
-                        />
-                    </span>
-                    <span class="font-medium">{next.title}</span>
-                </a>
-            )}
-        </nav>
-    )
-}
+{(prev || next) && (
+    <nav
+        aria-label={labels.label}
+        class="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2"
+    >
+        {prev && (
+            <a
+                href={prev.href}
+                rel="prev"
+                aria-label={`${labels.previous}: ${prev.title}`}
+                class={cn(
+                    buttonVariants({ variant: "ghost", size: "default" }),
+                    "justify-start gap-2"
+                )}
+            >
+                <ArrowLeftIcon
+                    className="size-4 shrink-0 rtl:rotate-180"
+                    aria-hidden="true"
+                />
+                <span>{prev.title}</span>
+            </a>
+        )}
+
+        {next && (
+            <a
+                href={next.href}
+                rel="next"
+                aria-label={`${labels.next}: ${next.title}`}
+                class={cn(
+                    buttonVariants({ variant: "ghost", size: "default" }),
+                    "justify-end gap-2 text-end",
+                    !prev && "sm:col-start-2"
+                )}
+            >
+                <span>{next.title}</span>
+                <ArrowRightIcon
+                    className="size-4 shrink-0 rtl:rotate-180"
+                    aria-hidden="true"
+                />
+            </a>
+        )}
+    </nav>
+)}

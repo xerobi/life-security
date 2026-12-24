@@ -108,14 +108,7 @@ const updated = modified
       >
         {data.title}
       </h1>
-      {
-        updated && (
-          <p class="mt-2 flex items-center text-sm text-muted-foreground" data-pagefind-ignore>
-            <ClockClockwiseIcon className="size-4 shrink-0 mr-2" />
-            <time datetime={modified?.toISOString()}>{updated}</time>
-          </p>
-        )
-      }
+
 
       <PageTools locale={locale} doc={doc} />
 
@@ -156,6 +149,15 @@ const updated = modified
       </div>
 
       <Mermaid />
+
+            {
+        updated && (
+          <p class="mt-8 flex items-center justify-end text-sm text-muted-foreground" data-pagefind-ignore>
+            <ClockClockwiseIcon className="size-4 shrink-0 mr-2" />
+            <time datetime={modified?.toISOString()}>{updated}</time>
+          </p>
+        )
+      }
 
       <Comments locale={locale} term={doc.path} />
 
