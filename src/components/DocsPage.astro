@@ -20,6 +20,7 @@ import { TableOfContents } from "@/components/TableOfContents";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import Sponsor from "@/components/Sponsor.astro";
+import { Separator } from "@xerobi/ui/separator"
 import Comments from "@/components/Comments.astro";
 import { gitDate } from "@/lib/git-dates.mjs";
 import { ClockAfternoonIcon, ClockClockwiseIcon } from "@phosphor-icons/react";
@@ -127,10 +128,12 @@ const updated = modified
         )
       }
 
+      <Separator className="mt-4"/>
+
       <article
         lang={contentLocale}
         dir={localeMeta[contentLocale].dir}
-        class="prose mt-8 max-w-3xl prose-headings:font-semibold prose-h2:mt-10 prose-h2:text-2xl prose-a:underline-offset-4 prose-a:break-words prose-img:rounded-lg"
+        class="prose mt-4 max-w-3xl prose-headings:font-semibold prose-h2:mt-10 prose-h2:text-2xl prose-a:underline-offset-4 prose-a:break-words prose-img:rounded-lg"
       >
         <Content components={{ a: MdxLink, h2: H2, h3: H3, h4: H4 }} />
       </article>
