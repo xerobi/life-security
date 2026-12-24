@@ -42,7 +42,9 @@ const t = getStrings(isLocale(locale) ? locale : defaultLocale)
   document.addEventListener('click', async (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>('[data-heading-link]')
     if (!button) return
-    const url = new URL(location.href)
+    // Prefer the page's short link (on PageTools); pages without one keep their full URL.
+    const short = document.querySelector<HTMLElement>('[data-share]')?.dataset.share
+    const url = new URL(short ?? location.href)
     url.hash = button.dataset.slug ?? ''
     try {
       await navigator.clipboard.writeText(url.href)

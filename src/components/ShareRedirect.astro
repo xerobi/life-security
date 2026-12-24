@@ -1,0 +1,21 @@
+---
+import { getDoc } from '@/lib/docs'
+import { localePath, type Locale } from '@/i18n/ui'
+const { locale, page } = Astro.props as { locale: Locale; page: string }
+const doc = await getDoc(locale, page)
+const target = localePath(locale, page)
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{doc?.entry.data.title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <meta property="og:title" content={doc?.entry.data.title} />
+    <meta property="og:description" content={doc?.entry.data.description} />
+    <script is:inline define:vars={{ target }}>location.replace(target + location.hash)</script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
+  </head>
+  <body><a href={target}>{doc?.entry.data.title}</a></body>
+</html>

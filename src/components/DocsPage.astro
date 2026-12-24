@@ -21,6 +21,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import Sponsor from "@/components/Sponsor.astro";
 import { Separator } from "@xerobi/ui/separator"
+import PageTools from "@/components/PageTools.astro";
+import Mermaid from "@/components/Mermaid.astro";
 import Comments from "@/components/Comments.astro";
 import { gitDate } from "@/lib/git-dates.mjs";
 import { ClockAfternoonIcon, ClockClockwiseIcon } from "@phosphor-icons/react";
@@ -120,6 +122,8 @@ const updated = modified
         )
       }
 
+      <PageTools locale={locale} doc={doc} />
+
       {
         doc.fallback && (
           <Alert className="mt-6" data-pagefind-ignore>
@@ -155,6 +159,8 @@ const updated = modified
       }
 
       </div>
+
+      <Mermaid />
 
       <Comments locale={locale} term={doc.path} />
 

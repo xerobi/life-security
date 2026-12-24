@@ -1,0 +1,16 @@
+---
+import ShareRedirect from '@/components/ShareRedirect.astro'
+import links from '@/data/share-links.json'
+import { defaultLocale, locales } from '@/i18n/ui'
+import { getDocs } from '@/lib/docs'
+export async function getStaticPaths() {
+  const paths = []
+  for (const locale of locales.filter((l) => l !== defaultLocale)) {
+    const real = new Set((await getDocs(locale)).filter((d) => !d.fallback).map((d) => d.path))
+    for (const [code, page] of Object.entries(links))
+      if (real.has(page)) paths.push({ params: { locale, code }, props: { locale, page } })
+  }
+  return paths
+}
+---
+<ShareRedirect {...Astro.props} />

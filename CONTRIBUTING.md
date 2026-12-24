@@ -1,0 +1,13 @@
+# Contributing
+
+Thanks for helping. Small fixes: use **Edit on GitHub** on any wiki page.
+
+## Larger changes
+1. Fork, create a branch, run `bun install` and `bun dev`.
+2. Pages live in `content/<locale>/…`; translations use the same path as the English file.
+3. Cite sources under a `## References` list, especially for health and safety advice.
+4. Diagrams: use a fenced `mermaid` code block.
+5. Commit `src/data/share-links.json` when it changes. Never edit an existing code; if you move a page, update its path there.
+6. Run `bun run build`, then open a pull request.
+
+By contributing you agree to section 3 of the [LICENSE](LICENSE) and the [Code of Conduct](CODE_OF_CONDUCT.md).

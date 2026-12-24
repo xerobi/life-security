@@ -1,0 +1,23 @@
+<script>
+  async function draw() {
+    document.querySelectorAll('article pre[data-language="mermaid"], article code.language-mermaid').forEach((node) => {
+      const el = document.createElement('div')
+      el.className = 'mermaid-diagram not-prose my-6 overflow-x-auto'
+      el.dir = 'ltr'
+      el.dataset.source = node.textContent ?? ''
+      ;(node.closest('pre') ?? node).replaceWith(el)
+    })
+    const diagrams = document.querySelectorAll<HTMLElement>('.mermaid-diagram')
+    if (!diagrams.length) return
+    const { default: mermaid } = await import('mermaid') // loaded only on pages that have a diagram
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default' })
+    diagrams.forEach((el) => { el.textContent = el.dataset.source!; el.removeAttribute('data-processed') })
+    await mermaid.run({ nodes: [...diagrams], suppressErrors: true })
+  }
+  let dark = document.documentElement.classList.contains('dark')
+  document.addEventListener('astro:page-load', draw)
+  new MutationObserver(() => {
+    const now = document.documentElement.classList.contains('dark')
+    if (now !== dark) { dark = now; draw() }
+  }).observe(document.documentElement, { attributeFilter: ['class'] })
+</script>
