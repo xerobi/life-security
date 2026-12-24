@@ -1,6 +1,8 @@
 {
 	"name": "secure-life",
 	"type": "module",
+	"license": "MIT",
+	"author": "Xerobi Labs (https://xerobi.com)",
 	"version": "0.0.1",
 	"engines": {
 		"node": ">=22.12.0"

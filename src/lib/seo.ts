@@ -55,7 +55,7 @@ export function jsonLd(i: GraphInput) {
   const iso = (d?: Date) => d?.toISOString()
 
   const graph: Record<string, unknown>[] = [
-    { '@type': 'Organization', '@id': org, name: i.siteName, url: `${origin}/`, description: i.siteDescription },
+    { '@type': 'Organization', '@id': org, name: i.siteName, url: `${origin}/`, description: i.siteDescription, parentOrganization: { '@type': 'Organization', name: 'Xerobi Labs', url: 'https://xerobi.com' } },
     {
       '@type': 'WebSite',
       '@id': website,

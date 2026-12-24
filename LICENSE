@@ -1,19 +1,21 @@
-Life Security Source-Available License 1.0
-Copyright (c) 2026 the Life Security copyright holders. All rights reserved.
+MIT License
 
-1. You may: read the source and content; clone or fork it on GitHub and run it
-   privately, only to evaluate it or prepare contributions to the official
-   repository; and link to the official site.
-2. Without prior written permission you may not: deploy, host or mirror it (in
-   whole or part, modified or not); redistribute, sublicense or sell the code or
-   content; publish derivative works or translations outside the official
-   repository; or use the Life Security name or logo.
-3. Contributions: by submitting one you confirm you have the right to do so, and
-   you grant the copyright holders a perpetual, worldwide, royalty-free,
-   irrevocable license to use, modify, distribute and relicense it. You keep
-   your copyright.
-4. Third-party components remain under their own licenses. Rights granted by law
-   or by GitHub's Terms of Service are not limited.
-5. Provided "as is", without warranty of any kind. To the extent the law allows,
-   the copyright holders are not liable for any claim or damage. Rights under
-   this license end if you break its terms.
+Copyright (c) 2026 Xerobi Labs and Life Security contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

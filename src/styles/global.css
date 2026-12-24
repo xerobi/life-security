@@ -246,3 +246,11 @@ html {
 .prose li[id^='ref-'] { scroll-margin-top: 7rem; overflow-wrap: anywhere; }
 .prose .cite-back a { text-decoration: none; font-size: 0.8em; font-weight: 600; margin-inline-end: 0.2em; }
 .prose sup.cite:target, .prose li[id^='ref-']:target { background: color-mix(in oklab, var(--primary) 18%, transparent); border-radius: 0.25rem; }
+
+/* Wide tables scroll on their own instead of stretching the page. */
+.prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}

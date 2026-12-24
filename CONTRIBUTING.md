@@ -10,4 +10,4 @@ Thanks for helping. Small fixes: use **Edit on GitHub** on any wiki page.
 5. Commit `src/data/share-links.json` when it changes. Never edit an existing code; if you move a page, update its path there.
 6. Run `bun run build`, then open a pull request.
 
-By contributing you agree to section 3 of the [LICENSE](LICENSE) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+By contributing you agree to that your work is released under the [MIT License](LICENSE) and the [Code of Conduct](CODE_OF_CONDUCT.md).
