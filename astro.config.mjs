@@ -1,21 +1,26 @@
 // @ts-check
-import { defineConfig } from 'astro/config'
-import mdx from '@astrojs/mdx'
+
 import { satteri } from '@astrojs/markdown-satteri'
-import { wikiReferences } from './src/lib/wiki-references.mjs'
+import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'astro/config'
+
 import { readBlogPages, readContentPages } from './sitemap-pages.mjs'
+import { wikiReferences } from './src/lib/wiki-references.mjs'
 
 const locales = ['en', 'bn', 'ar', 'hi', 'zh-Hans', 'es', 'fr', 'ru', 'pt', 'ur', 'id']
 const defaultLocale = 'en'
 
 // The public URL of the deployed site.
 
-const site = "https://www.lifesecurity.org"
+const site = 'https://www.lifesecurity.org'
 
-const contentPages = new Map([...readContentPages('content', locales), ...readBlogPages('blog', locales)])
+const contentPages = new Map([
+  ...readContentPages('content', locales),
+  ...readBlogPages('blog', locales),
+])
 
 // https://astro.build/config
 export default defineConfig({
@@ -30,7 +35,7 @@ export default defineConfig({
         const segments = new URL(item.url).pathname.split('/').filter(Boolean)
         const locale = locales.includes(segments[0]) ? segments[0] : defaultLocale
         const path = (locales.includes(segments[0]) ? segments.slice(1) : segments).join('/')
-        if (path === '' || path === 'emergency-numbers') return item // a locale's home page
+        if (path === '' || path === 'emergency-numbers' || path.startsWith('assess')) return item // a locale's home page
         if (path === '404') return undefined
         // Only list pages that really exist in that language. A page that merely falls back to the English
         // text would be duplicate content.
@@ -46,7 +51,7 @@ export default defineConfig({
     defaultLocale,
     routing: { prefixDefaultLocale: false },
   },
-  output: "static",
+  output: 'static',
   // Turns `[1]` into a citation linked to the numbered "References" list. Applies to .md and .mdx.
   markdown: { processor: satteri({ hastPlugins: [wikiReferences] }) },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },

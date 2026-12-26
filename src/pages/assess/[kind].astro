@@ -1,0 +1,112 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import AssessPromo from '@/components/AssessPromo.astro'
+import { assessments, type Kind } from '@/data/assessments'
+import { getDocs } from '@/lib/docs'
+export const getStaticPaths = () => Object.keys(assessments).map((kind) => ({ params: { kind } }))
+const kind = Astro.params.kind as Kind
+const { title, intro, questions } = assessments[kind]
+const pages = new Set((await getDocs('en')).map((d) => d.path))
+for (const q of questions) if (q[5] && q[5] !== 'emergency-numbers' && !pages.has(q[5])) throw new Error(`Assessment guide not found: ${q[5]}`)
+const options = [['1', 'Yes'], ['0.5', 'Partly'], ['0', 'No'], ['0', 'Not sure'], ['na', 'Does not apply']]
+---
+<Layout locale="en" title={title} description={intro} path={`assess/${kind}`}>
+  <main id="main" class="mx-auto w-full max-w-3xl px-4 py-10" data-assess={kind}>
+    <a class="text-sm underline print:hidden" href="/assess/">All assessments</a>
+    <h1 class="mt-2 text-3xl font-semibold">{title}</h1>
+    <p class="mt-2 text-muted-foreground">{intro} Answers are saved only in this browser.</p>
+    <label class="mt-2 flex items-center gap-2 text-sm print:hidden"><input type="checkbox" data-nosave />Don’t save (shared device)</label>
+    <ol class="mt-6 space-y-4">
+      {questions.map(([id, area, weight, text, action, guide], i) => (
+        <li class="rounded-lg border p-4 print:hidden" data-q={id} data-area={area} data-weight={weight} data-action={action} data-guide={guide && `/${guide}/`}>
+          <fieldset>
+            <legend class="font-medium">{i + 1}. {text}</legend>
+            <div class="mt-3 flex flex-wrap gap-2 text-sm">
+              {options.map(([value, label]) => (
+                <label class="cursor-pointer rounded-md border px-3 py-1.5 has-checked:border-sidebar-primary has-checked:bg-muted"><input type="radio" name={id} value={value} data-label={label} class="me-1.5" />{label}</label>
+              ))}
+            </div>
+          </fieldset>
+        </li>
+      ))}
+    </ol>
+    <section class="mt-8 rounded-lg border p-4" aria-live="polite">
+      <h2 class="text-xl font-semibold">Your result</h2>
+      <p class="mt-1" data-status></p>
+      <ul class="mt-3 space-y-1" data-areas></ul>
+      <h3 class="mt-4 font-semibold" data-next hidden>Do these next</h3>
+      <ol class="mt-2 list-decimal space-y-1 ps-5" data-actions></ol>
+      <p class="mt-4 text-sm text-muted-foreground">Yes counts 1, partly 0.5, no or not sure 0, weighted by importance. Under 40 is Starting, 40–74 Building, 75+ Strong. A gap in a critical item caps the level at Building. This is a guide, not an audit or certification.</p>
+      <div class="mt-3 flex gap-2 text-sm print:hidden">
+        <button type="button" class="rounded-md border px-3 py-1.5" data-reset>Delete my answers</button>
+        <a class="rounded-md border px-3 py-1.5" href="/emergency-numbers/">Emergency numbers</a>
+      </div>
+    </section>
+    {kind === 'organisation-quick' && <AssessPromo />}
+  </main>
+</Layout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-assess]')
+    if (!root) return
+    const key = `assess-v1-${root.dataset.assess}`
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!
+    const items = [...root.querySelectorAll<HTMLElement>('[data-q]')]
+    const nosave = $('[data-nosave]') as HTMLInputElement
+    try {
+      const saved: Record<string, string> = JSON.parse(localStorage.getItem(key) ?? '{}')
+      for (const [id, label] of Object.entries(saved)) {
+        const input = root.querySelector<HTMLInputElement>(`input[name="${id}"][data-label="${label}"]`)
+        if (input) input.checked = true
+      }
+    } catch {}
+    const render = () => {
+      const saved: Record<string, string> = {}
+      const areas = new Map<string, { got: number; max: number; critical: boolean }>()
+      const gaps: { el: HTMLElement; rank: number }[] = []
+      let answered = 0
+      for (const el of items) {
+        const input = el.querySelector<HTMLInputElement>('input:checked')
+        if (!input) continue
+        answered++
+        saved[el.dataset.q!] = input.dataset.label!
+        if (input.value === 'na') continue
+        const w = Number(el.dataset.weight), v = Number(input.value)
+        const a = areas.get(el.dataset.area!) ?? { got: 0, max: 0, critical: false }
+        a.got += w * v; a.max += w; a.critical ||= w === 3 && v < 1
+        areas.set(el.dataset.area!, a)
+        if (v < 1) gaps.push({ el, rank: w * (1 - v) + (w === 3 ? 10 : 0) })
+      }
+      try {
+        if (nosave.checked) localStorage.removeItem(key)
+        else localStorage.setItem(key, JSON.stringify(saved))
+      } catch {}
+      const done = answered === items.length
+      $('[data-status]').textContent = done ? 'All questions answered.' : `${answered} of ${items.length} answered. Finish to see your result.`
+      $('[data-areas]').replaceChildren(...(done ? [...areas].map(([name, a]) => {
+        const score = Math.round((a.got / a.max) * 100)
+        const level = score < 40 ? 'Starting' : score < 75 || a.critical ? 'Building' : 'Strong'
+        const li = document.createElement('li')
+        li.textContent = `${name}: ${level} (${score}/100)`
+        return li
+      }) : []))
+      const top = done ? gaps.sort((a, b) => b.rank - a.rank).slice(0, 5) : []
+      $('[data-next]').hidden = !top.length
+      $('[data-actions]').replaceChildren(...top.map(({ el }) => {
+        const li = document.createElement('li')
+        const node = document.createElement(el.dataset.guide ? 'a' : 'span')
+        node.textContent = el.dataset.action!
+        if (node instanceof HTMLAnchorElement) { node.href = el.dataset.guide!; node.className = 'underline' }
+        li.append(node)
+        return li
+      }))
+    }
+    root.addEventListener('change', render)
+    $('[data-reset]').addEventListener('click', () => {
+      root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((i) => (i.checked = false))
+      render()
+    })
+    render()
+  })
+</script>

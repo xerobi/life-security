@@ -1,0 +1,17 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import AssessPromo from '@/components/AssessPromo.astro'
+import { assessments } from '@/data/assessments'
+---
+<Layout locale="en" title="Security assessment" description="Free personal and organisation security checks." path="assess">
+  <main id="main" class="mx-auto w-full max-w-3xl px-4 py-10">
+    <h1 class="text-3xl font-semibold">Security assessment</h1>
+    <p class="mt-2 text-muted-foreground">Free. Your answers stay in this browser.</p>
+    <ul class="mt-6 divide-y rounded-lg border">
+      {Object.entries(assessments).map(([id, a]) => (
+        <li><a class="block p-4 hover:bg-muted" href={`/assess/${id}/`}><span class="font-medium">{a.title}</span><span class="block text-sm text-muted-foreground">{a.intro} Free.</span></a></li>
+      ))}
+    </ul>
+    <AssessPromo />
+  </main>
+</Layout>

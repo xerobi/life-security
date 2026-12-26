@@ -111,7 +111,7 @@ const fullTitle =
   path === "" ? `${t.siteName} — ${title}` : `${title} · ${t.siteName}`;
 
 // hreflang only for languages that really have this page (not English fallbacks), so alternates match the sitemap.
-const isDocPage = path !== "" && path !== "404" && path !== "emergency-numbers";
+const isDocPage = path !== "" && path !== "404" && path !== "emergency-numbers" && !path.startsWith("assess");
 const translated =
   path === "404"
     ? []
@@ -420,6 +420,7 @@ const ld = jsonLd({
           © {new Date().getFullYear()} {t.copyrightHolders}.
           <a class="underline underline-offset-4 hover:text-foreground" href="https://github.com/xerobi/life-security/blob/main/LICENSE">MIT License</a>
         </p>
+        <a href="/assess/" class="hover:text-foreground">Security assessment</a>
         <a href={localePath(locale, "emergency-numbers")} class="flex items-center gap-1.5 hover:text-foreground"><SirenIcon className="size-4" aria-hidden="true" />{words(locale)[0]}</a>
         <a href="https://xerobi.com" class="flex items-center gap-2 text-base font-semibold text-foreground" dir="ltr">
           <XerobiMark class="size-5" /> Xerobi Labs

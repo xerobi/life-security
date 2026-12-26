@@ -1,0 +1,9 @@
+---
+import { BuildingsIcon } from '@phosphor-icons/react'
+import { PAID_URL } from '@/data/assessments'
+---
+<aside class="mt-8 rounded-lg border p-4 print:hidden">
+  <p class="flex items-center gap-2 font-semibold"><BuildingsIcon className="size-5" aria-hidden="true" />Organisation deep assessment (paid)</p>
+  <p class="mt-1 text-sm text-muted-foreground">A detailed readiness review by Xerobi Labs, with sign-in. It does not certify compliance.</p>
+  <a class="mt-3 inline-block rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-muted" href={PAID_URL}>Go to assessment.xerobi.com</a>
+</aside>
