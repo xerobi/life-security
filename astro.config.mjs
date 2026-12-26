@@ -6,6 +6,7 @@ import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
+import Sonda from 'sonda/vite'
 
 import { readBlogPages, readContentPages } from './sitemap-pages.mjs'
 import { wikiReferences } from './src/lib/wiki-references.mjs'
@@ -55,5 +56,10 @@ export default defineConfig({
   // Turns `[1]` into a citation linked to the numbered "References" list. Applies to .md and .mdx.
   markdown: { processor: satteri({ hastPlugins: [wikiReferences] }) },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    build: {
+      sourcemap: true,
+    },
+    plugins: [tailwindcss(), Sonda()],
+  },
 })

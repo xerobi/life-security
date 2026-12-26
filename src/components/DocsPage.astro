@@ -6,16 +6,14 @@ import Comments from "@/components/Comments.astro";
 import { DocsBreadcrumb } from "@/components/DocsBreadcrumb";
 import { DocsNav } from "@/components/DocsNav";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import H2 from "@/components/heading/H2.astro";
-import H3 from "@/components/heading/H3.astro";
-import H4 from "@/components/heading/H4.astro";
-import MdxLink from "@/components/MdxLink.astro";
 import Mermaid from "@/components/Mermaid.astro";
 import PageNav from "@/components/PageNav.astro";
 import PageTools from "@/components/PageTools.astro";
 import Sponsor from "@/components/Sponsor.astro";
 import { TableOfContents } from "@/components/TableOfContents";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { mdxComponents } from "@/components/wiki/mdx"
+import PageStatus from "@/components/wiki/PageStatus.astro"
 import { getStrings, type Locale, localeMeta, localePath } from "@/i18n/ui";
 import Layout from "@/layouts/Layout.astro";
 import {
@@ -126,6 +124,8 @@ const updated = modified
         )
       }
 
+      <PageStatus locale={locale} doc={doc} />
+
       <Separator className="mt-4"/>
 
       {
@@ -142,7 +142,7 @@ const updated = modified
         dir={localeMeta[contentLocale].dir}
         class="prose mt-4 max-w-3xl prose-headings:font-semibold prose-h2:mt-10 prose-h2:text-2xl prose-a:underline-offset-4 prose-a:break-words prose-img:rounded-lg"
       >
-        <Content components={{ a: MdxLink, h2: H2, h3: H3, h4: H4 }} />
+        <Content components={mdxComponents} />
       </article>
 
       {

@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<aside
+  aria-label={title}
+  class="my-6 rounded-lg border bg-muted/40 text-sm sm:float-end sm:ms-6 sm:mt-2 sm:w-72"
+>
+  <div class="border-b px-3 py-2 text-center text-base font-semibold">{title}</div>
+  <dl class="my-0! divide-y">
+    <slot />
+  </dl>
+</aside>

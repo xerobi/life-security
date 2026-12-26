@@ -24,6 +24,10 @@ const docs = defineCollection({
       .optional(),
     pubDate: z.coerce.date().optional(),
     updatedDate: z.coerce.date().optional(),
+    /** Written by `stamp.mjs review` after a person has checked the page. Never edit by hand. */
+    review: z.object({ date: z.coerce.date(), by: z.string(), hash: z.string() }).optional(),
+    /** Translations only: hash of the English text they were made from (`stamp.mjs translation`). */
+    sourceHash: z.string().optional(),
     /** Shown as an accordion at the end of the page and published as FAQPage data (answer engines quote these). */
     faq: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),
   }),

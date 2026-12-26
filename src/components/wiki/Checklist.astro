@@ -1,0 +1,74 @@
+---
+import { wikiStrings } from './strings'
+
+interface Props {
+  /** Unique on its page and never renamed, or readers lose their ticks. */
+  id: string
+}
+
+const { id } = Astro.props
+const t = wikiStrings(Astro.currentLocale)
+---
+
+<div class="wiki-checklist my-6 flow-root" data-checklist={id}>
+  <slot />
+  <button type="button" class="rounded-md border px-3 py-1 text-sm" data-reset hidden>{t.reset}</button>
+</div>
+
+<style is:global>
+  .wiki-checklist[data-ready] > ul {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  .wiki-checklist input {
+    margin-inline-end: 0.6rem;
+  }
+</style>
+
+<script>
+  // Ticks stay in this browser only. Without JavaScript the list is still readable.
+  function setup() {
+    for (const list of document.querySelectorAll<HTMLElement>('[data-checklist]:not([data-ready])')) {
+      const key = `checklist:${location.pathname}:${list.dataset.checklist}`
+      let done = new Set<string>()
+      try {
+        done = new Set(JSON.parse(localStorage.getItem(key) ?? '[]'))
+      } catch {
+        // Storage can be blocked; the list then works without saving.
+      }
+      const save = () => {
+        try {
+          localStorage.setItem(key, JSON.stringify([...done]))
+        } catch {
+          // Same as above.
+        }
+      }
+      for (const item of list.querySelectorAll<HTMLLIElement>(':scope > ul > li')) {
+        // Saved by text, so editing or reordering items never ticks the wrong one.
+        const text = item.textContent?.trim() ?? ''
+        const label = document.createElement('label')
+        const box = document.createElement('input')
+        box.type = 'checkbox'
+        box.checked = done.has(text)
+        box.addEventListener('change', () => {
+          if (box.checked) done.add(text)
+          else done.delete(text)
+          save()
+        })
+        label.append(box, ...item.childNodes)
+        item.append(label)
+      }
+      const reset = list.querySelector<HTMLButtonElement>('[data-reset]')
+      if (reset) {
+        reset.hidden = false
+        reset.addEventListener('click', () => {
+          done.clear()
+          save()
+          for (const box of list.querySelectorAll('input')) box.checked = false
+        })
+      }
+      list.dataset.ready = ''
+    }
+  }
+  document.addEventListener('astro:page-load', setup)
+</script>

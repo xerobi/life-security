@@ -10,7 +10,7 @@
  * A marker becomes a citation only if the page has a numbered list under "References" (or "Sources") that
  * contains every number in it. Anything else, and text in code or links, is left exactly as written.
  */
-const HEADINGS = new Set([
+export const HEADINGS = new Set([
   'references',
   'sources',
   'তথ্যসূত্র',

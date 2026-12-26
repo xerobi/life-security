@@ -1,0 +1,34 @@
+---
+// Wrap a Markdown numbered list. Citations and links inside it keep working.
+---
+
+<div class="wiki-steps flow-root"><slot /></div>
+
+<style is:global>
+  .wiki-steps > ol {
+    list-style: none;
+    padding-inline-start: 0;
+    counter-reset: wiki-step;
+  }
+  .wiki-steps > ol > li {
+    position: relative;
+    counter-increment: wiki-step;
+    margin-block: 1rem;
+    padding-inline-start: 3rem;
+    min-height: 2rem;
+  }
+  .wiki-steps > ol > li::before {
+    content: counter(wiki-step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import { glossary } from '@/data/glossary'
+
+interface Props {
+  /** Key in src/data/glossary.ts. Also the visible text when there is no slot content. */
+  term: string
+}
+
+const { term } = Astro.props
+const entry = glossary[term]
+if (!entry) throw new Error(`"${term}" is not in src/data/glossary.ts`)
+const definition = entry.definition[Astro.currentLocale ?? 'en'] ?? entry.definition.en
+---
+
+<button type="button" class="abbr-term cursor-help underline decoration-dotted underline-offset-4" data-definition={definition} aria-description={definition}><slot>{term}</slot></button>
+
+<script>
+  // One shared tooltip: hover, keyboard focus and tap all open it; Escape and scrolling close it.
+  let tip: HTMLDivElement | undefined
+
+  const hide = () => tip?.remove()
+
+  function show(event: Event) {
+    const term = (event.target as Element).closest?.<HTMLElement>('.abbr-term')
+    if (!term) return
+    tip ??= Object.assign(document.createElement('div'), {
+      role: 'tooltip',
+      className:
+        'fixed z-50 max-w-[min(20rem,calc(100vw-1rem))] rounded-md border bg-popover px-3 py-2 text-xs font-medium text-popover-foreground shadow-md',
+    })
+    tip.textContent = term.dataset.definition ?? ''
+    document.body.append(tip)
+    const at = term.getBoundingClientRect()
+    const left = Math.min(at.left, window.innerWidth - tip.offsetWidth - 8)
+    const below = at.bottom + 6
+    const top =
+      below + tip.offsetHeight > window.innerHeight ? at.top - tip.offsetHeight - 6 : below
+    tip.style.left = `${Math.max(8, left)}px`
+    tip.style.top = `${top}px`
+  }
+
+  for (const name of ['pointerover', 'focusin', 'click']) document.addEventListener(name, show)
+  for (const name of ['pointerout', 'focusout'])
+    document.addEventListener(name, (event) => {
+      if ((event.target as Element).closest?.('.abbr-term')) hide()
+    })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hide()
+  })
+  document.addEventListener('scroll', hide, { passive: true })
+  document.addEventListener('astro:before-swap', hide)
+</script>

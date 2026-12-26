@@ -23,7 +23,8 @@
     "mobile:run:android": "bun run mobile:build && bunx cap run android",
     "mobile:run:ios": "bun run mobile:build && bunx cap run ios",
     "lint": "biome check .",
-    "fix": "biome check --write ."
+    "fix": "biome check --write .",
+    "knip": "knip"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.1",
@@ -67,12 +68,15 @@
     "@capacitor/cli": "^9.2.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@xerobi/biome": "^0.2.8",
+    "knip": "^6.58.0",
     "lefthook": "^2.3.3",
     "pagefind": "^1.6.0",
+    "sonda": "^0.14.0",
+    "typescript": "^7.1.2",
     "wrangler": "^4.148.0"
   }
 }

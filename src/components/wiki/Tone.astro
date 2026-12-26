@@ -1,0 +1,11 @@
+---
+import { type ToneName, toneText } from './tones'
+
+interface Props {
+  type: ToneName
+}
+
+const { type } = Astro.props
+---
+
+<strong class={`font-semibold ${toneText[type]}`}><slot /></strong>

@@ -1,0 +1,38 @@
+---
+import { wikiStrings } from './strings'
+
+interface Props {
+  /** A file in `public/`. */
+  src: string
+  alt: string
+  credit: string
+  license: string
+  /** Numbered points on the image as [left %, top %], matching the list in the slot. */
+  markers?: [number, number][]
+}
+
+const { src, alt, credit, license, markers = [] } = Astro.props
+if (!alt || !credit || !license) throw new Error(`Figure ${src} needs alt, credit and license`)
+const t = wikiStrings(Astro.currentLocale)
+---
+
+<figure class="my-6 flow-root">
+  <div class="relative mx-auto w-fit" dir="ltr">
+    <img src={src} alt={alt} loading="lazy" class="my-0! max-w-full rounded-lg border" />
+    {
+      markers.map(([x, y], i) => (
+        <span
+          aria-hidden="true"
+          class="absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-red-700 text-sm font-bold text-white"
+          style={`left:${x}%;top:${y}%`}
+        >
+          {i + 1}
+        </span>
+      ))
+    }
+  </div>
+  <figcaption class="text-start">
+    <slot />
+    <div class="text-xs">{t.credit}: {credit} · {t.license}: {license}</div>
+  </figcaption>
+</figure>

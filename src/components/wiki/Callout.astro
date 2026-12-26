@@ -1,0 +1,17 @@
+---
+import { type ToneName, toneBox, toneText } from './tones'
+
+interface Props {
+  type: ToneName
+  /** Required so that translated pages show a translated label, and color is never the only signal. */
+  title: string
+}
+
+const { type, title } = Astro.props
+const symbol = { info: 'ℹ', success: '✓', warning: '⚠', danger: '⛔' }[type]
+---
+
+<aside class={`my-6 flow-root rounded-md border-s-4 px-4 py-3 [&>:last-child]:mb-0 [&>p]:my-2 ${toneBox[type]}`}>
+  <div class={`mb-2 font-semibold ${toneText[type]}`}><span aria-hidden="true">{symbol} </span>{title}</div>
+  <slot />
+</aside>
