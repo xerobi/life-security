@@ -225,6 +225,8 @@ Plain English, short sentences, one idea per paragraph, "you" for the reader. De
 
 Translate only a finished English page, keeping the same path, citation numbers, source list and structure. Translate the prose, not the URLs. If you find an error, fix English first. A missing translation falls back to English, so a partial or uncertain translation is worse than none. Citations render only under these headings: `Sources`, `References`, `তথ্যসূত্র`, `المراجع`, `संदर्भ`, `Referencias`, `Références`. For another language, add its heading to `HEADINGS` in `src/lib/wiki-references.mjs` first. Flag safety-critical translations for a native-speaker review.
 
+In components, translate the visible text and `title`, `label`, `name` and `alt`. Keep component names, `type` values, `Checklist` ids, `Figure` markers and glossary keys exactly as in English. Keep `Abbr` term keys and add the translated definition to `src/data/glossary.ts`. Check that links inside `Threat` still resolve. Never copy the English page's `review` into a translation. When finished, run `stamp.mjs translation` as described above.
+
 ## Checks
 
 ```sh
@@ -241,4 +243,7 @@ Before finishing, confirm:
 - [ ] Every claim has a source you read, and the source says what the page says.
 - [ ] Nothing repeats another page, including in different words.
 - [ ] English is updated, and stale translations are listed in your report.
+- [ ] Country-specific claims are inside `Region`, urgent ordered actions use `Steps`, and no emergency step is a `Checklist` or hidden in a tooltip.
+- [ ] Every new glossary entry and image has a source or license you checked.
+- [ ] You did not add, edit or run a `review` stamp.
 - [ ] Edge cases are covered or deliberately left out with a reason.

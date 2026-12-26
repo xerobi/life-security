@@ -49,3 +49,12 @@ Go through each group. Add to the page only what applies, with a source.
 - Two pages with a fair claim to a topic: the narrower hazard page owns the detail; overview pages link to it.
 - A safety-critical step needed on two pages still has one home. Put the link at the top where it is needed, and ask the maintainer if a link would cost time in an emergency.
 - Moving or splitting a page: update links, `meta.json`, assessment `guide` paths and the path in `src/data/share-links.json` (keep the code).
+
+## Components
+
+- Page reads correctly without JavaScript, when printed and with a screen reader: tooltips, ticks and diagrams may be missing.
+- Color, highlight and icons removed: is the meaning still clear?
+- Phone width and right-to-left languages: info box, diagram labels and image markers.
+- A renamed `Checklist` id, moved page or reworded item loses readers' ticks.
+- An edited page shows as changed since review. Report it; do not restamp it.
+- A reader outside every `Region` listed: say what is not covered.
