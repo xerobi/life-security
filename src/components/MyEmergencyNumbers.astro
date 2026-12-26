@@ -1,8 +1,10 @@
 ---
 import { ListIcon, SirenIcon, XIcon } from '@phosphor-icons/react'
+
 import Numbers from '@/components/Numbers.astro'
+import { type Locale, localePath } from '@/i18n/ui'
 import { countries, extra, words } from '@/lib/emergency'
-import { localePath, type Locale } from '@/i18n/ui'
+
 const { locale, banner = false } = Astro.props as { locale: Locale; banner?: boolean }
 const w = words(locale)
 const all = countries(locale).flatMap((g) => g.list).sort((a, b) => a.label.localeCompare(b.label, locale))
@@ -25,6 +27,8 @@ const all = countries(locale).flatMap((g) => g.list).sort((a, b) => a.label.loca
 </section>
 
 <script>
+  import { must } from '@/lib/must'
+
   const KEY = 'emergency-country'
   // Country from Cloudflare (same site, no permission prompt), else from the time zone. Never from the language: it is often wrong.
   async function detect() {
@@ -34,10 +38,13 @@ const all = countries(locale).flatMap((g) => g.list).sort((a, b) => a.label.loca
       if (code) return code
     } catch {}
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const codes = [...document.querySelectorAll<HTMLElement>('[data-country]')].map((e) => e.dataset.country!)
+    const codes = [...document.querySelectorAll<HTMLElement>('[data-country]')].map((e) => must(e.dataset.country))
     return codes.find((code) => {
       if (code.length !== 2) return false
-      const region = new Intl.Locale('und', { region: code }) as any
+      const region = new Intl.Locale('und', { region: code }) as Intl.Locale & {
+      getTimeZones?: () => string[]
+      timeZones?: string[]
+    }
       return (region.getTimeZones?.() ?? region.timeZones)?.includes(zone)
     })
   }
@@ -46,16 +53,21 @@ const all = countries(locale).flatMap((g) => g.list).sort((a, b) => a.label.loca
     if (!root) return
     if (root.hasAttribute('data-banner')) {
       // Dismissed for this browser session only, so the numbers come back on the next visit.
-      try { if (sessionStorage.getItem('emergency-dismissed')) return void ((root as HTMLElement).hidden = true) } catch {}
+      try { if (sessionStorage.getItem('emergency-dismissed')) {
+      ;(root as HTMLElement).hidden = true
+      return
+    } } catch {}
       root.querySelector('[data-dismiss]')?.addEventListener('click', () => {
         ;(root as HTMLElement).hidden = true
         try { sessionStorage.setItem('emergency-dismissed', '1') } catch {}
       })
     }
-    const select = root.querySelector('select')!
+    const select = must(root.querySelector('select'))
     const show = (code: string) => {
       select.value = code
-      root.querySelectorAll<HTMLElement>('[data-country]').forEach((e) => (e.hidden = e.dataset.country !== code))
+      root.querySelectorAll<HTMLElement>('[data-country]').forEach((e) => {
+      e.hidden = e.dataset.country !== code
+    })
     }
     select.addEventListener('change', () => {
       show(select.value)

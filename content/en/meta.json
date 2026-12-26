@@ -1,12 +1,12 @@
 {
-    "$schema": "../../src/lib/meta.schema.json",
-    "pages": [
-        "personal-safety",
-        "digital",
-        "ai-safety",
-        "health-environment",
-        "money-identity",
-        "emergency-survival",
-        "resources"
-    ]
+  "$schema": "../../src/lib/meta.schema.json",
+  "pages": [
+    "personal-safety",
+    "digital",
+    "ai-safety",
+    "health-environment",
+    "money-identity",
+    "emergency-survival",
+    "resources"
+  ]
 }

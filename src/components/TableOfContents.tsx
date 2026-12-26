@@ -1,6 +1,8 @@
 import * as React from 'react'
+
 import { ArrowUpIcon, ListBulletsIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
+
 import type { TocHeading } from '@/lib/docs'
 
 /** x position of the track line for each heading depth; h3 steps inward. */
@@ -25,14 +27,18 @@ function useActiveHeading(items: TocHeading[]) {
   const update = React.useRef<() => void>(() => {})
 
   React.useEffect(() => {
-    const elements = items.map((i) => document.getElementById(i.slug)).filter((el): el is HTMLElement => !!el)
+    const elements = items
+      .map((i) => document.getElementById(i.slug))
+      .filter((el): el is HTMLElement => !!el)
     if (!elements.length) return
     let frame = 0
     update.current = () => {
       frame = 0
       if (locked.current) return
       const threshold = Math.max(96, window.innerHeight * 0.3)
-      const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      const atBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
       let current = elements[0]
       if (atBottom) current = elements[elements.length - 1]
       else for (const el of elements) if (el.getBoundingClientRect().top <= threshold) current = el
@@ -96,7 +102,11 @@ function TocList({
     const measure = () => {
       // Only the <li> rows: the list also holds the two absolutely positioned track layers.
       const rows = Array.from(list.querySelectorAll<HTMLElement>(':scope > li')).map((li, i) => {
-        return { top: li.offsetTop, bottom: li.offsetTop + li.offsetHeight, x: lineX(items[i].depth) }
+        return {
+          top: li.offsetTop,
+          bottom: li.offsetTop + li.offsetHeight,
+          x: lineX(items[i].depth),
+        }
       })
       setGeo({ height: list.offsetHeight, rows })
     }
@@ -144,7 +154,13 @@ function TocList({
       fill="none"
       className="absolute start-0 top-0 overflow-visible rtl:-scale-x-100"
     >
-      <path d={path} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d={path}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 
@@ -161,7 +177,12 @@ function TocList({
               'pointer-events-none absolute inset-0 motion-reduce:transition-none',
               animate && 'transition-[clip-path] duration-300 ease-out',
             )}
-            style={{ color: THUMB_COLOR, clipPath: thumb ? `inset(${thumb.top}px 0 ${geo.height - thumb.bottom}px 0)` : 'inset(0 0 100% 0)' }}
+            style={{
+              color: THUMB_COLOR,
+              clipPath: thumb
+                ? `inset(${thumb.top}px 0 ${geo.height - thumb.bottom}px 0)`
+                : 'inset(0 0 100% 0)',
+            }}
           >
             {track}
           </div>
@@ -216,10 +237,20 @@ function useScrollProgress() {
 }
 
 const TOP_LABEL: Record<string, string> = {
-  en: 'Back to top', bn: 'উপরে যান', 'zh-Hans': '回到顶部', hi: 'ऊपर जाएँ', es: 'Volver arriba', ar: 'العودة إلى الأعلى',
-  fr: 'Haut de page', ru: 'Наверх', pt: 'Voltar ao topo', ur: 'اوپر جائیں', id: 'Kembali ke atas',
+  en: 'Back to top',
+  bn: 'উপরে যান',
+  'zh-Hans': '回到顶部',
+  hi: 'ऊपर जाएँ',
+  es: 'Volver arriba',
+  ar: 'العودة إلى الأعلى',
+  fr: 'Haut de page',
+  ru: 'Наверх',
+  pt: 'Voltar ao topo',
+  ur: 'اوپر جائیں',
+  id: 'Kembali ke atas',
 }
-const FAB = 'grid size-11 cursor-pointer place-items-center rounded-full border bg-background text-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
+const FAB =
+  'grid size-11 cursor-pointer place-items-center rounded-full border bg-background text-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 
 interface Props {
   items: TocHeading[]
@@ -252,47 +283,95 @@ export function TableOfContents({ items, title, variant, lang = 'en' }: Props) {
 
   if (variant === 'fab') {
     const topLabel = TOP_LABEL[lang] ?? TOP_LABEL.en
-    const toTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    const toTop = () =>
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      })
     return (
       <>
-      {/* Desktop: reading progress along the top edge. */}
-      <div aria-hidden className="pointer-events-none fixed start-0 top-0 z-50 hidden h-0.5 bg-sidebar-primary lg:block" style={{ width: `${progress * 100}%` }} />
-      <div ref={rootRef} data-pagefind-ignore className="fixed end-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex flex-col items-end gap-3 lg:bottom-6">
-        {items.length > 0 && (
-          <div className="relative xl:hidden">
-            {open && (
-              <nav aria-label={title} className="absolute end-0 bottom-full mb-2 max-h-[60dvh] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-2xl border bg-popover p-2 shadow-xl">
-                <ul>
-                  {items.map((item) => (
-                    <li key={item.slug}>
-                      <a
-                        href={`#${item.slug}`}
-                        onClick={() => { select(item.slug); setOpen(false) }}
-                        aria-current={active === item.slug ? 'location' : undefined}
-                        style={{ paddingInlineStart: item.depth >= 3 ? 24 : 12 }}
-                        className={cn('block rounded-lg py-2 pe-3 text-sm font-medium leading-snug text-muted-foreground hover:bg-muted', active === item.slug && 'text-sidebar-primary')}
-                      >
-                        {item.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-            <button type="button" className={cn(FAB, 'relative')} aria-label={title} title={title} aria-expanded={open} onClick={() => setOpen(!open)}>
-              <ListBulletsIcon className="size-5" aria-hidden />
-              {/* Reading progress around the edge. */}
-              <svg aria-hidden viewBox="0 0 44 44" fill="none" className="pointer-events-none absolute -inset-px size-11 -rotate-90">
-                <circle cx="22" cy="22" r="20.75" pathLength="1" stroke="var(--sidebar-primary)" strokeWidth="2.5" strokeDasharray="1" strokeDashoffset={1 - progress} />
-              </svg>
-            </button>
-          </div>
-        )}
-        {/* Kept in the layout while hidden, so the contents button never jumps. */}
-        <button type="button" className={cn(FAB, progress < 0.05 && 'invisible')} aria-label={topLabel} title={topLabel} onClick={toTop}>
-          <ArrowUpIcon className="size-5" aria-hidden />
-        </button>
-      </div>
+        {/* Desktop: reading progress along the top edge. */}
+        <div
+          aria-hidden
+          className="pointer-events-none fixed start-0 top-0 z-50 hidden h-0.5 bg-sidebar-primary lg:block"
+          style={{ width: `${progress * 100}%` }}
+        />
+        <div
+          ref={rootRef}
+          data-pagefind-ignore
+          className="fixed end-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex flex-col items-end gap-3 lg:bottom-6"
+        >
+          {items.length > 0 && (
+            <div className="relative xl:hidden">
+              {open && (
+                <nav
+                  aria-label={title}
+                  className="absolute end-0 bottom-full mb-2 max-h-[60dvh] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-2xl border bg-popover p-2 shadow-xl"
+                >
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item.slug}>
+                        <a
+                          href={`#${item.slug}`}
+                          onClick={() => {
+                            select(item.slug)
+                            setOpen(false)
+                          }}
+                          aria-current={active === item.slug ? 'location' : undefined}
+                          style={{ paddingInlineStart: item.depth >= 3 ? 24 : 12 }}
+                          className={cn(
+                            'block rounded-lg py-2 pe-3 text-sm font-medium leading-snug text-muted-foreground hover:bg-muted',
+                            active === item.slug && 'text-sidebar-primary',
+                          )}
+                        >
+                          {item.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+              <button
+                type="button"
+                className={cn(FAB, 'relative')}
+                aria-label={title}
+                title={title}
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+              >
+                <ListBulletsIcon className="size-5" aria-hidden />
+                {/* Reading progress around the edge. */}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 44 44"
+                  fill="none"
+                  className="pointer-events-none absolute -inset-px size-11 -rotate-90"
+                >
+                  <circle
+                    cx="22"
+                    cy="22"
+                    r="20.75"
+                    pathLength="1"
+                    stroke="var(--sidebar-primary)"
+                    strokeWidth="2.5"
+                    strokeDasharray="1"
+                    strokeDashoffset={1 - progress}
+                  />
+                </svg>
+              </button>
+            </div>
+          )}
+          {/* Kept in the layout while hidden, so the contents button never jumps. */}
+          <button
+            type="button"
+            className={cn(FAB, progress < 0.05 && 'invisible')}
+            aria-label={topLabel}
+            title={topLabel}
+            onClick={toTop}
+          >
+            <ArrowUpIcon className="size-5" aria-hidden />
+          </button>
+        </div>
       </>
     )
   }
@@ -301,7 +380,10 @@ export function TableOfContents({ items, title, variant, lang = 'en' }: Props) {
 
   return (
     <nav aria-label={title} className="grid gap-3">
-      <h2 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase" style={{ textTransform: 'uppercase' }}>
+      <h2
+        className="text-xs font-semibold tracking-widest text-muted-foreground uppercase"
+        style={{ textTransform: 'uppercase' }}
+      >
         {title}
       </h2>
       <TocList items={items} active={active} onSelect={select} />

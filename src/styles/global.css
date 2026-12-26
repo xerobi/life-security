@@ -3,13 +3,11 @@
 @import "@xerobi/ui/styles.css";
 
 @import "@fontsource-variable/inter";
-@import '@fontsource-variable/noto-sans-bengali';
-@import '@fontsource-variable/noto-sans-arabic';
+@import "@fontsource-variable/noto-sans-bengali";
+@import "@fontsource-variable/noto-sans-arabic";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
-
-
 
 @layer base {
   * {
@@ -85,6 +83,15 @@
   }
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: rgba(100, 100, 100, 0.5) transparent;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(docs-content) {
     animation: 120ms ease-in both vt-out;
@@ -102,10 +109,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: must override view transition animations for reduced motion */
     animation: none !important;
   }
 }
@@ -123,9 +130,9 @@ html {
 
 /* Arabic joins letters; any letter-spacing breaks the joins. */
 :lang(ar) * {
+  /* biome-ignore lint/complexity/noImportantStyles: must override tracking utilities so Arabic letters stay joined */
   letter-spacing: normal !important;
 }
-
 
 /* =============================================================================
  * SCROLLBAR
@@ -144,15 +151,6 @@ html {
   background-color: rgba(100, 100, 100, 0.5);
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-
-*:hover {
-  scrollbar-color: rgba(100, 100, 100, 0.5) transparent;
-}
-
 @utility container {
   margin-inline: auto;
   width: 100%;
@@ -165,16 +163,17 @@ html {
   max-width: 768px;
 }
 
-
 /* Heading copy-link button: hidden until its heading is hovered or the button is focused. */
 [data-heading-link] {
   opacity: 0;
-  transition: opacity 150ms, color 150ms;
+  transition:
+    opacity 150ms,
+    color 150ms;
 }
 
-:is(h2, h3, h4):hover>[data-heading-link],
 [data-heading-link]:focus-visible,
-[data-heading-link][data-copied] {
+[data-heading-link][data-copied],
+:is(h2, h3, h4):hover > [data-heading-link] {
   opacity: 1;
 }
 
@@ -206,13 +205,12 @@ html {
   }
 }
 
-
 .nav-caret {
   transform: rotate(-90deg);
   transition: transform 150ms;
 }
 
-[dir='rtl'] .nav-caret {
+[dir="rtl"] .nav-caret {
   transform: rotate(90deg);
 }
 
@@ -240,12 +238,34 @@ html {
   }
 }
 /* Wiki-style citations (see src/lib/wiki-references.mjs) */
-.prose sup.cite { line-height: 0; white-space: nowrap; scroll-margin-top: 7rem; }
-.prose sup.cite a { text-decoration: none; font-weight: 500; padding-inline: 0.05em; }
-.prose sup.cite a:hover { text-decoration: underline; }
-.prose li[id^='ref-'] { scroll-margin-top: 7rem; overflow-wrap: anywhere; }
-.prose .cite-back a { text-decoration: none; font-size: 0.8em; font-weight: 600; margin-inline-end: 0.2em; }
-.prose sup.cite:target, .prose li[id^='ref-']:target { background: color-mix(in oklab, var(--primary) 18%, transparent); border-radius: 0.25rem; }
+.prose sup.cite {
+  line-height: 0;
+  white-space: nowrap;
+  scroll-margin-top: 7rem;
+}
+.prose .cite-back a {
+  text-decoration: none;
+  font-size: 0.8em;
+  font-weight: 600;
+  margin-inline-end: 0.2em;
+}
+.prose sup.cite a {
+  text-decoration: none;
+  font-weight: 500;
+  padding-inline: 0.05em;
+}
+.prose sup.cite a:hover {
+  text-decoration: underline;
+}
+.prose li[id^="ref-"] {
+  scroll-margin-top: 7rem;
+  overflow-wrap: anywhere;
+}
+.prose sup.cite:target,
+.prose li[id^="ref-"]:target {
+  background: color-mix(in oklab, var(--primary) 18%, transparent);
+  border-radius: 0.25rem;
+}
 
 /* Wide tables scroll on their own instead of stretching the page. */
 .prose table {
@@ -256,5 +276,10 @@ html {
 }
 
 /* Diagrams sit in the middle, with their caption below. */
-.mermaid-diagram svg { display: block; margin-inline: auto; }
-.prose figure > figcaption { text-align: center; }
+.mermaid-diagram svg {
+  display: block;
+  margin-inline: auto;
+}
+.prose figure > figcaption {
+  text-align: center;
+}

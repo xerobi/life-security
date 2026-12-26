@@ -1,9 +1,16 @@
 import { CheckIcon } from '@phosphor-icons/react'
-import { DirectionProvider } from '@xerobi/ui/direction'
 import { Button } from '@xerobi/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@xerobi/ui/dropdown-menu'
-import { Icon, type IconName } from './icons'
+import { DirectionProvider } from '@xerobi/ui/direction'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@xerobi/ui/dropdown-menu'
+
 import type { Locale } from '@/i18n/ui'
+
+import { Icon, type IconName } from './icons'
 
 export interface Alternate {
   locale: string
@@ -39,7 +46,7 @@ export function LanguageSwitcher({ current, dir, label, alternates }: Props) {
     <DirectionProvider direction={dir}>
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={label} />}>
-          <Icon name={flagName} size={16} className='rounded-sm' />
+          <Icon name={flagName} size={16} className="rounded-sm" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-fit">
           {alternates.map((alt) => (
@@ -49,7 +56,11 @@ export function LanguageSwitcher({ current, dir, label, alternates }: Props) {
               className="justify-between cursor-pointer"
             >
               <span className="flex items-center gap-2">
-                <Icon name={localeToFlag[alt.locale] ?? 'flag-us'} size={16} className='rounded-sm' />
+                <Icon
+                  name={localeToFlag[alt.locale] ?? 'flag-us'}
+                  size={16}
+                  className="rounded-sm"
+                />
                 {alt.label}
               </span>
               {alt.locale === current && <CheckIcon aria-hidden />}

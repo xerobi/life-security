@@ -1,10 +1,12 @@
 ---
-import Layout from '@/layouts/Layout.astro'
 import { AmbulanceIcon, FireTruckIcon, GlobeIcon, MagnifyingGlassIcon, PhoneIcon, PoliceCarIcon, SirenIcon } from '@phosphor-icons/react'
+
 import Dial from '@/components/Dial.astro'
 import MyEmergencyNumbers from '@/components/MyEmergencyNumbers.astro'
-import { countries, extra, source, words } from '@/lib/emergency'
 import type { Locale } from '@/i18n/ui'
+import Layout from '@/layouts/Layout.astro'
+import { countries, extra, source, words } from '@/lib/emergency'
+
 const { locale } = Astro.props as { locale: Locale }
 const w = words(locale)
 const columns = [[GlobeIcon, extra(locale)[1]], [PoliceCarIcon, w[1]], [AmbulanceIcon, w[2]], [FireTruckIcon, w[3]], [PhoneIcon, w[4]]] as const
@@ -48,6 +50,8 @@ const columns = [[GlobeIcon, extra(locale)[1]], [PoliceCarIcon, w[1]], [Ambulanc
 </Layout>
 
 <script>
+  import { must } from '@/lib/must'
+
   document.addEventListener('input', (e) => {
     const input = e.target as HTMLInputElement
     if (!input.matches('[data-filter]')) return
@@ -55,7 +59,7 @@ const columns = [[GlobeIcon, extra(locale)[1]], [PoliceCarIcon, w[1]], [Ambulanc
     document.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
       let found = false
       group.querySelectorAll<HTMLElement>('[data-name]').forEach((li) => {
-        li.hidden = !li.dataset.name!.includes(q)
+        li.hidden = !must(li.dataset.name).includes(q)
         found ||= !li.hidden
       })
       group.hidden = !found

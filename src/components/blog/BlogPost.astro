@@ -1,17 +1,19 @@
 ---
-import { render } from 'astro:content'
-import { getStrings, localeMeta, localePath, type Locale } from '@/i18n/ui'
-import { formatDate, type Post } from '@/lib/blog'
-import Layout from '@/layouts/Layout.astro'
-import MdxLink from '@/components/MdxLink.astro'
+import { ArrowLeftIcon } from '@phosphor-icons/react'
+
+import Comments from '@/components/Comments.astro'
 import H2 from '@/components/heading/H2.astro'
 import H3 from '@/components/heading/H3.astro'
 import H4 from '@/components/heading/H4.astro'
+import MdxLink from '@/components/MdxLink.astro'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
-import Comments from '@/components/Comments.astro'
+import { getStrings, type Locale, localeMeta, localePath } from '@/i18n/ui'
+import Layout from '@/layouts/Layout.astro'
+import { formatDate, type Post } from '@/lib/blog'
 import { gitDate } from '@/lib/git-dates.mjs'
-import { ArrowLeftIcon } from '@phosphor-icons/react'
+
+import { render } from 'astro:content'
 
 interface Props {
   locale: Locale

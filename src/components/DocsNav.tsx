@@ -7,6 +7,7 @@ import {
   FolderIcon,
   GearIcon,
   GlobeIcon,
+  type Icon,
   InfoIcon,
   KeyIcon,
   LightningIcon,
@@ -15,12 +16,11 @@ import {
   RocketIcon,
   ShieldCheckIcon,
   WrenchIcon,
-  type Icon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import type { NavGroup, NavNode } from '@/lib/docs'
+
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import { Ripple } from "@xerobi/ui/ripple"
+import type { NavGroup, NavNode } from '@/lib/docs'
 
 /** Map the `icon` value (page frontmatter or `meta.json`) to a Phosphor icon. Add more here as needed. */
 export const docIcons: Record<string, Icon> = {
@@ -49,7 +49,9 @@ const row = (touch?: boolean) =>
 function NodeIcon({ name, active }: { name?: string; active?: boolean }) {
   // Icons only appear when set (frontmatter `icon` or `meta.json`), so mixed lists stay tidy.
   const Component = name && docIcons[name]
-  return Component ? <Component className="size-4 shrink-0" weight={active ? 'fill' : 'regular'} aria-hidden /> : null
+  return Component ? (
+    <Component className="size-4 shrink-0" weight={active ? 'fill' : 'regular'} aria-hidden />
+  ) : null
 }
 
 interface NodesProps {
@@ -71,7 +73,11 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
                 <a
                   href={node.href}
                   aria-current={node.active ? 'page' : undefined}
-                  className={cn(row(touch), node.active && 'bg-sidebar-accent font-medium text-sidebar-primary hover:text-sidebar-primary')}
+                  className={cn(
+                    row(touch),
+                    node.active &&
+                      'bg-sidebar-accent font-medium text-sidebar-primary hover:text-sidebar-primary',
+                  )}
                 >
                   <NodeIcon name={node.icon} active={node.active} />
                   <span className="min-w-0 flex-1 line-clamp-1">{node.title}</span>
@@ -80,7 +86,7 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
             )
           case 'link':
             return (
-              <li key={`${node.href}-${i}`}>
+              <li key={`${node.href}-${node.title}`}>
                 <a
                   href={node.href}
                   target={node.external ? '_blank' : undefined}
@@ -96,6 +102,7 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
           case 'separator':
             return node.title ? (
               <li
+                // biome-ignore lint/suspicious/noArrayIndexKey: separators have no identity and the list is static
                 key={`sep-${i}`}
                 role="presentation"
                 className="px-2 pt-4 pb-1 text-xs font-semibold text-foreground uppercase"
@@ -103,7 +110,10 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
                 {node.title}
               </li>
             ) : (
-              <li key={`sep-${i}`} role="separator" className="mx-2 my-2 border-t" />
+              // biome-ignore lint/suspicious/noArrayIndexKey: separators have no identity and the list is static
+              <li key={`sep-${i}`} className="mx-2 my-2">
+                <hr />
+              </li>
             )
           case 'folder':
             if (!node.collapsible) {
@@ -121,7 +131,9 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
             return (
               <li key={node.id}>
                 <Collapsible defaultOpen={node.defaultOpen || node.active}>
-                  <CollapsibleTrigger className={cn(row(touch), 'font-medium', node.active && 'text-foreground')}>
+                  <CollapsibleTrigger
+                    className={cn(row(touch), 'font-medium', node.active && 'text-foreground')}
+                  >
                     <NodeIcon name={node.icon} />
                     <span className="min-w-0 flex-1">{node.title}</span>
                     <CaretDownIcon className="nav-caret size-4 shrink-0" aria-hidden />
@@ -134,13 +146,23 @@ export function NavNodes({ nodes, touch, depth = 0 }: NodesProps) {
                 </Collapsible>
               </li>
             )
+          default:
+            return null
         }
       })}
     </ul>
   )
 }
 
-export function DocsNav({ groups, label, className }: { groups: NavGroup[]; label: string; className?: string }) {
+export function DocsNav({
+  groups,
+  label,
+  className,
+}: {
+  groups: NavGroup[]
+  label: string
+  className?: string
+}) {
   return (
     <nav aria-label={label} className={cn('grid gap-6', className)}>
       {groups.map((group) => (

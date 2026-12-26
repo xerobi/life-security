@@ -1,8 +1,10 @@
 ---
-import { getStrings, localePath, type Locale } from '@/i18n/ui'
+import { getStrings, type Locale, localePath } from '@/i18n/ui'
 import { getSectionLinks } from '@/lib/docs'
-import { topics } from './data'
+import { must } from '@/lib/must'
+
 import Art from './Art.astro'
+import { topics } from './data'
 
 interface Props { locale: Locale }
 const { locale } = Astro.props
@@ -23,7 +25,7 @@ const links = await getSectionLinks(locale)
               {links.find((l) => l.section === topic.path)?.label}
             </span>
             {(topic.text !== undefined || locale === 'en') && (
-              <span class="text-sm text-pretty text-muted-foreground">{locale === 'en' ? t.items[i].description : t.items[topic.text!].description}</span>
+              <span class="text-sm text-pretty text-muted-foreground">{locale === 'en' ? t.items[i].description : t.items[must(topic.text)].description}</span>
             )}
           </span>
         </a>

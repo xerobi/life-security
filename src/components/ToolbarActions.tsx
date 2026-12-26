@@ -1,14 +1,8 @@
-
 import { useState } from 'react'
-import { Languages, Share2, Pencil, Check } from 'lucide-react'
 
 import { Button } from '@xerobi/ui/button'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@xerobi/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@xerobi/ui/tooltip'
+import { Check, Languages, Pencil, Share2 } from 'lucide-react'
 
 interface ToolbarActionsProps {
   share?: string
@@ -92,9 +86,7 @@ export default function ToolbarActions({
                     className="flex items-center justify-between gap-2 rounded px-2 py-1.5 text-sm hover:bg-muted"
                   >
                     {language.label}
-                    {language.current && (
-                      <Check className="size-3.5 text-muted-foreground" />
-                    )}
+                    {language.current && <Check className="size-3.5 text-muted-foreground" />}
                   </a>
                 </li>
               ))}
@@ -113,16 +105,10 @@ export default function ToolbarActions({
                 aria-label={copied ? copiedText : shareText}
                 onClick={handleShare}
               >
-                {copied ? (
-                  <Check className="size-4" />
-                ) : (
-                  <Share2 className="size-4" />
-                )}
+                {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
               </Button>
             </TooltipTrigger>
-            <TooltipContent>
-              {copied ? copiedText : shareText}
-            </TooltipContent>
+            <TooltipContent>{copied ? copiedText : shareText}</TooltipContent>
           </Tooltip>
         )}
 
@@ -134,13 +120,7 @@ export default function ToolbarActions({
               size="icon"
               className="size-8"
               aria-label={editText}
-              render={
-                <a
-                  href={editUrl}
-                  target="_blank"
-                  rel="noopener"
-                />
-              }
+              render={<a href={editUrl} target="_blank" rel="noopener" />}
             >
               <Pencil className="size-4" />
             </Button>

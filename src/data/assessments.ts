@@ -17,7 +17,7 @@ const quick: Q[] = [
     3,
     'Is two-step sign-in on for your main email and bank?',
     'Turn on two-step sign-in for email and banking',
-    d + 'multifactor-authentication',
+    `${d}multifactor-authentication`,
   ],
   [
     'pw',
@@ -25,7 +25,7 @@ const quick: Q[] = [
     3,
     'Does every important account have its own password?',
     'Use a password manager and unique passwords',
-    d + 'introduction-to-passwords',
+    `${d}introduction-to-passwords`,
   ],
   [
     'upd',
@@ -33,7 +33,7 @@ const quick: Q[] = [
     2,
     'Do your phone and computer update automatically?',
     'Turn on automatic updates',
-    d + 'updates-and-malware',
+    `${d}updates-and-malware`,
   ],
   [
     'lock',
@@ -48,7 +48,7 @@ const quick: Q[] = [
     2,
     'Are your important files backed up somewhere separate?',
     'Set up a separate backup',
-    d + 'backups-and-encryption',
+    `${d}backups-and-encryption`,
   ],
   [
     'phish',
@@ -56,7 +56,7 @@ const quick: Q[] = [
     3,
     'Do you check through a known contact before acting on urgent requests for money or codes?',
     'Verify urgent requests using a number you already know',
-    d + 'phishing-and-scams',
+    `${d}phishing-and-scams`,
   ],
   [
     'smoke',
@@ -64,7 +64,7 @@ const quick: Q[] = [
     3,
     'Do you have a working, recently tested smoke alarm?',
     'Fit and test a smoke alarm',
-    e + 'house-fire',
+    `${e}house-fire`,
   ],
   [
     'exit',
@@ -72,7 +72,7 @@ const quick: Q[] = [
     2,
     'Does everyone at home know how to get out in a fire?',
     'Agree and practise a way out',
-    e + 'house-fire',
+    `${e}house-fire`,
   ],
   [
     'plan',
@@ -80,7 +80,7 @@ const quick: Q[] = [
     2,
     'Does your household have an emergency meeting point and contact?',
     'Make a family emergency plan',
-    e + 'family-emergency-plan',
+    `${e}family-emergency-plan`,
   ],
   [
     'num',
@@ -98,7 +98,7 @@ const deep: Q[] = [
     2,
     'Are your account recovery email, phone and codes current and safe?',
     'Review recovery options and store backup codes',
-    d + 'multifactor-authentication',
+    `${d}multifactor-authentication`,
   ],
   [
     'ses',
@@ -113,7 +113,7 @@ const deep: Q[] = [
     2,
     'Has your router’s default admin password been changed and its software updated?',
     'Secure your home router',
-    d + 'home-network-and-wifi',
+    `${d}home-network-and-wifi`,
   ],
   [
     'rest',
@@ -121,7 +121,7 @@ const deep: Q[] = [
     1,
     'Have you tested restoring a file from your backup?',
     'Test a restore',
-    d + 'backups-and-encryption',
+    `${d}backups-and-encryption`,
   ],
   [
     'voice',
@@ -145,7 +145,7 @@ const deep: Q[] = [
     3,
     'If you burn any fuel indoors, do you have a carbon monoxide alarm?',
     'Fit a carbon monoxide alarm',
-    e + 'gas-leaks-and-carbon-monoxide',
+    `${e}gas-leaks-and-carbon-monoxide`,
   ],
   [
     'cpr',
@@ -153,7 +153,7 @@ const deep: Q[] = [
     2,
     'Has someone at home learned CPR?',
     'Take a CPR course',
-    e + 'cpr-and-defibrillation',
+    `${e}cpr-and-defibrillation`,
   ],
   [
     'bleed',
@@ -161,7 +161,7 @@ const deep: Q[] = [
     1,
     'Do you know how to control severe bleeding?',
     'Learn severe bleeding first aid',
-    e + 'severe-bleeding',
+    `${e}severe-bleeding`,
   ],
   [
     'supply',
@@ -169,7 +169,7 @@ const deep: Q[] = [
     2,
     'Do you have water, food, light and needed medicines set aside?',
     'Build a basic emergency supply',
-    e + 'family-emergency-plan',
+    `${e}family-emergency-plan`,
   ],
 ]
 const org: Q[] = [
@@ -194,7 +194,7 @@ const org: Q[] = [
     3,
     'Is two-step sign-in required for email, admin and remote access?',
     'Require multifactor authentication',
-    d + 'multifactor-authentication',
+    `${d}multifactor-authentication`,
   ],
   [
     'upd',
@@ -202,7 +202,7 @@ const org: Q[] = [
     3,
     'Are security updates applied promptly on all devices and services?',
     'Set a patching deadline and track it',
-    d + 'updates-and-malware',
+    `${d}updates-and-malware`,
   ],
   [
     'off',
@@ -217,7 +217,7 @@ const org: Q[] = [
     1,
     'Do staff learn to spot and report phishing?',
     'Train staff and give one place to report',
-    d + 'phishing-and-scams',
+    `${d}phishing-and-scams`,
   ],
   [
     'log',
@@ -239,7 +239,7 @@ const org: Q[] = [
     3,
     'Are backups kept separate from everyday access?',
     'Keep an isolated backup',
-    d + 'backups-and-encryption',
+    `${d}backups-and-encryption`,
   ],
   ['restore', 'Recover', 2, 'Have you tested a restore in the past year?', 'Test recovery'],
   [

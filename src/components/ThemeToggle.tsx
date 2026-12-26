@@ -1,7 +1,8 @@
 import * as React from 'react'
+
 import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
-import { DirectionProvider } from '@xerobi/ui/direction'
 import { Button } from '@xerobi/ui/button'
+import { DirectionProvider } from '@xerobi/ui/direction'
 
 type Theme = 'light' | 'dark' | 'system'
 
@@ -30,25 +31,18 @@ export function ThemeToggle({ dir, labels }: Props) {
     const next = ORDER[(i + 1) % ORDER.length]
     try {
       next === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', next)
-    } catch { }
+    } catch {}
     window.__applyTheme?.({ animate: true })
     setTheme(next)
   }
 
-  const Icon =
-    theme === 'light' ? SunIcon : theme === 'dark' ? MoonIcon : DesktopIcon
+  const Icon = theme === 'light' ? SunIcon : theme === 'dark' ? MoonIcon : DesktopIcon
 
-  const label =
-    theme === 'light' ? labels.light : theme === 'dark' ? labels.dark : labels.system
+  const label = theme === 'light' ? labels.light : theme === 'dark' ? labels.dark : labels.system
 
   return (
     <DirectionProvider direction={dir}>
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label={`${labels.toggle}: ${label}`}
-        onClick={cycle}
-      >
+      <Button variant="ghost" size="icon" aria-label={`${labels.toggle}: ${label}`} onClick={cycle}>
         <Icon />
       </Button>
     </DirectionProvider>

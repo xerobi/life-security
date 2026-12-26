@@ -6,8 +6,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb'
-import { HouseIcon } from '@phosphor-icons/react'
-import { Icon } from './icons';
+
+import { Icon } from './icons'
 
 export interface Crumb {
   label: string
@@ -19,14 +19,14 @@ export function DocsBreadcrumb({ crumbs, label }: { crumbs: Crumb[]; label: stri
     <Breadcrumb aria-label={label}>
       <BreadcrumbList>
         {crumbs.map((crumb, i) => (
-          <span key={i} className="contents">
+          <span key={crumb.href ?? crumb.label} className="contents">
             {i > 0 && <BreadcrumbSeparator />}
             <BreadcrumbItem>
               {crumb.href ? (
                 <BreadcrumbLink href={crumb.href} className="flex items-center gap-1.5">
                   {i === 0 ? (
                     <>
-                      <Icon name='home' size={14} />
+                      <Icon name="home" size={14} />
                       <span className="sr-only">{crumb.label}</span>
                     </>
                   ) : (
@@ -37,7 +37,7 @@ export function DocsBreadcrumb({ crumbs, label }: { crumbs: Crumb[]; label: stri
                 <BreadcrumbPage className="flex items-center gap-1.5">
                   {i === 0 ? (
                     <>
-                      <Icon name='home' size={14} />
+                      <Icon name="home" size={14} />
                       <span className="sr-only">{crumb.label}</span>
                     </>
                   ) : (

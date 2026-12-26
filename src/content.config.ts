@@ -1,6 +1,7 @@
-import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+
+import { defineCollection } from 'astro:content'
 
 /**
  * One collection for all documentation. Files live in `content/<locale>/<section>/…`:
@@ -18,7 +19,9 @@ const docs = defineCollection({
     /** Sort position within a section (section index always comes first). */
     order: z.number().default(0),
     /** Banner above the article, also used for social previews. `src` is a file in `public/` or a full URL. */
-    cover: z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }).optional(),
+    cover: z
+      .object({ src: z.string(), alt: z.string(), caption: z.string().optional() })
+      .optional(),
     pubDate: z.coerce.date().optional(),
     updatedDate: z.coerce.date().optional(),
     /** Shown as an accordion at the end of the page and published as FAQPage data (answer engines quote these). */

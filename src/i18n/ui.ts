@@ -1,15 +1,15 @@
 export const locales = [
-  'en',      // English
+  'en', // English
   'zh-Hans', // Mandarin Chinese (Simplified - most common base for web/app targeting)
-  'hi',      // Hindi
-  'es',      // Spanish
-  'ar',      // Arabic
-  'fr',      // French
-  'bn',      // Bengali
-  'ru',      // Russian
-  'pt',      // Portuguese
-  'ur',      // Urdu
-  'id',      // Indonesian
+  'hi', // Hindi
+  'es', // Spanish
+  'ar', // Arabic
+  'fr', // French
+  'bn', // Bengali
+  'ru', // Russian
+  'pt', // Portuguese
+  'ur', // Urdu
+  'id', // Indonesian
 ] as const
 
 export type Locale = (typeof locales)[number]
@@ -50,7 +50,8 @@ const en = {
   fallbackNotice: 'This page is not available in your language yet. Showing the English version.',
   home: {
     title: 'A life security wiki for every living being',
-    description: 'Free, open source guides to first aid, disasters, health, money, personal safety, digital and AI safety.',
+    description:
+      'Free, open source guides to first aid, disasters, health, money, personal safety, digital and AI safety.',
     cta: 'Start reading',
     explore: 'Explore the guides',
   },
@@ -58,7 +59,8 @@ const en = {
     hero: {
       eyebrow: 'An open source wiki',
       title: 'A life security wiki for every living being.',
-      description: 'Free, practical guides to staying safe and well: first aid, disasters, health, money, personal safety, technology and AI. Written in the open, for anyone to use and improve.',
+      description:
+        'Free, practical guides to staying safe and well: first aid, disasters, health, money, personal safety, technology and AI. Written in the open, for anyone to use and improve.',
       cta: 'Browse the wiki',
       tagline: 'Know more. Stay safe. Help others.',
     },
@@ -67,9 +69,15 @@ const en = {
       viewAll: 'View all topics',
       learnMore: 'Learn more',
       items: [
-        { title: 'Emergency and Survival', description: 'First aid, disasters and getting out alive.' },
+        {
+          title: 'Emergency and Survival',
+          description: 'First aid, disasters and getting out alive.',
+        },
         { title: 'Personal Safety', description: 'At home, on the move and around other people.' },
-        { title: 'Health and Environment', description: 'Body, mind, water, air, heat and disease.' },
+        {
+          title: 'Health and Environment',
+          description: 'Body, mind, water, air, heat and disease.',
+        },
         { title: 'Money and Identity', description: 'Stop fraud, recover from theft, plan ahead.' },
         { title: 'Digital', description: 'Protect your accounts, devices and privacy.' },
         { title: 'AI Safety', description: 'Deepfakes, chatbots and risks from AI.' },
@@ -80,21 +88,48 @@ const en = {
       heading: 'Latest Insights',
       viewAll: 'View all research',
       items: [
-        { category: 'Digital Privacy', title: 'How to Reduce Your Digital Footprint in 2025', description: 'Practical steps to limit data collection, strengthen your privacy and regain control of your online presence.' },
-        { category: 'Personal Safety', title: 'The Real Risks in Everyday Places', description: 'What current research tells us about personal safety — and how to reduce risk in common situations.' },
-        { category: 'Financial Security', title: 'Building Financial Resilience in an Uncertain World', description: 'Evidence-based strategies to strengthen your financial security and prepare for the unexpected.' },
+        {
+          category: 'Digital Privacy',
+          title: 'How to Reduce Your Digital Footprint in 2025',
+          description:
+            'Practical steps to limit data collection, strengthen your privacy and regain control of your online presence.',
+        },
+        {
+          category: 'Personal Safety',
+          title: 'The Real Risks in Everyday Places',
+          description:
+            'What current research tells us about personal safety — and how to reduce risk in common situations.',
+        },
+        {
+          category: 'Financial Security',
+          title: 'Building Financial Resilience in an Uncertain World',
+          description:
+            'Evidence-based strategies to strengthen your financial security and prepare for the unexpected.',
+        },
       ],
     },
     approach: {
       eyebrow: 'How this wiki works',
       title: 'Open, practical and honest about its limits.',
-      description: 'Anyone can read it, check it and help fix it. It is general guidance, and no substitute for emergency services or a qualified professional.',
+      description:
+        'Anyone can read it, check it and help fix it. It is general guidance, and no substitute for emergency services or a qualified professional.',
       link: 'Contribute on GitHub',
       items: [
-        { title: 'Open source', description: 'The text and code are public, so changes can be seen and discussed.' },
+        {
+          title: 'Open source',
+          description: 'The text and code are public, so changes can be seen and discussed.',
+        },
         { title: 'Practical', description: 'Pages focus on what to notice and what to do.' },
-        { title: 'Checkable', description: 'Follow the sources where a page lists them, and tell us where one is missing.' },
-        { title: 'For all life', description: 'People first need to be safe, and so do the animals and environment around them.' },
+        {
+          title: 'Checkable',
+          description:
+            'Follow the sources where a page lists them, and tell us where one is missing.',
+        },
+        {
+          title: 'For all life',
+          description:
+            'People first need to be safe, and so do the animals and environment around them.',
+        },
       ],
     },
     newsletter: {
@@ -118,7 +153,11 @@ const en = {
     rss: 'RSS feed',
     postsList: 'Posts',
   },
-  notFound: { title: 'Page not found', description: 'The page you are looking for does not exist.', back: 'Back to home' },
+  notFound: {
+    title: 'Page not found',
+    description: 'The page you are looking for does not exist.',
+    back: 'Back to home',
+  },
   lastUpdated: 'Last updated',
   footer: 'Open source. Built in public.',
   copyrightHolders: 'Xerobi Labs and open source contributors',
@@ -127,7 +166,7 @@ const en = {
   copyLink: 'Copy link to this section',
   linkCopied: 'Link copied',
   back: 'Back',
-  faq: 'Frequently asked questions'
+  faq: 'Frequently asked questions',
 }
 
 export type Strings = typeof en
@@ -160,7 +199,8 @@ const bn: Strings = {
     hero: {
       eyebrow: 'স্বাধীন গবেষণা। বাস্তব সমাধান।',
       title: 'ভালো তথ্য দিয়েই শুরু হয় নিরাপদ আগামী।',
-      description: 'LifeSecurity একটি স্বাধীন গবেষণা প্রতিষ্ঠান, যা জীবনজুড়ে মানুষের ঝুঁকিগুলো বোঝার কাজ করে এবং নিরাপদ, সুস্থ ও সহনশীল থাকতে প্রমাণভিত্তিক দিকনির্দেশনা দেয়।',
+      description:
+        'LifeSecurity একটি স্বাধীন গবেষণা প্রতিষ্ঠান, যা জীবনজুড়ে মানুষের ঝুঁকিগুলো বোঝার কাজ করে এবং নিরাপদ, সুস্থ ও সহনশীল থাকতে প্রমাণভিত্তিক দিকনির্দেশনা দেয়।',
       cta: 'আমাদের গবেষণা দেখুন',
       tagline: 'ভালো গবেষণা। নিরাপদ সিদ্ধান্ত। আরও সুরক্ষিত জীবন।',
     },
@@ -182,21 +222,52 @@ const bn: Strings = {
       heading: 'সাম্প্রতিক অন্তর্দৃষ্টি',
       viewAll: 'সব গবেষণা দেখুন',
       items: [
-        { category: 'ডিজিটাল গোপনীয়তা', title: '২০২৫ সালে আপনার ডিজিটাল পদচিহ্ন কীভাবে কমাবেন', description: 'ডেটা সংগ্রহ সীমিত করতে, গোপনীয়তা জোরদার করতে এবং অনলাইন উপস্থিতির নিয়ন্ত্রণ ফিরে পেতে ব্যবহারিক ধাপ।' },
-        { category: 'ব্যক্তিগত নিরাপত্তা', title: 'প্রতিদিনের জায়গাগুলোর প্রকৃত ঝুঁকি', description: 'ব্যক্তিগত নিরাপত্তা নিয়ে সাম্প্রতিক গবেষণা কী বলে — এবং সাধারণ পরিস্থিতিতে ঝুঁকি কীভাবে কমানো যায়।' },
-        { category: 'আর্থিক নিরাপত্তা', title: 'অনিশ্চিত বিশ্বে আর্থিক সহনশীলতা গড়ে তোলা', description: 'আপনার আর্থিক নিরাপত্তা জোরদার করতে এবং অপ্রত্যাশিত পরিস্থিতির জন্য প্রস্তুত হতে প্রমাণভিত্তিক কৌশল।' },
+        {
+          category: 'ডিজিটাল গোপনীয়তা',
+          title: '২০২৫ সালে আপনার ডিজিটাল পদচিহ্ন কীভাবে কমাবেন',
+          description:
+            'ডেটা সংগ্রহ সীমিত করতে, গোপনীয়তা জোরদার করতে এবং অনলাইন উপস্থিতির নিয়ন্ত্রণ ফিরে পেতে ব্যবহারিক ধাপ।',
+        },
+        {
+          category: 'ব্যক্তিগত নিরাপত্তা',
+          title: 'প্রতিদিনের জায়গাগুলোর প্রকৃত ঝুঁকি',
+          description:
+            'ব্যক্তিগত নিরাপত্তা নিয়ে সাম্প্রতিক গবেষণা কী বলে — এবং সাধারণ পরিস্থিতিতে ঝুঁকি কীভাবে কমানো যায়।',
+        },
+        {
+          category: 'আর্থিক নিরাপত্তা',
+          title: 'অনিশ্চিত বিশ্বে আর্থিক সহনশীলতা গড়ে তোলা',
+          description:
+            'আপনার আর্থিক নিরাপত্তা জোরদার করতে এবং অপ্রত্যাশিত পরিস্থিতির জন্য প্রস্তুত হতে প্রমাণভিত্তিক কৌশল।',
+        },
       ],
     },
     approach: {
       eyebrow: 'আমাদের পদ্ধতি',
       title: 'স্বাধীন। প্রমাণভিত্তিক। মানুষকেন্দ্রিক।',
-      description: 'দৈনন্দিন জীবনের সবচেয়ে গুরুত্বপূর্ণ ঝুঁকিগুলো নিয়ে ভারসাম্যপূর্ণ ও ব্যবহারিক দিকনির্দেশনা দিতে আমরা বিশেষজ্ঞ বিশ্লেষণ, বাস্তব তথ্য ও কঠোর গবেষণাকে একত্র করি।',
+      description:
+        'দৈনন্দিন জীবনের সবচেয়ে গুরুত্বপূর্ণ ঝুঁকিগুলো নিয়ে ভারসাম্যপূর্ণ ও ব্যবহারিক দিকনির্দেশনা দিতে আমরা বিশেষজ্ঞ বিশ্লেষণ, বাস্তব তথ্য ও কঠোর গবেষণাকে একত্র করি।',
       link: 'আমাদের পদ্ধতি সম্পর্কে জানুন',
       items: [
-        { title: 'স্বাধীন', description: 'আমাদের কোনো বাণিজ্যিক, রাজনৈতিক বা আর্থিক সংশ্লিষ্টতা নেই। আমাদের গবেষণা বাইরের প্রভাবমুক্ত।' },
-        { title: 'প্রমাণভিত্তিক', description: 'আমরা নির্ভরযোগ্য তথ্য, বিশেষজ্ঞ বিশ্লেষণ ও স্বচ্ছ পদ্ধতির ওপর নির্ভর করি — মতামত বা অনুমানের ওপর নয়।' },
-        { title: 'বহুবিষয়ক', description: 'আমাদের কাজ প্রযুক্তি, স্বাস্থ্য, অর্থনীতি, নীতি, মনোবিজ্ঞান ও আরও অনেক ক্ষেত্রের দক্ষতা কাজে লাগায়।' },
-        { title: 'স্বচ্ছ', description: 'আমরা উৎস, পদ্ধতি ও সম্ভাব্য সীমাবদ্ধতা জানাই, যাতে আপনি নিজেই গবেষণাটি যাচাই করতে পারেন।' },
+        {
+          title: 'স্বাধীন',
+          description:
+            'আমাদের কোনো বাণিজ্যিক, রাজনৈতিক বা আর্থিক সংশ্লিষ্টতা নেই। আমাদের গবেষণা বাইরের প্রভাবমুক্ত।',
+        },
+        {
+          title: 'প্রমাণভিত্তিক',
+          description:
+            'আমরা নির্ভরযোগ্য তথ্য, বিশেষজ্ঞ বিশ্লেষণ ও স্বচ্ছ পদ্ধতির ওপর নির্ভর করি — মতামত বা অনুমানের ওপর নয়।',
+        },
+        {
+          title: 'বহুবিষয়ক',
+          description:
+            'আমাদের কাজ প্রযুক্তি, স্বাস্থ্য, অর্থনীতি, নীতি, মনোবিজ্ঞান ও আরও অনেক ক্ষেত্রের দক্ষতা কাজে লাগায়।',
+        },
+        {
+          title: 'স্বচ্ছ',
+          description: 'আমরা উৎস, পদ্ধতি ও সম্ভাব্য সীমাবদ্ধতা জানাই, যাতে আপনি নিজেই গবেষণাটি যাচাই করতে পারেন।',
+        },
       ],
     },
     newsletter: {
@@ -220,7 +291,11 @@ const bn: Strings = {
     rss: 'আরএসএস ফিড',
     postsList: 'লেখাসমূহ',
   },
-  notFound: { title: 'পেজ পাওয়া যায়নি', description: 'আপনি যে পেজটি খুঁজছেন সেটি নেই।', back: 'হোমে ফিরে যান' },
+  notFound: {
+    title: 'পেজ পাওয়া যায়নি',
+    description: 'আপনি যে পেজটি খুঁজছেন সেটি নেই।',
+    back: 'হোমে ফিরে যান',
+  },
   lastUpdated: 'সর্বশেষ হালনাগাদ',
   footer: 'সর্বস্বত্ব সংরক্ষিত।',
   copyrightHolders: 'জিরোবি ল্যাবস ও ওপেন সোর্স অবদানকারীরা',
@@ -229,7 +304,7 @@ const bn: Strings = {
   copyLink: 'এই অংশের লিংক কপি করুন',
   linkCopied: 'লিংক কপি হয়েছে',
   back: 'পিছনে',
-  faq: 'সাধারণ জিজ্ঞাসা'
+  faq: 'সাধারণ জিজ্ঞাসা',
 }
 
 const ar: Strings = {
@@ -260,7 +335,8 @@ const ar: Strings = {
     hero: {
       eyebrow: 'بحث مستقل. حلول واقعية.',
       title: 'غدٌ أكثر أمانًا يبدأ بمعلومات أفضل.',
-      description: 'LifeSecurity معهد بحثي مستقل يسعى إلى فهم المخاطر التي يواجهها الناس طوال حياتهم، ويقدّم إرشادات قائمة على الأدلة لمساعدتهم على البقاء آمنين وأصحّاء وقادرين على الصمود.',
+      description:
+        'LifeSecurity معهد بحثي مستقل يسعى إلى فهم المخاطر التي يواجهها الناس طوال حياتهم، ويقدّم إرشادات قائمة على الأدلة لمساعدتهم على البقاء آمنين وأصحّاء وقادرين على الصمود.',
       cta: 'استكشف أبحاثنا',
       tagline: 'بحث أفضل. قرارات أكثر أمانًا. حياة أكثر أمنًا.',
     },
@@ -282,21 +358,52 @@ const ar: Strings = {
       heading: 'أحدث الرؤى',
       viewAll: 'عرض كل الأبحاث',
       items: [
-        { category: 'الخصوصية الرقمية', title: 'كيف تقلّل بصمتك الرقمية في 2025', description: 'خطوات عملية للحد من جمع البيانات وتعزيز خصوصيتك واستعادة السيطرة على حضورك على الإنترنت.' },
-        { category: 'السلامة الشخصية', title: 'المخاطر الحقيقية في الأماكن اليومية', description: 'ما تقوله الأبحاث الحالية عن السلامة الشخصية، وكيف تقلّل المخاطر في المواقف الشائعة.' },
-        { category: 'الأمن المالي', title: 'بناء المرونة المالية في عالم غير مؤكد', description: 'استراتيجيات قائمة على الأدلة لتعزيز أمنك المالي والاستعداد لما هو غير متوقع.' },
+        {
+          category: 'الخصوصية الرقمية',
+          title: 'كيف تقلّل بصمتك الرقمية في 2025',
+          description:
+            'خطوات عملية للحد من جمع البيانات وتعزيز خصوصيتك واستعادة السيطرة على حضورك على الإنترنت.',
+        },
+        {
+          category: 'السلامة الشخصية',
+          title: 'المخاطر الحقيقية في الأماكن اليومية',
+          description:
+            'ما تقوله الأبحاث الحالية عن السلامة الشخصية، وكيف تقلّل المخاطر في المواقف الشائعة.',
+        },
+        {
+          category: 'الأمن المالي',
+          title: 'بناء المرونة المالية في عالم غير مؤكد',
+          description:
+            'استراتيجيات قائمة على الأدلة لتعزيز أمنك المالي والاستعداد لما هو غير متوقع.',
+        },
       ],
     },
     approach: {
       eyebrow: 'نهجنا',
       title: 'مستقل. قائم على الأدلة. يركّز على الناس.',
-      description: 'نجمع بين تحليل الخبراء والبيانات الواقعية والبحث الدقيق لتقديم إرشادات متوازنة وعملية حول المخاطر الأهم في الحياة اليومية.',
+      description:
+        'نجمع بين تحليل الخبراء والبيانات الواقعية والبحث الدقيق لتقديم إرشادات متوازنة وعملية حول المخاطر الأهم في الحياة اليومية.',
       link: 'تعرّف على منهجيتنا',
       items: [
-        { title: 'مستقل', description: 'لا ترتبط بنا أي جهات تجارية أو سياسية أو مالية. أبحاثنا خالية من التأثير الخارجي.' },
-        { title: 'قائم على الأدلة', description: 'نعتمد على بيانات موثوقة وتحليل الخبراء ومنهجيات شفافة، لا على الرأي أو التخمين.' },
-        { title: 'متعدد التخصصات', description: 'يستند عملنا إلى خبرات في التقنية والصحة والاقتصاد والسياسات وعلم النفس وغيرها.' },
-        { title: 'شفاف', description: 'نشارك مصادرنا ومنهجياتنا وحدودها المحتملة لتتمكن من تقييم البحث بنفسك.' },
+        {
+          title: 'مستقل',
+          description:
+            'لا ترتبط بنا أي جهات تجارية أو سياسية أو مالية. أبحاثنا خالية من التأثير الخارجي.',
+        },
+        {
+          title: 'قائم على الأدلة',
+          description:
+            'نعتمد على بيانات موثوقة وتحليل الخبراء ومنهجيات شفافة، لا على الرأي أو التخمين.',
+        },
+        {
+          title: 'متعدد التخصصات',
+          description:
+            'يستند عملنا إلى خبرات في التقنية والصحة والاقتصاد والسياسات وعلم النفس وغيرها.',
+        },
+        {
+          title: 'شفاف',
+          description: 'نشارك مصادرنا ومنهجياتنا وحدودها المحتملة لتتمكن من تقييم البحث بنفسك.',
+        },
       ],
     },
     newsletter: {
@@ -320,7 +427,11 @@ const ar: Strings = {
     rss: 'خلاصة RSS',
     postsList: 'المقالات',
   },
-  notFound: { title: 'الصفحة غير موجودة', description: 'الصفحة التي تبحث عنها غير موجودة.', back: 'العودة إلى الرئيسية' },
+  notFound: {
+    title: 'الصفحة غير موجودة',
+    description: 'الصفحة التي تبحث عنها غير موجودة.',
+    back: 'العودة إلى الرئيسية',
+  },
   lastUpdated: 'آخر تحديث',
   footer: 'جميع الحقوق محفوظة.',
   copyrightHolders: 'Xerobi Labs والمساهمون في المصدر المفتوح',
@@ -329,7 +440,7 @@ const ar: Strings = {
   copyLink: 'نسخ رابط هذا القسم',
   linkCopied: 'تم نسخ الرابط',
   back: 'رجوع',
-  faq: 'الأسئلة الشائعة'
+  faq: 'الأسئلة الشائعة',
 }
 
 const hi = {
@@ -360,7 +471,8 @@ const hi = {
     hero: {
       eyebrow: 'स्वतंत्र शोध। वास्तविक दुनिया के समाधान।',
       title: 'एक सुरक्षित कल की शुरुआत बेहतर जानकारी से होती है।',
-      description: 'लाइफसिक्योरिटी एक स्वतंत्र शोध संस्थान है जो जीवन भर लोगों के सामने आने वाली जोखिमों को समझने और उन्हें सुरक्षित, स्वस्थ और लचीला रहने में मदद करने के लिए साक्ष्य-आधारित मार्गदर्शन प्रदान करने के लिए समर्पित है।',
+      description:
+        'लाइफसिक्योरिटी एक स्वतंत्र शोध संस्थान है जो जीवन भर लोगों के सामने आने वाली जोखिमों को समझने और उन्हें सुरक्षित, स्वस्थ और लचीला रहने में मदद करने के लिए साक्ष्य-आधारित मार्गदर्शन प्रदान करने के लिए समर्पित है।',
       cta: 'हमारा शोध देखें',
       tagline: 'बेतर शोध। सुरक्षित निर्णय। एक अधिक सुरक्षित जीवन।',
     },
@@ -382,21 +494,53 @@ const hi = {
       heading: 'नवीनतम अंतर्दृष्टि',
       viewAll: 'सभी शोध देखें',
       items: [
-        { category: 'डिजिटल गोपनीयता', title: '2025 में अपने डिजिटल फुटप्रिंट को कैसे कम करें', description: 'डेटा संग्रह को सीमित करने, अपनी गोपनीयता को मजबूत करने और अपनी ऑनलाइन उपस्थिति पर नियंत्रण पाने के लिए व्यावहारिक कदम।' },
-        { category: 'व्यक्तिगत सुरक्षा', title: 'रोजमर्रा की जगहों पर वास्तविक जोखिम', description: 'वर्तमान शोध हमें व्यक्तिगत सुरक्षा के बारे में क्या बताता है — और आम स्थितियों में जोखिम को कैसे कम करें।' },
-        { category: 'वित्तीय सुरक्षा', title: 'एक अनिश्चित दुनिया में वित्तीय लचीलापन का निर्माण', description: 'अपनी वित्तीय सुरक्षा को मजबूत करने और अप्रत्याशित के लिए तैयार होने के लिए साक्ष्य-आधारित रणनीतियाँ।' },
+        {
+          category: 'डिजिटल गोपनीयता',
+          title: '2025 में अपने डिजिटल फुटप्रिंट को कैसे कम करें',
+          description:
+            'डेटा संग्रह को सीमित करने, अपनी गोपनीयता को मजबूत करने और अपनी ऑनलाइन उपस्थिति पर नियंत्रण पाने के लिए व्यावहारिक कदम।',
+        },
+        {
+          category: 'व्यक्तिगत सुरक्षा',
+          title: 'रोजमर्रा की जगहों पर वास्तविक जोखिम',
+          description:
+            'वर्तमान शोध हमें व्यक्तिगत सुरक्षा के बारे में क्या बताता है — और आम स्थितियों में जोखिम को कैसे कम करें।',
+        },
+        {
+          category: 'वित्तीय सुरक्षा',
+          title: 'एक अनिश्चित दुनिया में वित्तीय लचीलापन का निर्माण',
+          description:
+            'अपनी वित्तीय सुरक्षा को मजबूत करने और अप्रत्याशित के लिए तैयार होने के लिए साक्ष्य-आधारित रणनीतियाँ।',
+        },
       ],
     },
     approach: {
       eyebrow: 'हमारा दृष्टिकोण',
       title: 'स्वतंत्र। साक्ष्य-आधारित। लोग-केंद्रित।',
-      description: 'हम रोजमर्रा के जीवन में सबसे महत्वपूर्ण जोखिमों पर संतुलित, व्यावहारिक मार्गदर्शन प्रदान करने के लिए विशेषज्ञ विश्लेषण, वास्तविक दुनिया के डेटा और कठोर शोध को एक साथ लाते हैं।',
+      description:
+        'हम रोजमर्रा के जीवन में सबसे महत्वपूर्ण जोखिमों पर संतुलित, व्यावहारिक मार्गदर्शन प्रदान करने के लिए विशेषज्ञ विश्लेषण, वास्तविक दुनिया के डेटा और कठोर शोध को एक साथ लाते हैं।',
       link: 'हमारी कार्यप्रणाली के बारे में जानें',
       items: [
-        { title: 'स्वतंत्र', description: 'हमारा कोई व्यावसायिक, राजनीतिक या वित्तीय संबंध नहीं है। हमारा शोध बाहरी प्रभाव से मुक्त है।' },
-        { title: 'साक्ष्य-आधारित', description: 'हम भरोसेमंद डेटा, विशेषज्ञ विश्लेषण और पारदर्शी तरीकों पर भरोसा करते हैं — न कि राय या अटकलों पर।' },
-        { title: 'बहु-विषयक', description: 'हमारा काम प्रौद्योगिकी, स्वास्थ्य, अर्थशास्त्र, नीति, मनोविज्ञान और अन्य क्षेत्रों की विशेषज्ञता पर आधारित है।' },
-        { title: 'पारदर्शी', description: 'हम अपने स्रोतों, तरीकों और संभावित सीमाओं को साझा करते हैं ताकि आप स्वयं शोध का मूल्यांकन कर सकें।' },
+        {
+          title: 'स्वतंत्र',
+          description:
+            'हमारा कोई व्यावसायिक, राजनीतिक या वित्तीय संबंध नहीं है। हमारा शोध बाहरी प्रभाव से मुक्त है।',
+        },
+        {
+          title: 'साक्ष्य-आधारित',
+          description:
+            'हम भरोसेमंद डेटा, विशेषज्ञ विश्लेषण और पारदर्शी तरीकों पर भरोसा करते हैं — न कि राय या अटकलों पर।',
+        },
+        {
+          title: 'बहु-विषयक',
+          description:
+            'हमारा काम प्रौद्योगिकी, स्वास्थ्य, अर्थशास्त्र, नीति, मनोविज्ञान और अन्य क्षेत्रों की विशेषज्ञता पर आधारित है।',
+        },
+        {
+          title: 'पारदर्शी',
+          description:
+            'हम अपने स्रोतों, तरीकों और संभावित सीमाओं को साझा करते हैं ताकि आप स्वयं शोध का मूल्यांकन कर सकें।',
+        },
       ],
     },
     newsletter: {
@@ -420,7 +564,11 @@ const hi = {
     rss: 'आरएसएस फ़ीड',
     postsList: 'पोस्ट',
   },
-  notFound: { title: 'पेज नहीं मिला', description: 'आप जिस पेज की तलाश कर रहे हैं वह मौजूद नहीं है.', back: 'होम पर वापस जाएं' },
+  notFound: {
+    title: 'पेज नहीं मिला',
+    description: 'आप जिस पेज की तलाश कर रहे हैं वह मौजूद नहीं है.',
+    back: 'होम पर वापस जाएं',
+  },
   lastUpdated: 'अंतिम बार अपडेट किया गया',
   footer: 'सर्वाधिकार सुरक्षित।',
   copyrightHolders: 'ज़ेरोबी लैब्स और ओपन सोर्स योगदानकर्ता',
@@ -429,7 +577,7 @@ const hi = {
   copyLink: 'इस अनुभाग का लिंक कॉपी करें',
   linkCopied: 'लिंक कॉपी हो गया',
   back: 'वापस',
-  faq: 'अक्सर पूछे जाने वाले प्रश्न'
+  faq: 'अक्सर पूछे जाने वाले प्रश्न',
 }
 
 const zhHans = {
@@ -460,7 +608,8 @@ const zhHans = {
     hero: {
       eyebrow: '独立研究。切实可行的解决方案。',
       title: '更安全的前景，始于更优质的信息。',
-      description: 'LifeSecurity 是一家独立研究机构，致力于深入理解人们在生活中面临的风险，并提供基于事实证据的指引，帮助人们保持安全、健康与韧性。',
+      description:
+        'LifeSecurity 是一家独立研究机构，致力于深入理解人们在生活中面临的风险，并提供基于事实证据的指引，帮助人们保持安全、健康与韧性。',
       cta: '探索我们的研究成果',
       tagline: '更严谨的研究。更安全的决策。更具保障的生活。',
     },
@@ -482,21 +631,46 @@ const zhHans = {
       heading: '最新洞察',
       viewAll: '查看所有研究',
       items: [
-        { category: '数字隐私', title: '如何在 2025 年减少您的数字足迹', description: '限制数据收集、强化隐私保护并重新掌控网络痕迹的实用步骤。' },
-        { category: '人身安全', title: '日常场所中的真实风险', description: '最新研究揭示的人身安全现状，以及如何在常见场景中降低风险。' },
-        { category: '财务安全', title: '在不确定的世界中构建财务复原力', description: '基于证据的策略，助您巩固财务安全，应对突发状况。' },
+        {
+          category: '数字隐私',
+          title: '如何在 2025 年减少您的数字足迹',
+          description: '限制数据收集、强化隐私保护并重新掌控网络痕迹的实用步骤。',
+        },
+        {
+          category: '人身安全',
+          title: '日常场所中的真实风险',
+          description: '最新研究揭示的人身安全现状，以及如何在常见场景中降低风险。',
+        },
+        {
+          category: '财务安全',
+          title: '在不确定的世界中构建财务复原力',
+          description: '基于证据的策略，助您巩固财务安全，应对突发状况。',
+        },
       ],
     },
     approach: {
       eyebrow: '研究方法',
       title: '独立客观。基于证据。以人为本。',
-      description: '我们结合专家分析、真实数据与严谨研究，就日常生活中最关键的风险提供客观、实用的指导。',
+      description:
+        '我们结合专家分析、真实数据与严谨研究，就日常生活中最关键的风险提供客观、实用的指导。',
       link: '了解我们的方法论',
       items: [
-        { title: '独立客观', description: '我们无任何商业、政治或财务背景。我们的研究不受外部干预。' },
-        { title: '基于证据', description: '我们依托可靠的数据、专家分析与透明的方法，而非主观臆测或空谈。' },
-        { title: '多学科协作', description: '我们的工作汇集了技术、健康、经济、政策、心理学等多领域专业知识。' },
-        { title: '透明公开', description: '我们公开数据来源、方法和潜在局限，供您独立评估与评判。' },
+        {
+          title: '独立客观',
+          description: '我们无任何商业、政治或财务背景。我们的研究不受外部干预。',
+        },
+        {
+          title: '基于证据',
+          description: '我们依托可靠的数据、专家分析与透明的方法，而非主观臆测或空谈。',
+        },
+        {
+          title: '多学科协作',
+          description: '我们的工作汇集了技术、健康、经济、政策、心理学等多领域专业知识。',
+        },
+        {
+          title: '透明公开',
+          description: '我们公开数据来源、方法和潜在局限，供您独立评估与评判。',
+        },
       ],
     },
     newsletter: {
@@ -529,9 +703,8 @@ const zhHans = {
   copyLink: '复制本节链接',
   linkCopied: '链接已复制',
   back: '返回',
-  faq: '常见问题'
+  faq: '常见问题',
 }
-
 
 const es = {
   siteName: 'Life Security',
@@ -550,10 +723,12 @@ const es = {
   theme: { toggle: 'Cambiar tema', light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
   language: 'Idioma',
   breadcrumb: 'Migas de pan',
-  fallbackNotice: 'Esta página aún no está disponible en tu idioma. Se muestra la versión en inglés.',
+  fallbackNotice:
+    'Esta página aún no está disponible en tu idioma. Se muestra la versión en inglés.',
   home: {
     title: 'Protege tu privacidad y seguridad en línea',
-    description: 'Guías prácticas y en lenguaje sencillo para ayudarte a recuperar el control de tus datos.',
+    description:
+      'Guías prácticas y en lenguaje sencillo para ayudarte a recuperar el control de tus datos.',
     cta: 'Empezar a leer',
     explore: 'Explorar las guías',
   },
@@ -561,7 +736,8 @@ const es = {
     hero: {
       eyebrow: 'Investigación independiente. Soluciones del mundo real.',
       title: 'Un mañana más seguro comienza con mejor información.',
-      description: 'LifeSecurity es un instituto de investigación independiente dedicado a comprender los riesgos a los que se enfrenta la gente a lo largo de la vida, y a proporcionar orientación basada en evidencias para ayudarles a mantenerse seguros, sanos y resilientes.',
+      description:
+        'LifeSecurity es un instituto de investigación independiente dedicado a comprender los riesgos a los que se enfrenta la gente a lo largo de la vida, y a proporcionar orientación basada en evidencias para ayudarles a mantenerse seguros, sanos y resilientes.',
       cta: 'Explora nuestra investigación',
       tagline: 'Mejor investigación. Decisiones más seguras. Una vida más protegida.',
     },
@@ -570,12 +746,24 @@ const es = {
       viewAll: 'Ver todos los temas',
       learnMore: 'Saber más',
       items: [
-        { title: 'Privacidad digital', description: 'Protege tus datos, identidad y vida en línea.' },
-        { title: 'Seguridad personal', description: 'Reduce riesgos y mantente seguro en la vida diaria.' },
-        { title: 'Seguridad financiera', description: 'Construye estabilidad y toma decisiones informadas.' },
+        {
+          title: 'Privacidad digital',
+          description: 'Protege tus datos, identidad y vida en línea.',
+        },
+        {
+          title: 'Seguridad personal',
+          description: 'Reduce riesgos y mantente seguro en la vida diaria.',
+        },
+        {
+          title: 'Seguridad financiera',
+          description: 'Construye estabilidad y toma decisiones informadas.',
+        },
         { title: 'Salud', description: 'Apoya tu bienestar físico y mental.' },
         { title: 'Hogar', description: 'Mantén seguros tu hogar, familia y pertenencias.' },
-        { title: 'Resiliencia', description: 'Prepárate para el cambio y supérate ante los contratiempos.' },
+        {
+          title: 'Resiliencia',
+          description: 'Prepárate para el cambio y supérate ante los contratiempos.',
+        },
       ],
     },
     insights: {
@@ -583,27 +771,60 @@ const es = {
       heading: 'Últimas perspectivas',
       viewAll: 'Ver toda la investigación',
       items: [
-        { category: 'Privacidad digital', title: 'Cómo reducir tu huella digital en 2025', description: 'Pasos prácticos para limitar la recopilación de datos, fortalecer tu privacidad y recuperar el control de tu presencia en línea.' },
-        { category: 'Seguridad personal', title: 'Los riesgos reales en lugares cotidianos', description: 'Lo que la investigación actual nos dice sobre la seguridad personal y cómo reducir el riesgo en situaciones comunes.' },
-        { category: 'Seguridad financiera', title: 'Construyendo resiliencia financiera en un mundo incierto', description: 'Estrategias basadas en evidencias para fortalecer tu seguridad financiera y prepararte para lo inesperado.' },
+        {
+          category: 'Privacidad digital',
+          title: 'Cómo reducir tu huella digital en 2025',
+          description:
+            'Pasos prácticos para limitar la recopilación de datos, fortalecer tu privacidad y recuperar el control de tu presencia en línea.',
+        },
+        {
+          category: 'Seguridad personal',
+          title: 'Los riesgos reales en lugares cotidianos',
+          description:
+            'Lo que la investigación actual nos dice sobre la seguridad personal y cómo reducir el riesgo en situaciones comunes.',
+        },
+        {
+          category: 'Seguridad financiera',
+          title: 'Construyendo resiliencia financiera en un mundo incierto',
+          description:
+            'Estrategias basadas en evidencias para fortalecer tu seguridad financiera y prepararte para lo inesperado.',
+        },
       ],
     },
     approach: {
       eyebrow: 'Nuestro enfoque',
       title: 'Independiente. Basado en evidencias. Centrado en las personas.',
-      description: 'Reunimos análisis de expertos, datos del mundo real e investigación rigurosa para ofrecer orientación equilibrada y práctica sobre los riesgos que más importan en la vida cotidiana.',
+      description:
+        'Reunimos análisis de expertos, datos del mundo real e investigación rigurosa para ofrecer orientación equilibrada y práctica sobre los riesgos que más importan en la vida cotidiana.',
       link: 'Conoce nuestra metodología',
       items: [
-        { title: 'Independiente', description: 'No tenemos afiliaciones comerciales, políticas o financieras. Nuestra investigación está libre de influencias externas.' },
-        { title: 'Basado en evidencias', description: 'Nos apoyamos en datos confiables, análisis de expertos y métodos transparentes, no en opiniones o especulaciones.' },
-        { title: 'Multidisciplinario', description: 'Nuestro trabajo se nutre de la experiencia en tecnología, salud, economía, políticas, psicología y más.' },
-        { title: 'Transparente', description: 'Compartimos nuestras fuentes, métodos y posibles limitaciones para que puedas juzgar la investigación por ti mismo.' },
+        {
+          title: 'Independiente',
+          description:
+            'No tenemos afiliaciones comerciales, políticas o financieras. Nuestra investigación está libre de influencias externas.',
+        },
+        {
+          title: 'Basado en evidencias',
+          description:
+            'Nos apoyamos en datos confiables, análisis de expertos y métodos transparentes, no en opiniones o especulaciones.',
+        },
+        {
+          title: 'Multidisciplinario',
+          description:
+            'Nuestro trabajo se nutre de la experiencia en tecnología, salud, economía, políticas, psicología y más.',
+        },
+        {
+          title: 'Transparente',
+          description:
+            'Compartimos nuestras fuentes, métodos y posibles limitaciones para que puedas juzgar la investigación por ti mismo.',
+        },
       ],
     },
     newsletter: {
       eyebrow: 'Mantente informado',
       title: 'Obtén las últimas investigaciones y perspectivas.',
-      description: 'Únete a nuestro boletín para recibir nuevas investigaciones, guías prácticas y consejos de seguridad.',
+      description:
+        'Únete a nuestro boletín para recibir nuevas investigaciones, guías prácticas y consejos de seguridad.',
       label: 'Correo electrónico',
       placeholder: 'Tu dirección de correo electrónico',
       subscribe: 'Suscribirse',
@@ -621,7 +842,11 @@ const es = {
     rss: 'Canal RSS',
     postsList: 'Publicaciones',
   },
-  notFound: { title: 'Página no encontrada', description: 'La página que buscas no existe.', back: 'Volver al inicio' },
+  notFound: {
+    title: 'Página no encontrada',
+    description: 'La página que buscas no existe.',
+    back: 'Volver al inicio',
+  },
   lastUpdated: 'Última actualización',
   footer: 'Todos los derechos reservados.',
   copyrightHolders: 'Xerobi Labs y colaboradores de código abierto',
@@ -630,7 +855,7 @@ const es = {
   copyLink: 'Copiar enlace a esta sección',
   linkCopied: 'Enlace copiado',
   back: 'Volver',
-  faq: 'Preguntas frecuentes'
+  faq: 'Preguntas frecuentes',
 }
 
 const fr = {
@@ -650,10 +875,12 @@ const fr = {
   theme: { toggle: 'Changer de thème', light: 'Clair', dark: 'Sombre', system: 'Système' },
   language: 'Langue',
   breadcrumb: 'Fil d’Ariane',
-  fallbackNotice: 'Cette page n’est pas encore disponible dans votre langue. La version anglaise est affichée.',
+  fallbackNotice:
+    'Cette page n’est pas encore disponible dans votre langue. La version anglaise est affichée.',
   home: {
     title: 'Protégez votre confidentialité et votre sécurité en ligne',
-    description: 'Des guides pratiques et accessibles pour vous aider à reprendre le contrôle de vos données.',
+    description:
+      'Des guides pratiques et accessibles pour vous aider à reprendre le contrôle de vos données.',
     cta: 'Commencer la lecture',
     explore: 'Explorer les guides',
   },
@@ -661,7 +888,8 @@ const fr = {
     hero: {
       eyebrow: 'Recherche indépendante. Solutions concrètes.',
       title: 'Un avenir plus sûr commence par une meilleure information.',
-      description: 'LifeSecurity est un institut de recherche indépendant dédié à la compréhension des risques auxquels les personnes sont confrontées au cours de leur vie — et à la fourniture de conseils fondés sur des données probantes pour les aider à rester en sécurité, en bonne santé et résilientes.',
+      description:
+        'LifeSecurity est un institut de recherche indépendant dédié à la compréhension des risques auxquels les personnes sont confrontées au cours de leur vie — et à la fourniture de conseils fondés sur des données probantes pour les aider à rester en sécurité, en bonne santé et résilientes.',
       cta: 'Explorer nos recherches',
       tagline: 'De meilleures recherches. Des décisions plus sûres. Une vie plus sereine.',
     },
@@ -670,12 +898,24 @@ const fr = {
       viewAll: 'Voir toutes les thématiques',
       learnMore: 'En savoir plus',
       items: [
-        { title: 'Confidentialité numérique', description: 'Protégez vos données, votre identité et votre vie en ligne.' },
-        { title: 'Sécurité personnelle', description: 'Réduisez les risques et restez en sécurité au quotidien.' },
-        { title: 'Sécurité financière', description: 'Renforcez votre stabilité et prenez des décisions éclairées.' },
+        {
+          title: 'Confidentialité numérique',
+          description: 'Protégez vos données, votre identité et votre vie en ligne.',
+        },
+        {
+          title: 'Sécurité personnelle',
+          description: 'Réduisez les risques et restez en sécurité au quotidien.',
+        },
+        {
+          title: 'Sécurité financière',
+          description: 'Renforcez votre stabilité et prenez des décisions éclairées.',
+        },
         { title: 'Santé', description: 'Prenez soin de votre bien-être physique et mental.' },
         { title: 'Foyer', description: 'Protégez votre maison, votre famille et vos biens.' },
-        { title: 'Résilience', description: 'Préparez-vous aux changements et surmontez les aléas de la vie.' },
+        {
+          title: 'Résilience',
+          description: 'Préparez-vous aux changements et surmontez les aléas de la vie.',
+        },
       ],
     },
     insights: {
@@ -683,27 +923,60 @@ const fr = {
       heading: 'Dernières analyses',
       viewAll: 'Voir toutes les recherches',
       items: [
-        { category: 'Confidentialité numérique', title: 'Comment réduire votre empreinte numérique en 2025', description: 'Des étapes pratiques pour limiter la collecte de données, renforcer votre confidentialité et reprendre le contrôle de votre présence en ligne.' },
-        { category: 'Sécurité personnelle', title: 'Les risques réels dans les lieux du quotidien', description: 'Ce que la recherche actuelle nous apprend sur la sécurité personnelle — et comment réduire les risques dans les situations courantes.' },
-        { category: 'Sécurité financière', title: 'Renforcer sa résilience financière dans un monde incertain', description: 'Des stratégies fondées sur des preuves pour consolider votre sécurité financière et faire face aux imprévus.' },
+        {
+          category: 'Confidentialité numérique',
+          title: 'Comment réduire votre empreinte numérique en 2025',
+          description:
+            'Des étapes pratiques pour limiter la collecte de données, renforcer votre confidentialité et reprendre le contrôle de votre présence en ligne.',
+        },
+        {
+          category: 'Sécurité personnelle',
+          title: 'Les risques réels dans les lieux du quotidien',
+          description:
+            'Ce que la recherche actuelle nous apprend sur la sécurité personnelle — et comment réduire les risques dans les situations courantes.',
+        },
+        {
+          category: 'Sécurité financière',
+          title: 'Renforcer sa résilience financière dans un monde incertain',
+          description:
+            'Des stratégies fondées sur des preuves pour consolider votre sécurité financière et faire face aux imprévus.',
+        },
       ],
     },
     approach: {
       eyebrow: 'Notre approche',
       title: 'Indépendante. Fondée sur des preuves. Axée sur l’humain.',
-      description: 'Nous réunissons des analyses d’experts, des données du monde réel et des recherches rigoureuses pour fournir des conseils équilibrés et pratiques sur les risques qui comptent le plus au quotidien.',
+      description:
+        'Nous réunissons des analyses d’experts, des données du monde réel et des recherches rigoureuses pour fournir des conseils équilibrés et pratiques sur les risques qui comptent le plus au quotidien.',
       link: 'En savoir plus sur notre méthodologie',
       items: [
-        { title: 'Indépendante', description: 'Nous n’avons aucune affiliation commerciale, politique ou financière. Nos recherches sont exemptes de toute influence extérieure.' },
-        { title: 'Fondée sur des preuves', description: 'Nous nous appuyons sur des données fiables, des analyses d’experts et des méthodes transparentes — et non sur des opinions ou des spéculations.' },
-        { title: 'Multidisciplinaire', description: 'Nos travaux s’appuient sur des expertises issues de la technologie, de la santé, de l’économie, des politiques publiques, de la psychologie et bien plus encore.' },
-        { title: 'Transparente', description: 'Nous partageons nos sources, nos méthodes et nos limites potentielles afin que vous puissiez évaluer la recherche par vous-même.' },
+        {
+          title: 'Indépendante',
+          description:
+            'Nous n’avons aucune affiliation commerciale, politique ou financière. Nos recherches sont exemptes de toute influence extérieure.',
+        },
+        {
+          title: 'Fondée sur des preuves',
+          description:
+            'Nous nous appuyons sur des données fiables, des analyses d’experts et des méthodes transparentes — et non sur des opinions ou des spéculations.',
+        },
+        {
+          title: 'Multidisciplinaire',
+          description:
+            'Nos travaux s’appuient sur des expertises issues de la technologie, de la santé, de l’économie, des politiques publiques, de la psychologie et bien plus encore.',
+        },
+        {
+          title: 'Transparente',
+          description:
+            'Nous partageons nos sources, nos méthodes et nos limites potentielles afin que vous puissiez évaluer la recherche par vous-même.',
+        },
       ],
     },
     newsletter: {
       eyebrow: 'Restez informé',
       title: 'Recevez les dernières recherches et analyses.',
-      description: 'Abonnez-vous à notre newsletter pour recevoir de nouvelles recherches, des guides pratiques et des conseils de sécurité.',
+      description:
+        'Abonnez-vous à notre newsletter pour recevoir de nouvelles recherches, des guides pratiques et des conseils de sécurité.',
       label: 'Adresse e-mail',
       placeholder: 'Votre adresse e-mail',
       subscribe: 'S’abonner',
@@ -721,7 +994,11 @@ const fr = {
     rss: 'Flux RSS',
     postsList: 'Articles',
   },
-  notFound: { title: 'Page non trouvée', description: 'La page que vous recherchez n’existe pas.', back: 'Retour à l’accueil' },
+  notFound: {
+    title: 'Page non trouvée',
+    description: 'La page que vous recherchez n’existe pas.',
+    back: 'Retour à l’accueil',
+  },
   lastUpdated: 'Dernière mise à jour',
   footer: 'Tous droits réservés.',
   copyrightHolders: 'Xerobi Labs et les contributeurs open source',
@@ -730,7 +1007,7 @@ const fr = {
   copyLink: 'Copier le lien vers cette section',
   linkCopied: 'Lien copié',
   back: 'Retour',
-  faq: 'Foire aux questions'
+  faq: 'Foire aux questions',
 }
 
 const ru = {
@@ -753,7 +1030,8 @@ const ru = {
   fallbackNotice: 'Эта страница пока недоступна на вашем языке. Отображается английская версия.',
   home: {
     title: 'Защитите свою конфиденциальность и безопасность в сети',
-    description: 'Практичные руководства, написанные простым языком, которые помогут вам вернуть контроль над своими данными.',
+    description:
+      'Практичные руководства, написанные простым языком, которые помогут вам вернуть контроль над своими данными.',
     cta: 'Начать чтение',
     explore: 'Изучить руководства',
   },
@@ -761,7 +1039,8 @@ const ru = {
     hero: {
       eyebrow: 'Независимые исследования. Реальные решения.',
       title: 'Безопасное завтра начинается с качественной информации.',
-      description: 'LifeSecurity — это независимый исследовательский институт, занимающийся изучением рисков, с которыми люди сталкиваются на протяжении жизни, и предоставлением проверенных рекомендаций для поддержания безопасности, здоровья и устойчивости.',
+      description:
+        'LifeSecurity — это независимый исследовательский институт, занимающийся изучением рисков, с которыми люди сталкиваются на протяжении жизни, и предоставлением проверенных рекомендаций для поддержания безопасности, здоровья и устойчивости.',
       cta: 'Ознакомиться с исследованиями',
       tagline: 'Качественные исследования. Безопасные решения. Защищённая жизнь.',
     },
@@ -770,12 +1049,27 @@ const ru = {
       viewAll: 'Все темы',
       learnMore: 'Подробнее',
       items: [
-        { title: 'Цифровая конфиденциальность', description: 'Защитите свои данные, личные сведения и жизнь в сети.' },
-        { title: 'Личная безопасность', description: 'Снижайте риски и оставайтесь в безопасности в повседневной жизни.' },
-        { title: 'Финансовая безопасность', description: 'Формируйте стабильность и принимайте взвешенные решения.' },
-        { title: 'Здоровье', description: 'Заботьтесь о своём физическом и ментальном благополучии.' },
+        {
+          title: 'Цифровая конфиденциальность',
+          description: 'Защитите свои данные, личные сведения и жизнь в сети.',
+        },
+        {
+          title: 'Личная безопасность',
+          description: 'Снижайте риски и оставайтесь в безопасности в повседневной жизни.',
+        },
+        {
+          title: 'Финансовая безопасность',
+          description: 'Формируйте стабильность и принимайте взвешенные решения.',
+        },
+        {
+          title: 'Здоровье',
+          description: 'Заботьтесь о своём физическом и ментальном благополучии.',
+        },
         { title: 'Дом', description: 'Обеспечьте безопасность своего дома, семьи и имущества.' },
-        { title: 'Устойчивость', description: 'Готовьтесь к переменам и справляйтесь с трудностями.' },
+        {
+          title: 'Устойчивость',
+          description: 'Готовьтесь к переменам и справляйтесь с трудностями.',
+        },
       ],
     },
     insights: {
@@ -783,27 +1077,60 @@ const ru = {
       heading: 'Последние материалы',
       viewAll: 'Все исследования',
       items: [
-        { category: 'Цифровая конфиденциальность', title: 'Как уменьшить свой цифровой след в 2025 году', description: 'Практические шаги по ограничению сбора данных, укреплению приватности и возврату контроля над своим присутствием в сети.' },
-        { category: 'Личная безопасность', title: 'Реальные риски в привычных местах', description: 'Что современные исследования говорят о личной безопасности и как снизить риски в обычных ситуациях.' },
-        { category: 'Финансовая безопасность', title: 'Формирование финансовой устойчивости в нестабильном мире', description: 'Проверенные стратегии для укрепления финансовой безопасности и подготовки к непредвиденным обстоятельствам.' },
+        {
+          category: 'Цифровая конфиденциальность',
+          title: 'Как уменьшить свой цифровой след в 2025 году',
+          description:
+            'Практические шаги по ограничению сбора данных, укреплению приватности и возврату контроля над своим присутствием в сети.',
+        },
+        {
+          category: 'Личная безопасность',
+          title: 'Реальные риски в привычных местах',
+          description:
+            'Что современные исследования говорят о личной безопасности и как снизить риски в обычных ситуациях.',
+        },
+        {
+          category: 'Финансовая безопасность',
+          title: 'Формирование финансовой устойчивости в нестабильном мире',
+          description:
+            'Проверенные стратегии для укрепления финансовой безопасности и подготовки к непредвиденным обстоятельствам.',
+        },
       ],
     },
     approach: {
       eyebrow: 'Наш подход',
       title: 'Независимо. Доказательно. С заботой о людях.',
-      description: 'Мы объединяем экспертный анализ, реальные данные и строгие научные методы, чтобы предоставить объективные и практичные рекомендации по наиболее важным жизненным рискам.',
+      description:
+        'Мы объединяем экспертный анализ, реальные данные и строгие научные методы, чтобы предоставить объективные и практичные рекомендации по наиболее важным жизненным рискам.',
       link: 'Узнать больше о нашей методологии',
       items: [
-        { title: 'Независимость', description: 'У нас нет коммерческих, политических или финансовых обязательств. Наши исследования свободны от внешнего влияния.' },
-        { title: 'Доказательность', description: 'Мы опираемся на надежные данные, анализ экспертов и прозрачные методы, а не на мнения или предположения.' },
-        { title: 'Междисциплинарность', description: 'Наша работа объединяет знания в области технологий, здравоохранения, экономики, политики, психологии и других сфер.' },
-        { title: 'Прозрачность', description: 'Мы открыто публикуем источники, методы и возможные ограничения, чтобы вы могли самостоятельно оценить результаты исследований.' },
+        {
+          title: 'Независимость',
+          description:
+            'У нас нет коммерческих, политических или финансовых обязательств. Наши исследования свободны от внешнего влияния.',
+        },
+        {
+          title: 'Доказательность',
+          description:
+            'Мы опираемся на надежные данные, анализ экспертов и прозрачные методы, а не на мнения или предположения.',
+        },
+        {
+          title: 'Междисциплинарность',
+          description:
+            'Наша работа объединяет знания в области технологий, здравоохранения, экономики, политики, психологии и других сфер.',
+        },
+        {
+          title: 'Прозрачность',
+          description:
+            'Мы открыто публикуем источники, методы и возможные ограничения, чтобы вы могли самостоятельно оценить результаты исследований.',
+        },
       ],
     },
     newsletter: {
       eyebrow: 'Будьте в курсе',
       title: 'Получайте свежие исследования и материалы.',
-      description: 'Подпишитесь на нашу рассылку, чтобы получать новые исследования, практические руководства и советы по безопасности.',
+      description:
+        'Подпишитесь на нашу рассылку, чтобы получать новые исследования, практические руководства и советы по безопасности.',
       label: 'Адрес электронной почты',
       placeholder: 'Ваш email',
       subscribe: 'Подписаться',
@@ -821,7 +1148,11 @@ const ru = {
     rss: 'RSS-лента',
     postsList: 'Публикации',
   },
-  notFound: { title: 'Страница не найдена', description: 'Запрашиваемая страница не существует.', back: 'На главную' },
+  notFound: {
+    title: 'Страница не найдена',
+    description: 'Запрашиваемая страница не существует.',
+    back: 'На главную',
+  },
   lastUpdated: 'Последнее обновление',
   footer: 'Все права защищены.',
   copyrightHolders: 'Xerobi Labs и участники проекта с открытым исходным кодом',
@@ -830,7 +1161,7 @@ const ru = {
   copyLink: 'Скопировать ссылку на этот раздел',
   linkCopied: 'Ссылка скопирована',
   back: 'Назад',
-  faq: 'Часто задаваемые вопросы'
+  faq: 'Часто задаваемые вопросы',
 }
 
 const pt = {
@@ -850,10 +1181,12 @@ const pt = {
   theme: { toggle: 'Mudar tema', light: 'Claro', dark: 'Escuro', system: 'Sistema' },
   language: 'Idioma',
   breadcrumb: 'Trilha de navegação',
-  fallbackNotice: 'Esta página ainda não está disponível no seu idioma. Exibindo a versão em inglês.',
+  fallbackNotice:
+    'Esta página ainda não está disponível no seu idioma. Exibindo a versão em inglês.',
   home: {
     title: 'Proteja sua privacidade e segurança online',
-    description: 'Guias práticos em linguagem simples para ajudar você a retomar o controle dos seus dados.',
+    description:
+      'Guias práticos em linguagem simples para ajudar você a retomar o controle dos seus dados.',
     cta: 'Começar a ler',
     explore: 'Explorar os guias',
   },
@@ -861,7 +1194,8 @@ const pt = {
     hero: {
       eyebrow: 'Pesquisa independente. Soluções do mundo real.',
       title: 'Um futuro mais seguro começa com melhor informação.',
-      description: 'O LifeSecurity é um instituto de pesquisa independente dedicado a entender os riscos que as pessoas enfrentam ao longo da vida — e a fornecer orientações baseadas em evidências para ajudá-las a se manterem seguras, saudáveis e resilientes.',
+      description:
+        'O LifeSecurity é um instituto de pesquisa independente dedicado a entender os riscos que as pessoas enfrentam ao longo da vida — e a fornecer orientações baseadas em evidências para ajudá-las a se manterem seguras, saudáveis e resilientes.',
       cta: 'Explore nossa pesquisa',
       tagline: 'Melhor pesquisa. Decisões mais seguras. Uma vida mais protegida.',
     },
@@ -870,12 +1204,24 @@ const pt = {
       viewAll: 'Ver todos os tópicos',
       learnMore: 'Saiba mais',
       items: [
-        { title: 'Privacidade Digital', description: 'Proteja seus dados, identidade e vida online.' },
-        { title: 'Segurança Pessoal', description: 'Reduza riscos e mantenha-se seguro no dia a dia.' },
-        { title: 'Segurança Financeira', description: 'Construa estabilidade e tome decisões informadas.' },
+        {
+          title: 'Privacidade Digital',
+          description: 'Proteja seus dados, identidade e vida online.',
+        },
+        {
+          title: 'Segurança Pessoal',
+          description: 'Reduza riscos e mantenha-se seguro no dia a dia.',
+        },
+        {
+          title: 'Segurança Financeira',
+          description: 'Construa estabilidade e tome decisões informadas.',
+        },
         { title: 'Saúde', description: 'Apoie o seu bem-estar físico e mental.' },
         { title: 'Casa', description: 'Mantenha sua casa, família e pertences seguros.' },
-        { title: 'Resiliência', description: 'Prepare-se para mudanças e recupere-se de contratempos.' },
+        {
+          title: 'Resiliência',
+          description: 'Prepare-se para mudanças e recupere-se de contratempos.',
+        },
       ],
     },
     insights: {
@@ -883,27 +1229,60 @@ const pt = {
       heading: 'Últimas análises',
       viewAll: 'Ver todas as pesquisas',
       items: [
-        { category: 'Privacidade Digital', title: 'Como reduzir sua pegada digital em 2025', description: 'Passos práticos para limitar a coleta de dados, fortalecer sua privacidade e retomar o controle da sua presença online.' },
-        { category: 'Segurança Pessoal', title: 'Os riscos reais em lugares cotidianos', description: 'O que a pesquisa atual nos diz sobre segurança pessoal — e como reduzir riscos em situações comuns.' },
-        { category: 'Segurança Financeira', title: 'Construindo resiliência financeira em um mundo incerto', description: 'Estratégias baseadas em evidências para fortalecer sua segurança financeira e se preparar para o inesperado.' },
+        {
+          category: 'Privacidade Digital',
+          title: 'Como reduzir sua pegada digital em 2025',
+          description:
+            'Passos práticos para limitar a coleta de dados, fortalecer sua privacidade e retomar o controle da sua presença online.',
+        },
+        {
+          category: 'Segurança Pessoal',
+          title: 'Os riscos reais em lugares cotidianos',
+          description:
+            'O que a pesquisa atual nos diz sobre segurança pessoal — e como reduzir riscos em situações comuns.',
+        },
+        {
+          category: 'Segurança Financeira',
+          title: 'Construindo resiliência financeira em um mundo incerto',
+          description:
+            'Estratégias baseadas em evidências para fortalecer sua segurança financeira e se preparar para o inesperado.',
+        },
       ],
     },
     approach: {
       eyebrow: 'Nossa abordagem',
       title: 'Independente. Baseado em evidências. Focado em pessoas.',
-      description: 'Reunimos análises de especialistas, dados do mundo real e pesquisas rigorosas para fornecer orientações equilibradas e práticas sobre os riscos que mais importam na vida cotidiana.',
+      description:
+        'Reunimos análises de especialistas, dados do mundo real e pesquisas rigorosas para fornecer orientações equilibradas e práticas sobre os riscos que mais importam na vida cotidiana.',
       link: 'Conheça nossa metodologia',
       items: [
-        { title: 'Independente', description: 'Não temos afiliações comerciais, políticas ou financeiras. Nossa pesquisa é livre de influência externa.' },
-        { title: 'Baseado em Evidências', description: 'Confiamos em dados confiáveis, análise de especialistas e métodos transparentes — não em opiniões ou especulações.' },
-        { title: 'Multidisciplinar', description: 'Nosso trabalho baseia-se na expertise em tecnologia, saúde, economia, políticas públicas, psicologia e muito mais.' },
-        { title: 'Transparente', description: 'Compartilhamos nossas fontes, métodos e limitações potenciais para que você possa julgar a pesquisa por si mesmo.' },
+        {
+          title: 'Independente',
+          description:
+            'Não temos afiliações comerciais, políticas ou financeiras. Nossa pesquisa é livre de influência externa.',
+        },
+        {
+          title: 'Baseado em Evidências',
+          description:
+            'Confiamos em dados confiáveis, análise de especialistas e métodos transparentes — não em opiniões ou especulações.',
+        },
+        {
+          title: 'Multidisciplinar',
+          description:
+            'Nosso trabalho baseia-se na expertise em tecnologia, saúde, economia, políticas públicas, psicologia e muito mais.',
+        },
+        {
+          title: 'Transparente',
+          description:
+            'Compartilhamos nossas fontes, métodos e limitações potenciais para que você possa julgar a pesquisa por si mesmo.',
+        },
       ],
     },
     newsletter: {
       eyebrow: 'Mantenha-se informado',
       title: 'Receba as pesquisas e análises mais recentes.',
-      description: 'Inscreva-se em nossa newsletter para receber novas pesquisas, guias práticos e dicas de segurança.',
+      description:
+        'Inscreva-se em nossa newsletter para receber novas pesquisas, guias práticos e dicas de segurança.',
       label: 'Endereço de e-mail',
       placeholder: 'Seu endereço de e-mail',
       subscribe: 'Inscrever-se',
@@ -921,7 +1300,11 @@ const pt = {
     rss: 'Feed RSS',
     postsList: 'Publicações',
   },
-  notFound: { title: 'Página não encontrada', description: 'A página que você está procurando não existe.', back: 'Voltar ao início' },
+  notFound: {
+    title: 'Página não encontrada',
+    description: 'A página que você está procurando não existe.',
+    back: 'Voltar ao início',
+  },
   lastUpdated: 'Última atualização',
   footer: 'Todos os direitos reservados.',
   copyrightHolders: 'Xerobi Labs e colaboradores de código aberto',
@@ -930,7 +1313,7 @@ const pt = {
   copyLink: 'Copiar link para esta seção',
   linkCopied: 'Link copiado',
   back: 'Voltar',
-  faq: 'Perguntas frequentes'
+  faq: 'Perguntas frequentes',
 }
 
 const ur = {
@@ -953,7 +1336,8 @@ const ur = {
   fallbackNotice: 'یہ صفحہ ابھی آپ کی زبان میں دستیاب نہیں ہے۔ انگریزی ورژن دکھایا جا رہا ہے۔',
   home: {
     title: 'آن لائن اپنی پرائیویسی اور سیکیورٹی کی حفاظت کریں',
-    description: 'عملی اور آسان زبان میں رہنما ہدایات جو آپ کو اپنے ڈیٹا پر دوبارہ کنٹرول حاصل کرنے میں مدد کرتی ہیں۔',
+    description:
+      'عملی اور آسان زبان میں رہنما ہدایات جو آپ کو اپنے ڈیٹا پر دوبارہ کنٹرول حاصل کرنے میں مدد کرتی ہیں۔',
     cta: 'پڑھنا شروع کریں',
     explore: 'رہنما ہدایات دیکھیں',
   },
@@ -961,7 +1345,8 @@ const ur = {
     hero: {
       eyebrow: 'خودمختار تحقیق۔ حقیقی دنیا کے حل۔',
       title: 'ایک محفوظ کل کا آغاز بہتر معلومات سے ہوتا ہے۔',
-      description: 'لائف سیکیورٹی ایک خودمختار تحقیقاتی ادارہ ہے جو زندگی بھر لوگوں کو درپیش خطرات کو سمجھنے اور انہیں محفوظ، صحت مند اور باہمت رہنے میں مدد کے لیے شواہد پر مبنی رہنمائی فراہم کرنے کے لیے وقف ہے۔',
+      description:
+        'لائف سیکیورٹی ایک خودمختار تحقیقاتی ادارہ ہے جو زندگی بھر لوگوں کو درپیش خطرات کو سمجھنے اور انہیں محفوظ، صحت مند اور باہمت رہنے میں مدد کے لیے شواہد پر مبنی رہنمائی فراہم کرنے کے لیے وقف ہے۔',
       cta: 'ہماری تحقیق دیکھیں',
       tagline: 'بہتر تحقیق۔ محفوظ تر فیصلے؛ زیادہ محفوظ زندگی۔',
     },
@@ -970,12 +1355,18 @@ const ur = {
       viewAll: 'تمام موضوعات دیکھیں',
       learnMore: 'مزید جانیں',
       items: [
-        { title: 'ڈیجیٹل پرائیویسی', description: 'اپنے ڈیٹا، شناخت اور آن لائن زندگی کی حفاظت کریں۔' },
+        {
+          title: 'ڈیجیٹل پرائیویسی',
+          description: 'اپنے ڈیٹا، شناخت اور آن لائن زندگی کی حفاظت کریں۔',
+        },
         { title: 'شخصی تحفظ', description: 'خطرات کو کم کریں اور روزمرہ کی زندگی میں محفوظ رہیں۔' },
         { title: 'مالیاتی سیکیورٹی', description: 'استحکام قائم کریں اور باخبر فیصلے کریں۔' },
         { title: 'صحت', description: 'اپنی جسمانی اور ذہنی بہبود کا خیال رکھیں۔' },
         { title: 'گھر', description: 'اپنے گھر، خاندان اور سامان کو محفوظ رکھیں۔' },
-        { title: 'لچک اور ہمت (ریزلیئنس)', description: 'تبدیلی کے لیے تیار رہیں، مشکلات سے ابھریں۔' },
+        {
+          title: 'لچک اور ہمت (ریزلیئنس)',
+          description: 'تبدیلی کے لیے تیار رہیں، مشکلات سے ابھریں۔',
+        },
       ],
     },
     insights: {
@@ -983,27 +1374,60 @@ const ur = {
       heading: 'تازہ ترین معلومات و بصیرت',
       viewAll: 'تمام تحقیق دیکھیں',
       items: [
-        { category: 'ڈیجیٹل پرائیویسی', title: '2025 میں اپنا ڈیجیٹل فٹ پرنٹ کیسے کم کریں', description: 'ڈیٹا کے جمع ہونے کو محدود کرنے، اپنی پرائیویسی کو مضبوط بنانے اور اپنی آن لائن موجودگی پر کنٹرول حاصل کرنے کے لیے عملی اقدامات۔' },
-        { category: 'شخصی تحفظ', title: 'روزمرہ کی جگہوں پر حقیقی خطرات', description: 'موجودہ تحقیق ہمیں شخصی تحفظ کے بارے میں کیا بتاتی ہے — اور عام حالات میں خطرے کو کیسے کم کیا جائے۔' },
-        { category: 'مالیاتی سیکیورٹی', title: 'غیر یقینی دنیا میں مالیاتی استقامت کا قیام', description: 'اپنی مالیاتی سیکیورٹی کو مضبوط بنانے اور غیر متوقع حالات کے لیے تیار رہنے کے لیے شواہد پر مبنی حکمت عملیاں۔' },
+        {
+          category: 'ڈیجیٹل پرائیویسی',
+          title: '2025 میں اپنا ڈیجیٹل فٹ پرنٹ کیسے کم کریں',
+          description:
+            'ڈیٹا کے جمع ہونے کو محدود کرنے، اپنی پرائیویسی کو مضبوط بنانے اور اپنی آن لائن موجودگی پر کنٹرول حاصل کرنے کے لیے عملی اقدامات۔',
+        },
+        {
+          category: 'شخصی تحفظ',
+          title: 'روزمرہ کی جگہوں پر حقیقی خطرات',
+          description:
+            'موجودہ تحقیق ہمیں شخصی تحفظ کے بارے میں کیا بتاتی ہے — اور عام حالات میں خطرے کو کیسے کم کیا جائے۔',
+        },
+        {
+          category: 'مالیاتی سیکیورٹی',
+          title: 'غیر یقینی دنیا میں مالیاتی استقامت کا قیام',
+          description:
+            'اپنی مالیاتی سیکیورٹی کو مضبوط بنانے اور غیر متوقع حالات کے لیے تیار رہنے کے لیے شواہد پر مبنی حکمت عملیاں۔',
+        },
       ],
     },
     approach: {
       eyebrow: 'ہمارا طریقہ کار',
       title: 'خودمختار۔ شواہد پر مبنی۔ لوگوں پر مرکوز۔',
-      description: 'ہم روزمرہ کی زندگی میں سب سے اہم خطرات پر متوازن اور عملی رہنمائی فراہم کرنے کے لیے ماہرانہ تجزیے، حقیقی دنیا کے ڈیٹا اور جامع تحقیق کو ایک ساتھ لاتے ہیں۔',
+      description:
+        'ہم روزمرہ کی زندگی میں سب سے اہم خطرات پر متوازن اور عملی رہنمائی فراہم کرنے کے لیے ماہرانہ تجزیے، حقیقی دنیا کے ڈیٹا اور جامع تحقیق کو ایک ساتھ لاتے ہیں۔',
       link: 'ہمارے طریقہ کار کے بارے میں جانیں',
       items: [
-        { title: 'خودمختار', description: 'ہماری کوئی تجارتی، سیاسی یا مالیاتی وابستگی نہیں ہے۔ ہماری تحقیق خارجی اثرات سے پاک ہے۔' },
-        { title: 'شواہد پر مبنی', description: 'ہم قابل اعتماد ڈیٹا، ماہرانہ تجزیے اور شفاف طریقوں پر انحصار کرتے ہیں — نہ کہ رائے یا قیاس آرائیوں پر۔' },
-        { title: 'کثیر شعبہ جاتی', description: 'ہمارا کام ٹیکنالوجی، صحت، معاشیات، پالیسی، نفسیات اور دیگر شعبوں کی مہارت پر مبنی ہے۔' },
-        { title: 'شفاف', description: 'ہم اپنے ذرائع، طریقہ کار اور ممکنہ حدود کو شیئر کرتے ہیں تاکہ آپ خود تحقیق کا اندازہ لگا سکیں۔' },
+        {
+          title: 'خودمختار',
+          description:
+            'ہماری کوئی تجارتی، سیاسی یا مالیاتی وابستگی نہیں ہے۔ ہماری تحقیق خارجی اثرات سے پاک ہے۔',
+        },
+        {
+          title: 'شواہد پر مبنی',
+          description:
+            'ہم قابل اعتماد ڈیٹا، ماہرانہ تجزیے اور شفاف طریقوں پر انحصار کرتے ہیں — نہ کہ رائے یا قیاس آرائیوں پر۔',
+        },
+        {
+          title: 'کثیر شعبہ جاتی',
+          description:
+            'ہمارا کام ٹیکنالوجی، صحت، معاشیات، پالیسی، نفسیات اور دیگر شعبوں کی مہارت پر مبنی ہے۔',
+        },
+        {
+          title: 'شفاف',
+          description:
+            'ہم اپنے ذرائع، طریقہ کار اور ممکنہ حدود کو شیئر کرتے ہیں تاکہ آپ خود تحقیق کا اندازہ لگا سکیں۔',
+        },
       ],
     },
     newsletter: {
       eyebrow: 'باخبر رہیں',
       title: 'تازہ ترین تحقیق اور بصیرت حاصل کریں۔',
-      description: 'نئی تحقیق، عملی رہنما ہدایات اور سیکیورٹی کی تجاویز کے لیے ہمارے نیوز لیٹر کا حصہ بنیں۔',
+      description:
+        'نئی تحقیق، عملی رہنما ہدایات اور سیکیورٹی کی تجاویز کے لیے ہمارے نیوز لیٹر کا حصہ بنیں۔',
       label: 'ای میل ایڈریس',
       placeholder: 'آپ کا ای میل ایڈریس',
       subscribe: 'سبسکرائب کریں',
@@ -1021,7 +1445,11 @@ const ur = {
     rss: 'آر ایس ایس فیڈ',
     postsList: 'پوسٹس',
   },
-  notFound: { title: 'صفحہ نہیں ملا', description: 'جس صفحے کو آپ تلاش کر رہے ہیں وہ موجود نہیں ہے۔', back: 'ہوم پر واپس جائیں' },
+  notFound: {
+    title: 'صفحہ نہیں ملا',
+    description: 'جس صفحے کو آپ تلاش کر رہے ہیں وہ موجود نہیں ہے۔',
+    back: 'ہوم پر واپس جائیں',
+  },
   lastUpdated: 'آخری بار اپ ڈیٹ کیا گیا',
   footer: 'جملہ حقوق محفوظ ہیں۔',
   copyrightHolders: 'Xerobi Labs اور اوپن سورس معاونین',
@@ -1030,7 +1458,7 @@ const ur = {
   copyLink: 'اس حصے کا لنک کاپی کریں',
   linkCopied: 'لنک کاپی ہو گیا',
   back: 'واپس',
-  faq: 'اکثر پوچھے گئے سوالات'
+  faq: 'اکثر پوچھے گئے سوالات',
 }
 
 const id = {
@@ -1053,7 +1481,8 @@ const id = {
   fallbackNotice: 'Halaman ini belum tersedia dalam bahasa Anda. Menampilkan versi bahasa Inggris.',
   home: {
     title: 'Lindungi privasi dan keamanan Anda secara online',
-    description: 'Panduan praktis dengan bahasa yang mudah dipahami untuk membantu Anda mengendalikan kembali data Anda.',
+    description:
+      'Panduan praktis dengan bahasa yang mudah dipahami untuk membantu Anda mengendalikan kembali data Anda.',
     cta: 'Mulai membaca',
     explore: 'Jelajahi panduan',
   },
@@ -1061,7 +1490,8 @@ const id = {
     hero: {
       eyebrow: 'Riset independen. Solusi dunia nyata.',
       title: 'Masa depan yang lebih aman dimulai dari informasi yang lebih baik.',
-      description: 'LifeSecurity adalah lembaga riset independen yang mendedikasikan diri untuk memahami berbagai risiko yang dihadapi orang sepanjang hidup — serta menyediakan panduan berbasis bukti untuk membantu mereka tetap aman, sehat, dan tangguh.',
+      description:
+        'LifeSecurity adalah lembaga riset independen yang mendedikasikan diri untuk memahami berbagai risiko yang dihadapi orang sepanjang hidup — serta menyediakan panduan berbasis bukti untuk membantu mereka tetap aman, sehat, dan tangguh.',
       cta: 'Jelajahi Riset Kami',
       tagline: 'Riset yang lebih baik. Keputusan yang lebih aman. Kehidupan yang lebih terjamin.',
     },
@@ -1070,12 +1500,24 @@ const id = {
       viewAll: 'Lihat semua topik',
       learnMore: 'Pelajari lebih lanjut',
       items: [
-        { title: 'Privasi Digital', description: 'Lindungi data, identitas, dan kehidupan online Anda.' },
-        { title: 'Keselamatan Pribadi', description: 'Kurangi risiko dan tetap aman dalam kehidupan sehari-hari.' },
-        { title: 'Keamanan Finansial', description: 'Bangun stabilitas dan buat keputusan yang tepat.' },
+        {
+          title: 'Privasi Digital',
+          description: 'Lindungi data, identitas, dan kehidupan online Anda.',
+        },
+        {
+          title: 'Keselamatan Pribadi',
+          description: 'Kurangi risiko dan tetap aman dalam kehidupan sehari-hari.',
+        },
+        {
+          title: 'Keamanan Finansial',
+          description: 'Bangun stabilitas dan buat keputusan yang tepat.',
+        },
         { title: 'Kesehatan', description: 'Dukung kesejahteraan fisik dan mental Anda.' },
         { title: 'Rumah', description: 'Jaga keamanan rumah, keluarga, dan barang-barang Anda.' },
-        { title: 'Ketangguhan (Resiliensi)', description: 'Bersiaplah menghadapi perubahan, bangkit dari kemunduran.' },
+        {
+          title: 'Ketangguhan (Resiliensi)',
+          description: 'Bersiaplah menghadapi perubahan, bangkit dari kemunduran.',
+        },
       ],
     },
     insights: {
@@ -1083,27 +1525,60 @@ const id = {
       heading: 'Wawasan Terbaru',
       viewAll: 'Lihat semua riset',
       items: [
-        { category: 'Privasi Digital', title: 'Cara Mengurangi Jejak Digital Anda pada 2025', description: 'Langkah praktis untuk membatasi pengumpulan data, memperkuat privasi, dan mengambil kembali kendali atas kehadiran online Anda.' },
-        { category: 'Keselamatan Pribadi', title: 'Risiko Nyata di Tempat Sehari-hari', description: 'Apa kata riset terkini tentang keselamatan pribadi — dan cara mengurangi risiko dalam situasi umum.' },
-        { category: 'Keamanan Finansial', title: 'Membangun Ketangguhan Finansial di Dunia yang Tidak Pasti', description: 'Strategi berbasis bukti untuk memperkuat keamanan finansial Anda dan bersiap menghadapi hal tak terduga.' },
+        {
+          category: 'Privasi Digital',
+          title: 'Cara Mengurangi Jejak Digital Anda pada 2025',
+          description:
+            'Langkah praktis untuk membatasi pengumpulan data, memperkuat privasi, dan mengambil kembali kendali atas kehadiran online Anda.',
+        },
+        {
+          category: 'Keselamatan Pribadi',
+          title: 'Risiko Nyata di Tempat Sehari-hari',
+          description:
+            'Apa kata riset terkini tentang keselamatan pribadi — dan cara mengurangi risiko dalam situasi umum.',
+        },
+        {
+          category: 'Keamanan Finansial',
+          title: 'Membangun Ketangguhan Finansial di Dunia yang Tidak Pasti',
+          description:
+            'Strategi berbasis bukti untuk memperkuat keamanan finansial Anda dan bersiap menghadapi hal tak terduga.',
+        },
       ],
     },
     approach: {
       eyebrow: 'Pendekatan kami',
       title: 'Independen. Berbasis Bukti. Berfokus pada Manusia.',
-      description: 'Kami menyatukan analisis ahli, data dunia nyata, dan riset mendalam untuk memberikan panduan yang seimbang dan praktis mengenai risiko yang paling penting dalam kehidupan sehari-hari.',
+      description:
+        'Kami menyatukan analisis ahli, data dunia nyata, dan riset mendalam untuk memberikan panduan yang seimbang dan praktis mengenai risiko yang paling penting dalam kehidupan sehari-hari.',
       link: 'Pelajari metodologi kami',
       items: [
-        { title: 'Independen', description: 'Kami tidak memiliki afiliasi komersial, politik, atau finansial. Riset kami bebas dari pengaruh luar.' },
-        { title: 'Berbasis Bukti', description: 'Kami mengandalkan data terpercaya, analisis ahli, dan metode transparan — bukan opini atau spekulasi.' },
-        { title: 'Multidisiplin', description: 'Pekerjaan kami memanfaatkan keahlian dari bidang teknologi, kesehatan, ekonomi, kebijakan, psikologi, dan lainnya.' },
-        { title: 'Transparan', description: 'Kami membagikan sumber, metode, dan potensi keterbatasan kami agar Anda dapat menilai riset tersebut sendiri.' },
+        {
+          title: 'Independen',
+          description:
+            'Kami tidak memiliki afiliasi komersial, politik, atau finansial. Riset kami bebas dari pengaruh luar.',
+        },
+        {
+          title: 'Berbasis Bukti',
+          description:
+            'Kami mengandalkan data terpercaya, analisis ahli, dan metode transparan — bukan opini atau spekulasi.',
+        },
+        {
+          title: 'Multidisiplin',
+          description:
+            'Pekerjaan kami memanfaatkan keahlian dari bidang teknologi, kesehatan, ekonomi, kebijakan, psikologi, dan lainnya.',
+        },
+        {
+          title: 'Transparan',
+          description:
+            'Kami membagikan sumber, metode, dan potensi keterbatasan kami agar Anda dapat menilai riset tersebut sendiri.',
+        },
       ],
     },
     newsletter: {
       eyebrow: 'Tetap terinformasi',
       title: 'Dapatkan riset dan wawasan terbaru.',
-      description: 'Bergabunglah dengan buletin kami untuk mendapatkan riset baru, panduan praktis, dan tips keamanan.',
+      description:
+        'Bergabunglah dengan buletin kami untuk mendapatkan riset baru, panduan praktis, dan tips keamanan.',
       label: 'Alamat email',
       placeholder: 'Alamat email Anda',
       subscribe: 'Berlangganan',
@@ -1121,7 +1596,11 @@ const id = {
     rss: 'Umpan RSS',
     postsList: 'Postingan',
   },
-  notFound: { title: 'Halaman tidak ditemukan', description: 'Halaman yang Anda cari tidak ada.', back: 'Kembali ke beranda' },
+  notFound: {
+    title: 'Halaman tidak ditemukan',
+    description: 'Halaman yang Anda cari tidak ada.',
+    back: 'Kembali ke beranda',
+  },
   lastUpdated: 'Terakhir diperbarui',
   footer: 'Hak cipta dilindungi undang-undang.',
   copyrightHolders: 'Xerobi Labs dan kontributor sumber terbuka',
@@ -1130,7 +1609,7 @@ const id = {
   copyLink: 'Salin tautan ke bagian ini',
   linkCopied: 'Tautan disalin',
   back: 'Kembali',
-  faq: 'Pertanyaan yang sering diajukan'
+  faq: 'Pertanyaan yang sering diajukan',
 }
 
 export const ui: Record<Locale, Strings> = {

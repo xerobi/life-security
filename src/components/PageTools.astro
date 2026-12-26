@@ -1,9 +1,11 @@
 
 ---
-import { getDocs, type Doc } from '@/lib/docs'
-import { locales, localeMeta, localePath, type Locale } from '@/i18n/ui'
-import { BRANCH, REPO, contributors } from '@/lib/contributors.mjs'
 import links from '@/data/share-links.json'
+import { type Locale, localeMeta, localePath, locales } from '@/i18n/ui'
+import { BRANCH, contributors, REPO } from '@/lib/contributors.mjs'
+import { type Doc, getDocs } from '@/lib/docs'
+import { must } from '@/lib/must'
+
 import ToolbarActions from './ToolbarActions'
 
 interface Props {
@@ -13,7 +15,7 @@ interface Props {
 
 const { locale, doc } = Astro.props
 
-const file = doc.entry.filePath!.replace(/\\/g, '/')
+const file = must(doc.entry.filePath).replace(/\\/g, '/')
 const authors = await contributors(file)
 const top = authors.slice(0, 3)
 const rest = authors.slice(3)
@@ -58,7 +60,7 @@ const words: Partial<Record<Locale, [string, string, string]>> = {
   id: ['Bagikan', 'Edit di GitHub', 'Tautan disalin'],
 }
 
-const [shareText, editText, copiedText] = words[locale] ?? words.en!
+const [shareText, editText, copiedText] = words[locale] ?? must(words.en)
 
 const names = [
   ...top.map((a) => a.name),

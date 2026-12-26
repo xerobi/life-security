@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+
 import { defaultLocale, getStrings, localePath, locales } from '@/i18n/ui'
 import { getDocs } from '@/lib/docs'
 

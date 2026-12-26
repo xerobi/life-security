@@ -1,9 +1,10 @@
 ---
-import { getStrings, localePath, type Locale } from '@/i18n/ui'
-import { appLabels } from '@/i18n/app-labels'
-import { getSectionLinks } from '@/lib/docs'
 import { buttonVariants } from '@/components/ui/button'
+import { appLabels } from '@/i18n/app-labels'
+import { getStrings, type Locale, localePath } from '@/i18n/ui'
+import { getSectionLinks } from '@/lib/docs'
 import { cn } from '@/lib/utils'
+
 import { topics } from './data'
 
 interface Props { locale: Locale; startPath?: string }
@@ -50,12 +51,14 @@ const subjects = topics
 </section>
 
 <script>
+  import { must } from '@/lib/must'
+
   let stop = () => {}
 
   function sample(d: string) {
     const c = document.createElement('canvas')
     c.width = c.height = 400
-    const x = c.getContext('2d', { willReadFrequently: true })!
+    const x = must(c.getContext('2d', { willReadFrequently: true }))
     x.lineWidth = 18
     x.lineCap = x.lineJoin = 'round'
     x.stroke(new Path2D(d))
@@ -72,12 +75,12 @@ const subjects = topics
     const canvas = root?.querySelector('canvas')
     const buttons = [...(root?.querySelectorAll<HTMLButtonElement>('[data-shape]') ?? [])]
     if (!root || !canvas || !buttons.length) return
-    const ctx = canvas.getContext('2d')!
-    const accent = root.querySelector('[data-accent]')!
+    const ctx = must(canvas.getContext('2d'))
+    const accent = must(root.querySelector('[data-accent]'))
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const events = new AbortController()
     const { signal } = events
-    let shape = sample(buttons[0].dataset.shape!)
+    let shape = sample(must(buttons[0].dataset.shape))
     let pointer: { x: number; y: number } | null = null
     let frame = 0
     let visible = true
@@ -134,10 +137,10 @@ const subjects = topics
 
     for (const button of buttons) {
       button.addEventListener('click', () => {
-        shape = sample(button.dataset.shape!)
+        shape = sample(must(button.dataset.shape))
         for (const b of buttons) b.setAttribute('aria-pressed', String(b === button))
-        root.querySelector('[data-open]')!.setAttribute('href', button.dataset.href!)
-        root.querySelector('[data-name]')!.textContent = button.textContent
+        must(root.querySelector('[data-open]')).setAttribute('href', must(button.dataset.href))
+        must(root.querySelector('[data-name]')).textContent = button.textContent
       }, { signal })
     }
     canvas.addEventListener('pointermove', (e) => {

@@ -1,4 +1,6 @@
 <script>
+  import { must } from '@/lib/must'
+
   async function draw() {
     document.querySelectorAll('article pre[data-language="mermaid"], article code.language-mermaid').forEach((node) => {
       const el = document.createElement('div')
@@ -11,7 +13,7 @@
     if (!diagrams.length) return
     const { default: mermaid } = await import('mermaid') // loaded only on pages that have a diagram
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default' })
-    diagrams.forEach((el) => { el.textContent = el.dataset.source!; el.removeAttribute('data-processed') })
+    diagrams.forEach((el) => { el.textContent = must(el.dataset.source); el.removeAttribute('data-processed') })
     await mermaid.run({ nodes: [...diagrams], suppressErrors: true })
   }
   let dark = document.documentElement.classList.contains('dark')

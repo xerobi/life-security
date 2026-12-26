@@ -1,4 +1,4 @@
 {
-    "$schema": "../../../src/lib/meta.schema.json",
-    "title": "টুলস"
+  "$schema": "../../../src/lib/meta.schema.json",
+  "title": "টুলস"
 }

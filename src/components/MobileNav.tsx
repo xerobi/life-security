@@ -1,11 +1,20 @@
 import * as React from 'react'
-import { CaretLeftIcon, CaretRightIcon, HouseIcon, ListIcon } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import type { NavGroup } from '@/lib/docs'
-import { DirectionProvider } from '@/components/ui/direction'
+
+import { CaretLeftIcon, CaretRightIcon, HouseIcon } from '@phosphor-icons/react'
 import { Button } from '@xerobi/ui/button'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { NavNodes, docIcons } from '@/components/DocsNav'
+import { cn } from 'cn'
+
+import { docIcons, NavNodes } from '@/components/DocsNav'
+import { DirectionProvider } from '@/components/ui/direction'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
+import type { NavGroup } from '@/lib/docs'
+import { must } from '@/lib/must'
 
 export interface HomeLink {
   label: string
@@ -61,7 +70,9 @@ export function MobileNav({ dir, siteName, home, groups, currentSection, labels 
   }
   const back = () => {
     setView(null)
-    requestAnimationFrame(() => (panelId ? rowRefs.current.get(panelId) : undefined)?.focus({ preventScroll: true }))
+    requestAnimationFrame(() =>
+      (panelId ? rowRefs.current.get(panelId) : undefined)?.focus({ preventScroll: true }),
+    )
   }
 
   const drilled = view !== null
@@ -84,15 +95,27 @@ export function MobileNav({ dir, siteName, home, groups, currentSection, labels 
               )}
             >
               {/* Level 1: topics */}
-              <nav aria-label={labels.primary} inert={drilled} className="h-full w-1/2 overflow-y-auto overscroll-contain p-3">
+              <nav
+                aria-label={labels.primary}
+                inert={drilled}
+                className="h-full w-1/2 overflow-y-auto overscroll-contain p-3"
+              >
                 <ul className="grid gap-1">
                   <li>
                     <a
                       href={home.href}
                       aria-current={home.active ? 'page' : undefined}
-                      className={cn(row, 'font-medium', home.active && 'bg-accent text-sidebar-primary')}
+                      className={cn(
+                        row,
+                        'font-medium',
+                        home.active && 'bg-accent text-sidebar-primary',
+                      )}
                     >
-                      <HouseIcon className="size-4 shrink-0" weight={home.active ? 'fill' : 'regular'} aria-hidden />
+                      <HouseIcon
+                        className="size-4 shrink-0"
+                        weight={home.active ? 'fill' : 'regular'}
+                        aria-hidden
+                      />
                       {home.label}
                     </a>
                   </li>
@@ -105,14 +128,23 @@ export function MobileNav({ dir, siteName, home, groups, currentSection, labels 
                           else rowRefs.current.delete(g.id)
                         }}
                         onClick={() => drill(g.id)}
-                        className={cn(row, 'justify-between font-medium', g.id === currentSection && 'text-sidebar-primary')}
+                        className={cn(
+                          row,
+                          'justify-between font-medium',
+                          g.id === currentSection && 'text-sidebar-primary',
+                        )}
                       >
-                        {g.icon && docIcons[g.icon] && (() => {
-                          const GroupIcon = docIcons[g.icon!]
-                          return <GroupIcon className="size-4 shrink-0" aria-hidden />
-                        })()}
+                        {g.icon &&
+                          docIcons[g.icon] &&
+                          (() => {
+                            const GroupIcon = docIcons[must(g.icon)]
+                            return <GroupIcon className="size-4 shrink-0" aria-hidden />
+                          })()}
                         <span className="min-w-0 flex-1 truncate">{g.label}</span>
-                        <CaretRightIcon className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+                        <CaretRightIcon
+                          className="size-4 shrink-0 text-muted-foreground rtl:rotate-180"
+                          aria-hidden
+                        />
                       </button>
                     </li>
                   ))}
@@ -120,8 +152,17 @@ export function MobileNav({ dir, siteName, home, groups, currentSection, labels 
               </nav>
 
               {/* Level 2: pages of the chosen topic */}
-              <nav aria-label={group?.label} inert={!drilled} className="h-full w-1/2 overflow-y-auto overscroll-contain p-3">
-                <Button ref={backRef} variant="ghost" onClick={back} className="-ms-1 mb-1 h-11 gap-1 px-2 text-muted-foreground">
+              <nav
+                aria-label={group?.label}
+                inert={!drilled}
+                className="h-full w-1/2 overflow-y-auto overscroll-contain p-3"
+              >
+                <Button
+                  ref={backRef}
+                  variant="ghost"
+                  onClick={back}
+                  className="-ms-1 mb-1 h-11 gap-1 px-2 text-muted-foreground"
+                >
                   <CaretLeftIcon className="rtl:rotate-180" aria-hidden />
                   {labels.back}
                 </Button>

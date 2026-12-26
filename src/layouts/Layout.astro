@@ -1,39 +1,43 @@
 ---
+import { must } from '@/lib/must'
 import "@/styles/global.css";
-import { ClientRouter } from "astro:transitions";
-import {
-  getStrings,
-  localeMeta,
-  localePath,
-  locales,
-  type Locale,
-} from "@/i18n/ui";
-import {
-  getNavGroups,
-  getSectionLinks,
-  getDocs,
-} from "@/lib/docs";
-import {
-  jsonLd,
-  ogImage,
-  ogLocale,
-  OG_SIZE,
-  type Crumb,
-  type FaqItem,
-} from "@/lib/seo";
+
+import { SirenIcon } from "@phosphor-icons/react";
+
+import BottomNav from "@/components/BottomNav.astro";
+import { Icon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LinkPreview } from "@/components/LinkPreview";
 import { MobileNav } from "@/components/MobileNav";
-import BottomNav from "@/components/BottomNav.astro";
-import { appLabels } from "@/i18n/app-labels";
-import { SearchDialog } from "@/components/SearchDialog";
-import { hotTopics, searchHints } from "@/search.config";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { PrimaryNav } from "@/components/PrimaryNav";
-import { SirenIcon } from "@phosphor-icons/react";
-import { words } from "@/lib/emergency";
+import { SearchDialog } from "@/components/SearchDialog";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import XerobiMark from "@/components/XerobiMark.astro";
-import { Icon } from "@/components/icons";
+import { appLabels } from "@/i18n/app-labels";
+import {
+  getStrings,
+  type Locale,
+  localeMeta,
+  localePath,
+  locales,
+} from "@/i18n/ui";
+import {
+  getDocs,
+  getNavGroups,
+  getSectionLinks,
+} from "@/lib/docs";
+import { words } from "@/lib/emergency";
+import {
+  type Crumb,
+  type FaqItem,
+  jsonLd,
+  OG_SIZE,
+  ogImage,
+  ogLocale,
+} from "@/lib/seo";
+import { hotTopics, searchHints } from "@/search.config";
+
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   locale: Locale;
@@ -241,7 +245,7 @@ const ld = jsonLd({
       type === "article" && (modified ?? published) && (
         <meta
           property="article:modified_time"
-          content={(modified ?? published)!.toISOString()}
+          content={must((modified ?? published)).toISOString()}
         />
       )
     }
@@ -270,7 +274,7 @@ const ld = jsonLd({
       (() => {
         const mq = matchMedia("(prefers-color-scheme: dark)");
         window.__applyTheme = ({ doc = document, animate = false } = {}) => {
-          let saved;
+          let saved = null;
           try {
             saved = localStorage.getItem("theme");
           } catch {}

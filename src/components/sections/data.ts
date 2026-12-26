@@ -2,13 +2,13 @@ import {
   DatabaseIcon,
   FileTextIcon,
   HeartbeatIcon,
+  type Icon,
   LockIcon,
   MagnifyingGlassIcon,
   PlantIcon,
   ShieldCheckIcon,
   UserIcon,
   UsersIcon,
-  type Icon,
 } from '@phosphor-icons/react'
 
 // Text lives in `landing` in src/i18n/ui.ts. These lists match its `items` by index.
@@ -33,4 +33,9 @@ export const essentials = [
   'ai-safety/voice-cloning-scams',
 ]
 
-export const principleIcons: Icon[] = [FileTextIcon, MagnifyingGlassIcon, UsersIcon, ShieldCheckIcon]
+export const principleIcons: Icon[] = [
+  FileTextIcon,
+  MagnifyingGlassIcon,
+  UsersIcon,
+  ShieldCheckIcon,
+]

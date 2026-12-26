@@ -21,7 +21,9 @@
     "mobile:android": "bun run mobile:build && bunx cap open android",
     "mobile:ios": "bun run mobile:build && bunx cap open ios",
     "mobile:run:android": "bun run mobile:build && bunx cap run android",
-    "mobile:run:ios": "bun run mobile:build && bunx cap run ios"
+    "mobile:run:ios": "bun run mobile:build && bunx cap run ios",
+    "lint": "biome check .",
+    "fix": "biome check --write ."
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.1",

@@ -4,5 +4,15 @@
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
+  },
+  // Lets Biome parse Tailwind directives such as @theme and @apply in CSS.
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  // Lets Biome read .astro templates, so imports used in markup are not reported (or removed) as unused.
+  "html": {
+    "experimentalFullSupportEnabled": true
   }
 }

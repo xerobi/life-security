@@ -1,7 +1,9 @@
 ---
 import { AmbulanceIcon, FireTruckIcon, PhoneIcon, PoliceCarIcon } from '@phosphor-icons/react'
+
 import Dial from '@/components/Dial.astro'
-import { words, type Country } from '@/lib/emergency'
+import { type Country, words } from '@/lib/emergency'
+
 const { country, locale } = Astro.props as { country: Country; locale: string }
 const w = words(locale)
 const rows = [[PoliceCarIcon, w[1], country.police], [AmbulanceIcon, w[2], country.ambulance], [FireTruckIcon, w[3], country.fire], [PhoneIcon, w[4], country.other]] as const

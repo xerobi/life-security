@@ -1,6 +1,6 @@
 ---
-import { locales, type Locale } from '@/i18n/ui'
 import BlogIndex from '@/components/blog/BlogIndex.astro'
+import { type Locale, locales } from '@/i18n/ui'
 
 export function getStaticPaths() {
   return locales.filter((l) => l !== 'en').map((locale) => ({ params: { locale }, props: { locale } }))

@@ -1,14 +1,20 @@
-import { localePath, type Locale } from '@/i18n/ui'
+import { type Locale, localePath } from '@/i18n/ui'
 
 /** Open Graph image generator. Edit here to change template/theme for the whole site. */
 const OG_ENDPOINT = 'https://www.xerobi.com/og/'
 const OG_TEMPLATE = 'life-security'
 export const OG_SIZE = { width: 1200, height: 630 }
 
-const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text)
+const clip = (text: string, max: number) =>
+  text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text
 
 export function ogImage(title: string, description: string, theme: 'dark' | 'light' = 'dark') {
-  const q = Object.entries({ template: OG_TEMPLATE, title: clip(title, 90), description: clip(description, 160), theme })
+  const q = Object.entries({
+    template: OG_TEMPLATE,
+    title: clip(title, 90),
+    description: clip(description, 160),
+    theme,
+  })
     .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
     .join('&')
   return `${OG_ENDPOINT}?${q}`
@@ -55,7 +61,18 @@ export function jsonLd(i: GraphInput) {
   const iso = (d?: Date) => d?.toISOString()
 
   const graph: Record<string, unknown>[] = [
-    { '@type': 'Organization', '@id': org, name: i.siteName, url: `${origin}/`, description: i.siteDescription, parentOrganization: { '@type': 'Organization', name: 'Xerobi Labs', url: 'https://xerobi.com' } },
+    {
+      '@type': 'Organization',
+      '@id': org,
+      name: i.siteName,
+      url: `${origin}/`,
+      description: i.siteDescription,
+      parentOrganization: {
+        '@type': 'Organization',
+        name: 'Xerobi Labs',
+        url: 'https://xerobi.com',
+      },
+    },
     {
       '@type': 'WebSite',
       '@id': website,
@@ -85,7 +102,10 @@ export function jsonLd(i: GraphInput) {
       }),
       ...(i.crumbs.length > 1 && { breadcrumb: { '@id': `${i.url}#breadcrumb` } }),
       // Answer engines / voice assistants: the title and the opening paragraph are the quotable parts.
-      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['main h1', 'article > p:first-of-type'] },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['main h1', 'article > p:first-of-type'],
+      },
     },
   ]
 
@@ -93,7 +113,12 @@ export function jsonLd(i: GraphInput) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${i.url}#breadcrumb`,
-      itemListElement: i.crumbs.map((c, n) => ({ '@type': 'ListItem', position: n + 1, name: c.name, item: c.url })),
+      itemListElement: i.crumbs.map((c, n) => ({
+        '@type': 'ListItem',
+        position: n + 1,
+        name: c.name,
+        item: c.url,
+      })),
     })
   }
 
@@ -112,5 +137,8 @@ export function jsonLd(i: GraphInput) {
   }
 
   // `<` is escaped so content can never close the <script> tag.
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+    /</g,
+    '\\u003c',
+  )
 }

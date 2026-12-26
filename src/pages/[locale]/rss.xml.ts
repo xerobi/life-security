@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro'
-import { getStrings, locales, type Locale } from '@/i18n/ui'
+
+import { getStrings, type Locale, locales } from '@/i18n/ui'
 import { rssResponse } from '@/lib/blog'
+import { must } from '@/lib/must'
 
 export function getStaticPaths() {
   return locales.filter((l) => l !== 'en').map((locale) => ({ params: { locale } }))
@@ -9,5 +11,5 @@ export function getStaticPaths() {
 export const GET: APIRoute = ({ params, site }) => {
   const locale = params.locale as Locale
   const t = getStrings(locale)
-  return rssResponse(locale, site!, `${t.siteName} — ${t.blog.title}`, t.blog.description)
+  return rssResponse(locale, must(site), `${t.siteName} — ${t.blog.title}`, t.blog.description)
 }

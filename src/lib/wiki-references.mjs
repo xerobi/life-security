@@ -10,7 +10,15 @@
  * A marker becomes a citation only if the page has a numbered list under "References" (or "Sources") that
  * contains every number in it. Anything else, and text in code or links, is left exactly as written.
  */
-const HEADINGS = new Set(['references', 'sources', 'তথ্যসূত্র', 'المراجع', 'संदर्भ', 'referencias', 'références'])
+const HEADINGS = new Set([
+  'references',
+  'sources',
+  'তথ্যসূত্র',
+  'المراجع',
+  'संदर्भ',
+  'referencias',
+  'références',
+])
 const MARKER = /\[(\d{1,3}(?:\s*[-–,]\s*\d{1,3})*)\]/g
 const SKIP = new Set(['a', 'code', 'pre', 'script', 'style'])
 
@@ -22,7 +30,11 @@ function findList(node) {
   for (let i = 0; i < children.length; i++) {
     const child = children[i]
     if (child.type !== 'element' || child.tagName !== 'h2') continue
-    const title = (child.children ?? []).map((c) => c.value ?? '').join('').trim().toLowerCase()
+    const title = (child.children ?? [])
+      .map((c) => c.value ?? '')
+      .join('')
+      .trim()
+      .toLowerCase()
     if (!HEADINGS.has(title)) continue
     const next = children.slice(i + 1).find((c) => c.type === 'element')
     if (next?.tagName === 'ol') return next
@@ -37,7 +49,8 @@ const numbers = (spec) =>
   })
 
 /** 0 → a, 25 → z, 26 → aa */
-const letter = (i) => (i < 26 ? '' : letter(Math.floor(i / 26) - 1)) + String.fromCharCode(97 + (i % 26))
+const letter = (i) =>
+  (i < 26 ? '' : letter(Math.floor(i / 26) - 1)) + String.fromCharCode(97 + (i % 26))
 
 export const wikiReferences = () => ({
   name: 'wiki-references',
@@ -62,7 +75,11 @@ export const wikiReferences = () => ({
         const uses = refs.uses.get(n) ?? []
         const id = `cite-${n}-${uses.length + 1}`
         refs.uses.set(n, [...uses, id])
-        out.push(el('sup', { className: ['cite'], id, dataPagefindIgnore: '' }, [el('a', { href: `#ref-${n}` }, [text(`[${n}]`)])]))
+        out.push(
+          el('sup', { className: ['cite'], id, dataPagefindIgnore: '' }, [
+            el('a', { href: `#ref-${n}` }, [text(`[${n}]`)]),
+          ]),
+        )
       }
       last = match.index + match[0].length
     }
@@ -81,8 +98,18 @@ export const wikiReferences = () => ({
       const links =
         uses.length === 1
           ? [el('a', { href: `#${uses[0]}`, ariaLabel: 'Back to the text' }, [text('^')])]
-          : [text('^ '), ...uses.map((id, u) => el('a', { href: `#${id}`, ariaLabel: `Back to citation ${u + 1}` }, [text(letter(u))]))]
-      ctx.prependChild(item, el('span', { className: ['cite-back'], dataPagefindIgnore: '' }, [...links, text(' ')]))
+          : [
+              text('^ '),
+              ...uses.map((id, u) =>
+                el('a', { href: `#${id}`, ariaLabel: `Back to citation ${u + 1}` }, [
+                  text(letter(u)),
+                ]),
+              ),
+            ]
+      ctx.prependChild(
+        item,
+        el('span', { className: ['cite-back'], dataPagefindIgnore: '' }, [...links, text(' ')]),
+      )
     })
   },
 })

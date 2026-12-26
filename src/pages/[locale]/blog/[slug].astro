@@ -1,7 +1,8 @@
 ---
-import { locales, type Locale } from '@/i18n/ui'
-import { getPost, getPosts } from '@/lib/blog'
 import BlogPost from '@/components/blog/BlogPost.astro'
+import { type Locale, locales } from '@/i18n/ui'
+import { getPost, getPosts } from '@/lib/blog'
+import { must } from '@/lib/must'
 
 export async function getStaticPaths() {
   const paths = []
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { locale, slug } = Astro.props as { locale: Locale; slug: string }
-const post = (await getPost(locale, slug))!
+const post = must((await getPost(locale, slug)))
 ---
 
 <BlogPost locale={locale} post={post} />
