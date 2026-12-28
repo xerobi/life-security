@@ -1,15 +1,123 @@
 ---
 title: "Core AI Safety Habits"
-description: "A short list for everyone."
+description: A short set of habits that protects against most everyday AI problems.
 icon: ShieldCheck
 order: 4
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 ---
 
-A short list for everyone.
+<InfoBox title="At a glance">
+  <InfoRow label="Urgent request"><Tone type="danger">Stop and confirm</Tone> using a number or channel you choose [1]</InfoRow>
+  <InfoRow label="Before typing">Leave out anything sensitive or harmful if made public [2]</InfoRow>
+  <InfoRow label="Before acting on an answer">Check it when health, law, money or safety is involved [3]</InfoRow>
+  <InfoRow label="Before an assistant acts">Set approval points and limits [3]</InfoRow>
+</InfoBox>
 
-## What to know and do
+You do not need a different rule for every new tool. These habits cover the common problems: false answers, lost privacy, assistants that act wrongly and people who use AI to deceive.
 
-- Verify urgent requests through a channel you choose.
-- Share the least data necessary and review actions before approving them.
-- Keep a person responsible for important decisions.
+## 1. Confirm urgent requests yourself
+
+A voice, photo or video is no longer good proof of who is asking [4]. AI-cloned voices can sound nearly identical to the real person [4]. If a message presses you for money, codes or secrecy, end the contact and reach the person or organisation through details you found yourself [5]. The full steps are on [Voice and video impersonation](../voice-cloning-scams/).
+
+## 2. Share less
+
+Do not put sensitive information into a public AI service, or ask it anything that would cause trouble if it became public [2]. Think in particular about financial, medical and identity details [3]. Before connecting a tool, read how it uses your information and check its settings [3]. See [Privacy and chatbots](../privacy/).
+
+That includes sensitive details about other people, such as a client's file or a friend's private messages [2].
+
+## 3. Treat answers as drafts
+
+AI can give false information with confidence [6]. Use it to start, explain or organise, and check important points against a reliable source, above all when a decision matters or could cost you money or personal information [3]. See [Checking AI answers](../accuracy/).
+
+## 4. Keep control of actions
+
+If a tool can send messages, spend money, change files or run commands for you:
+
+- give it specific instructions [3]
+- decide where it must stop and ask you first [3]
+- set spending limits [3]
+- find out whether an action can be reversed [3]
+- check afterwards what it actually did [3]
+
+Give it access only to what the task needs [7]. That advice comes from guidance for people who build agent systems, and the same idea works for a personal assistant. See [AI agents](../ai-agents/).
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["Assistant proposes an action"] --> B{"Money, sending or deleting?"}
+  B -->|No| C["Let it continue, then check"]
+  B -->|Yes| D{"Is it what you asked?"}
+  D -->|No or unsure| E["Stop it"]
+  D -->|Yes| F["Approve this one action"]
+  F --> G["Verify the result"]
+```
+
+<figcaption>Set approval points for consequential actions and verify what was done [3].</figcaption>
+</figure>
+
+## 5. Keep a person responsible
+
+Check what AI has produced before you use it, and make sure any claims in it are accurate [3]. Where software agents act for a team, name the people responsible for what they do [7].
+
+<Region name="United Kingdom">
+
+You have a right not to be subject to a decision based solely on automated processing where it affects your legal rights or similarly important matters, with exceptions [8]. The regulator notes that its guidance is being reviewed after a 2025 law change [8]. See [Automated decisions about you](../automated-decisions/).
+
+</Region>
+
+## 6. Install carefully and keep a way out
+
+Before installing anything that carries a popular AI name, see [Fake AI apps and extensions](../fake-ai-apps/). Do not click links or install software sent by someone you have not verified [4].
+
+Keep two-factor authentication on, and never give a code to someone who asks for it [4].
+
+## 7. Ask for a person and keep records
+
+If an automated assistant cannot sort out your problem, ask for a human, and keep a record of important exchanges [3]. This matters most when money, a booking, an account or a complaint is at stake.
+
+Be alert when an AI tool recommends something to buy. It may not warn you that a product or seller is a scam [3], and the company behind the tool may have arrangements with businesses it promotes [3]. Check a "best" pick somewhere independent [3].
+
+## Share the habits at home and work
+
+Agree one or two of these with the people close to you. A family can choose a secret word to confirm an emergency [5]. At home or at work, talk about who may be told what, and how you will look out for each other [9].
+
+<Checklist id="ai-core-habits">
+
+- A way to confirm urgent requests, such as a saved number or secret word [5]
+- Two-factor authentication turned on for important accounts [4]
+- Privacy settings checked on the AI tools you use [3]
+- Approval required before an assistant pays, sends or deletes [3]
+
+</Checklist>
+
+<Callout type="success" title="Start with one">
+
+If this feels like a lot, begin with confirming urgent requests. People can use AI to deceive you even if you never use it yourself [5].
+
+</Callout>
+
+## If something has already gone wrong
+
+- Money sent or account details given: go to [I've lost money or my identity](../../money-identity/emergency-response/).
+- A fake or harmful image or profile: see [Reporting AI harm](../reporting-ai-harm/).
+- A password typed into a chatbot or a suspicious page: see [Securing accounts](../../digital/securing-accounts/).
+
+## Sources
+
+1. [Family emergency scams](https://consumer.ftc.gov/articles/0204-family-emergency-scams), Federal Trade Commission, accessed December 2026.
+2. [ChatGPT and large language models: what's the risk?](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk), National Cyber Security Centre, 2023, accessed December 2026.
+3. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+4. [Senior U.S. officials continue to be impersonated in malicious messaging campaign](https://www.ic3.gov/PSA/2025/PSA251219), FBI Internet Crime Complaint Center, 2025, accessed December 2026.
+5. [Criminals use generative artificial intelligence to facilitate financial fraud](https://www.ic3.gov/PSA/2024/PSA241203), FBI Internet Crime Complaint Center, 2024, accessed December 2026.
+6. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), National Institute of Standards and Technology, 2024, accessed December 2026.
+7. [Managing the cyber risk of agentic AI](https://ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai), National Cyber Security Centre, 2026, accessed December 2026.
+8. [Your rights relating to decisions being made about you without human involvement](https://ico.org.uk/for-the-public/your-rights-relating-to-decisions-being-made-about-you-without-human-involvement), Information Commissioner's Office, accessed December 2026.
+9. [Your Security Plan](https://ssd.eff.org/module/your-security-plan), Electronic Frontier Foundation, accessed December 2026.
+
+## Related pages
+
+- [How AI works and fails](../ai-basics/)
+- [Your AI risk check](../threat-modeling/)
+- [AI assistants and privacy](../../digital/ai-assistants/)

@@ -1,14 +1,109 @@
 ---
 title: "How AI Works and Fails"
-description: "Why fluent answers can be wrong."
+description: Why AI can sound sure and be wrong, and when to check what it tells you.
 icon: ShieldCheck
 order: 2
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 ---
 
-Why fluent answers can be wrong.
+<InfoBox title="At a glance">
+  <InfoRow label="What it does">Produces likely output from patterns in data, so it can state false things confidently [1]</InfoRow>
+  <InfoRow label="Uneven skill">Can handle a hard task and then <Tone type="warning">fail a simple one</Tone> [2]</InfoRow>
+  <InfoRow label="Before you act">Check important health, legal, money or safety answers against a reliable source [3]</InfoRow>
+  <InfoRow label="Before you type">Ask whether the service needs that information at all [4]</InfoRow>
+</InfoBox>
 
-## What to know and do
+A chatbot reply can be fluent, detailed and wrong at the same time [1]. You do not need to understand the mathematics to use AI more safely. You need a rough picture of how it works, where it tends to fail, and which answers deserve a second check.
 
-- Generative AI produces likely output from patterns. It can invent facts, quotes and sources with confidence.
-- It can be strong at a hard task and fail at a simple one. Check anything that matters.
+## What people mean by AI
+
+Artificial intelligence is a broad label for computer systems that do tasks which normally need human intelligence, such as recognising speech, making decisions or translating [4]. Most modern AI is built with machine learning: software finds patterns in large amounts of data and uses them to form rules [4].
+
+This section is mostly about general-purpose AI, meaning systems that can carry out a wide range of tasks, such as writing text, answering questions, producing images or writing code [2]. Other AI works out of sight, for example when an organisation uses software to help decide something about you [5]. See [Automated decisions about you](../automated-decisions/).
+
+## How a chatbot gets built
+
+Developers collect data, train a model on it, refine the model, build it into a product, release it and then monitor it [2]. The model is only one part of the product you use [2].
+
+A language model produces text by predicting what is likely to come next, based on the patterns in its training data [1]. It also explains an important failure: a likely-sounding sentence is not the same as a true one [1].
+
+## Why it states things that are false
+
+The US standards body NIST calls this **confabulation**: content that is wrong or made up but presented with confidence [1]. Many people call it hallucination. It can include:
+
+- false facts, invented citations and faulty computer code [2]
+- answers that drift from the question or contradict something said earlier [1]
+- reasoning or references that appear to justify a wrong answer [1]
+
+<Callout type="warning" title="A citation is not proof">
+
+A reply can come with invented references or a convincing explanation and still be wrong [1]. For anything important, check that each source exists and says what is claimed [3].
+
+</Callout>
+
+## Where it is weaker
+
+AI ability is uneven. A system can do well at difficult problems and then stumble over something simple, such as counting objects in a picture [2]. Good results on one question therefore do not show that the next one will be right [2].
+
+Other limits to know about:
+
+- **Long tasks.** Systems can lose track of progress during tasks with many steps, and something unexpected such as a pop-up window can derail them [2].
+- **Languages and cultures.** Performance is often worse in languages that have less data available, and on questions about non-Western cultures [2].
+- **Different groups.** Results can be less accurate for some groups of people than others, and systems can repeat or amplify harmful bias [1].
+- **Test scores.** A high score on a test can overstate how useful a system is in real life [2].
+- **Safeguards.** Protections against harmful answers can sometimes be bypassed, for instance by rewording a request or splitting it into parts [2].
+
+If you use AI in Bangla or another language with less data, or ask about local rules and customs, give the answer extra scrutiny for the reason above [2].
+
+## Why it is easy to over-trust
+
+People can start treating a chatbot as if it were a person [1]. They can also rely on automated answers more than the evidence justifies, which is called automation bias [1]. Early research suggests that heavy reliance on AI can weaken critical thinking and encourage that bias [2].
+
+The opposite happens too: people can distrust a good automated result for no sound reason [1]. For more, see [Keeping your own skills](../over-reliance/) and [AI companions](../emotional-reliance/).
+
+## Decide whether to check
+
+Ask what happens if the answer is wrong. Brainstorming a birthday message costs little if it misses. A wrong medicine dose, contract date or bank instruction can cost a great deal. Check important answers against a reliable source before acting, particularly on health, legal, money and safety questions [3].
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["You have an AI answer"] --> B{"Could an error cause harm or loss?"}
+  B -->|No| C["Use it as a draft"]
+  B -->|Yes| D["Find a reliable source"]
+  D --> E{"Does the source agree?"}
+  E -->|Yes| F["Act on the source"]
+  E -->|No or unsure| G["Do not act yet"]
+```
+
+<figcaption>Check important answers against a reliable source before you act on them [3].</figcaption>
+</figure>
+
+[Checking AI answers](../accuracy/) explains how to do the check. For specific subjects, see [health questions](../health-advice/) and [legal and money matters](../legal-and-money-advice/).
+
+## Questions to ask about any AI service
+
+An Australian government guide suggests asking these before you use one [4]:
+
+- Does the service have a good reputation?
+- Do I need to share this information with it?
+- How will it use my information, and what does its privacy policy say?
+- What can I do to make sure the output is accurate and suitable for my purpose?
+
+Settings and data handling are covered on [Privacy and chatbots](../privacy/).
+
+## Sources
+
+1. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), National Institute of Standards and Technology, 2024, accessed December 2026.
+2. [International AI Safety Report 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026), International AI Safety Report, 2026, accessed December 2026.
+3. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+4. [An introduction to artificial intelligence](https://www.cyber.gov.au/resources-business-and-government/governance-and-user-education/artificial-intelligence/an-introduction-to-artificial-intelligence), Australian Signals Directorate, accessed December 2026.
+5. [Your rights relating to decisions being made about you without human involvement](https://ico.org.uk/for-the-public/your-rights-relating-to-decisions-being-made-about-you-without-human-involvement), Information Commissioner's Office, accessed December 2026.
+
+## Related pages
+
+- [Core AI safety habits](../core-habits/)
+- [Checking AI answers](../accuracy/)
+- [Your AI risk check](../threat-modeling/)

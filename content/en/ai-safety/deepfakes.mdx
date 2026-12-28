@@ -1,17 +1,115 @@
 ---
 title: "Deepfakes and Synthetic Media"
-description: "Fake images, audio and video."
+description: How fake images, audio and video are used, and how to check before you believe or share.
 icon: ShieldCheck
 order: 5
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 ---
 
-Fake images, audio and video.
+<InfoBox title="At a glance">
+  <InfoRow label="What it is">Media made or partly altered with machine learning [1]</InfoRow>
+  <InfoRow label="Do not trust">Your eyes, ears or a detector <Tone type="warning">on their own</Tone> [1]</InfoRow>
+  <InfoRow label="Check">Where it first came from and whether it can be confirmed another way [1]</InfoRow>
+  <InfoRow label="High stakes">Confirm through a separate channel before sending money or information [2]</InfoRow>
+</InfoBox>
 
-## Warning signs
+A deepfake is picture, sound or video that has been created, or partly edited, using machine learning [1]. Not every fake needs AI. Cropping a clip, slowing it down or swapping its audio can also mislead, and these are often called cheap fakes [1]. Your checks should work for both.
 
-- Odd lighting, lip sync or speech can be clues, but convincing fakes may show none.
+## How they are used
 
-## What to know and do
+Reported uses include scams, fraud, blackmail and intimate images made without consent, although data on how common each is remains limited [3]. The FBI describes criminals using generated media for [2]:
 
-- Check the original source and independent reporting. Do not rely on your eyes, ears or a detector alone.
+- profile photos and identity documents for people who do not exist
+- pictures of celebrities appearing to endorse products
+- images of disasters to collect donations for false charities
+- voice clips of a relative in trouble who needs money
+- video calls posing as executives or police
+- fabricated explicit photos used to extort the person shown
+
+For the last of these, go to [AI-generated intimate images](../intimate-image-abuse/).
+
+## Clues that can help
+
+These signs can suggest something is wrong [2]:
+
+- distorted hands, teeth or eyes
+- shadows that do not fit the scene
+- odd watermarks
+- delays or unnatural movement in video
+- an unusual tone or choice of words in a voice
+
+Official guidance for organisations adds details that are physically impossible, odd background noise or filtering, sound and picture that are out of step, and pressure such as claiming a bad connection and moving the request to text [1].
+
+<Callout type="warning" title="No clues does not mean genuine">
+
+Detection is a continuing race between fakers and detectors, and tools can flag real material as fake [1]. Heavy compression, common when files are shared, can also destroy the traces that detectors look for [1].
+
+</Callout>
+
+## Check something you received
+
+<Steps>
+
+1. Pause before reacting or forwarding, especially if it is designed to make you angry, afraid or rushed [4].
+2. Find out who published it first and whether that source is reliable [1].
+3. Run a reverse image search on a picture or a video frame to find earlier or different versions [1].
+4. Look at the file information if you have the original. Platforms often remove it, so its absence proves nothing either way [1].
+5. If it asks you to act, confirm with the person or organisation using contact details you found yourself [2].
+
+</Steps>
+
+For claims about news or elections, continue with [Misinformation and elections](../misinformation/).
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["Surprising picture, clip or call"] --> B{"Asks for money, codes or action?"}
+  B -->|Yes| C["Stop and confirm separately"]
+  B -->|No| D{"Reliable original source found?"}
+  D -->|Yes| E["Still check the context"]
+  D -->|No or unsure| F["Treat as unproven, do not share"]
+```
+
+<figcaption>Trace the source of media and verify requests through a separate channel before acting [1, 2].</figcaption>
+</figure>
+
+## Live calls
+
+A moving face on a screen is not enough [1]. For a payment or sensitive request, organisations are advised to add checks that a live person is present and to require a second form of authentication before any financial transaction [1]. At home, the equivalent is to hang up and call back on a saved number [4]. See [Voice and video impersonation](../voice-cloning-scams/).
+
+## Provenance labels
+
+Some media carries information about where it came from and how it was changed, using watermarks or cryptographic methods. The C2PA standard is one approach [1]. A label can help when it is present, but many genuine files have none, and information can be stripped out [1].
+
+## If the fake is of you
+
+For removal and evidence, go to [AI-generated intimate images](../intimate-image-abuse/) if it is sexual, or [AI harassment and fake profiles](../harassment-and-impersonation/) if it impersonates you. [Reporting AI harm](../reporting-ai-harm/) covers where to take it.
+
+To make imitation harder, you can limit how much of your face and voice is public and accept only followers you know [2]. See [Protecting your voice and likeness](../voice-and-likeness/).
+
+## Why fakes will keep appearing
+
+Generative AI can produce false and misleading content at large scale [5]. Protections built into AI tools can sometimes be bypassed by rewording a request [3]. Models released openly can have their safeguards removed, and they cannot be recalled [3]. So do not assume that a harmful image or voice could not have been made because services forbid it.
+
+This also means that how polished something looks tells you little. A convincing clip from an unknown account deserves the same source check as a rough one [1].
+
+## Help family members check
+
+Some people find visual clues hard to see or judge. For them, rely on actions: hang up, call the person on a number already known to be theirs and, if needed, contact another relative [6].
+
+## Sources
+
+1. [Contextualizing deepfake threats to organizations](https://media.defense.gov/2023/Sep/12/2003298925/-1/-1/0/CSI-DEEPFAKE-THREATS.PDF), NSA, FBI and CISA, 2023, accessed December 2026.
+2. [Criminals use generative artificial intelligence to facilitate financial fraud](https://www.ic3.gov/PSA/2024/PSA241203), FBI Internet Crime Complaint Center, 2024, accessed December 2026.
+3. [International AI Safety Report 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026), International AI Safety Report, 2026, accessed December 2026.
+4. [“Grandpa, I need your help”: how to spot and avoid grandkid scams](https://www.consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams), Federal Trade Commission, 2026, accessed December 2026.
+5. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), National Institute of Standards and Technology, 2024, accessed December 2026.
+6. [Family emergency scams](https://consumer.ftc.gov/articles/0204-family-emergency-scams), Federal Trade Commission, accessed December 2026.
+
+## Related pages
+
+- [Voice and video impersonation](../voice-cloning-scams/)
+- [Misinformation and elections](../misinformation/)
+- [AI-generated intimate images](../intimate-image-abuse/)

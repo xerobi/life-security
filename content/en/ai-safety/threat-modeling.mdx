@@ -1,14 +1,112 @@
 ---
 title: "Your AI Risk Check"
-description: "Work out where AI touches your life."
+description: Find where AI touches your life and decide which risks to deal with first.
 icon: ShieldCheck
 order: 3
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 ---
 
-Work out where AI touches your life.
+<InfoBox title="At a glance">
+  <InfoRow label="Use it for">Choosing which AI risks deserve your time</InfoRow>
+  <InfoRow label="Four places to look">What you use, what you share, what AI can do for you and what it decides about you</InfoRow>
+  <InfoRow label="Also count">Fakes of you or people you know, which can be made from short voice clips or photos [1]</InfoRow>
+  <InfoRow label="Review">When your tools, accounts or circumstances change [2]</InfoRow>
+</InfoBox>
 
-## What to know and do
+For how to build a threat model from scratch, see [Threat modeling](../../digital/threat-modeling/). Here the focus is what AI changes: a tool you use can be wrong or keep your data, an assistant can act for you, an organisation can use AI to judge you, and a stranger can use it against you.
 
-- List the tools you use, what you share, what they can do on your behalf and decisions made about you.
-- Consider impersonation risk from public photos, video and voice.
+## Look in four places
+
+### 1. Tools you use
+
+List your chatbots, AI features inside apps you already have, voice assistants and AI devices, including work and study tools [2]. For each one, note what you rely on it for. An error matters most where you act on the answer, such as health, money, legal or safety decisions [3].
+
+### 2. What you share
+
+Note what goes into each tool: typed questions, uploaded files, photos, recordings [2]. The provider can see what you ask, may store it and may use it to develop future versions [4]. Stored queries could also leak or be hacked [4]. Mark anything that would hurt you or someone else if it became public [4].
+
+### 3. What AI can do for you
+
+Some assistants can reach your email, contacts or files, or take actions such as buying something. Know what a tool can access before you connect it [3]. For anything it can do, ask whether you could undo it [3].
+
+### 4. Decisions and fakes aimed at you
+
+Organisations may make some decisions about you by automated means [5]. Note any application, such as for a job or a loan, where that could matter to you. Separately, criminals use generative AI to write convincing messages, make fake pictures and copy voices [1]. You can be exposed to both without using any AI yourself.
+
+## Rank what you found
+
+For each item, weigh two things: how bad the result would be, and how likely it is [2]. Then decide how much effort it is worth, since convenience and cost matter too [2].
+
+| Situation | What could go wrong | Start with |
+| --- | --- | --- |
+| You ask a chatbot about medicine or money | You act on a false answer | [Checking AI answers](../accuracy/) |
+| You paste in documents | Private details are stored or exposed | [Privacy and chatbots](../privacy/) |
+| An agent can send, buy or delete | It does something you did not intend | [AI agents](../ai-agents/) |
+| Your voice and face are online | Someone imitates you | [Protecting your voice and likeness](../voice-and-likeness/) |
+| Relatives might get a call "from you" | They send money to a scammer | [Voice and video impersonation](../voice-cloning-scams/) |
+| Software screens your applications | You are wrongly rejected | [Automated decisions](../automated-decisions/) |
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["Pick one AI use or exposure"] --> B{"Would harm be serious?"}
+  B -->|No| C["Note it and review later"]
+  B -->|Yes| D{"Is it plausible for you?"}
+  D -->|No| C
+  D -->|Yes| E["Choose one protective step"]
+  E --> F["Tell the people affected"]
+```
+
+<figcaption>Weigh how bad and how likely each risk is, then act on the ones that matter and agree the plan with others [2].</figcaption>
+</figure>
+
+## Three example answers
+
+These people are made up to show how priorities differ.
+
+| | Student | Shop owner | Grandparent |
+| --- | --- | --- | --- |
+| Main AI contact | Study chatbot | Customer messages and accounts | Phone calls and social media |
+| Main worry | Wrong facts, breaking course rules | Customer data, false payment requests | A cloned voice asking for money |
+| First step | [AI in learning](../education/) | [Small organisations](../small-organisations/) | [Voice and video impersonation](../voice-cloning-scams/) |
+
+## Think about who is around you
+
+Your risks often overlap with those of family, friends and colleagues, so agree how you will look out for each other [2]. A relative who posts videos of the children, or a colleague who pastes client records into a public chatbot, changes your risk even though the choice was theirs.
+
+Some people need more than the basics. If you face a hostile ex-partner, organised harassment or public attention, include [Harassment and fake profiles](../harassment-and-impersonation/) and [Intimate image abuse](../intimate-image-abuse/), and see [Stalking and harassment](../../personal-safety/stalking-and-harassment/).
+
+## Write a one-page result
+
+<Checklist id="ai-risk-check">
+
+- The AI tools you use, and what you rely on each for
+- Information you have decided not to put into them [4]
+- Accounts and files any assistant can reach [3]
+- People who should know how you will confirm an urgent request [6]
+- A date to look at the list again [2]
+
+</Checklist>
+
+<Callout type="info" title="A small list is fine">
+
+Trying to protect everything from everyone all the time is impractical and tiring [2]. Two or three changes that you keep are a reasonable result.
+
+</Callout>
+
+## Sources
+
+1. [Criminals use generative artificial intelligence to facilitate financial fraud](https://www.ic3.gov/PSA/2024/PSA241203), FBI Internet Crime Complaint Center, 2024, accessed December 2026.
+2. [Your Security Plan](https://ssd.eff.org/module/your-security-plan), Electronic Frontier Foundation, accessed December 2026.
+3. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+4. [ChatGPT and large language models: what's the risk?](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk), National Cyber Security Centre, 2023, accessed December 2026.
+5. [Your rights relating to decisions being made about you without human involvement](https://ico.org.uk/for-the-public/your-rights-relating-to-decisions-being-made-about-you-without-human-involvement), Information Commissioner's Office, accessed December 2026.
+6. [Senior U.S. officials continue to be impersonated in malicious messaging campaign](https://www.ic3.gov/PSA/2025/PSA251219), FBI Internet Crime Complaint Center, 2025, accessed December 2026.
+
+## Related pages
+
+- [Core AI safety habits](../core-habits/)
+- [How AI works and fails](../ai-basics/)
+- [Threat modeling](../../digital/threat-modeling/)
