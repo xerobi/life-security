@@ -1,21 +1,21 @@
 # Xerobi JavaScript / TypeScript workflow
-# pre-commit:
-#   parallel: false
-#   jobs:
-#     - name: gitleaks-staged
-#       run: node scripts/gitleaks-staged.mjs
-#       skip:
-#         - merge
-#         - rebase
+pre-commit:
+  parallel: false
+  jobs:
+    - name: gitleaks-staged
+      run: node scripts/gitleaks-staged.mjs
+      skip:
+        - merge
+        - rebase
 
-#     - name: biome
-#       glob:
-#         - "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc,json5,css,scss,graphql,md,mdx}"
-#       run: bunx --no-install biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
-#       stage_fixed: true
+    - name: biome
+      glob:
+        - "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc,json5,css,scss,graphql,md,mdx}"
+      run: bunx --no-install biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
 
-#     - name: whitespace
-#       run: git diff --cached --check
+    - name: whitespace
+      run: git diff --cached --check
 
 commit-msg:
   jobs:
