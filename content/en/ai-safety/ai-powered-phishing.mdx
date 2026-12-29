@@ -1,14 +1,129 @@
 ---
 title: "AI-Assisted Phishing and Fraud"
-description: "Polished, personalised messages at scale."
+description: How AI makes scam messages harder to spot, and the checks that still work.
 icon: ShieldCheck
 order: 7
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 ---
 
-Polished, personalised messages at scale.
+<InfoBox title="At a glance">
+  <InfoRow label="What changed">AI helps criminals write fluent messages with fewer errors [1]</InfoRow>
+  <InfoRow label="Old clue that fails"><Tone type="warning">Good spelling is not proof</Tone> [2]</InfoRow>
+  <InfoRow label="Check">Contact the sender through details you already know are right [3]</InfoRow>
+  <InfoRow label="Never hand over">Two-factor codes to someone who asks [4]</InfoRow>
+  <InfoRow label="If in doubt">Do not reply, click, call the number or pay [3]</InfoRow>
+</InfoBox>
 
-## What to know and do
+Phishing is a message that poses as someone you trust to get money, information or access. The general warning signs and recovery steps are on [Phishing and scams](../../digital/phishing-and-scams/). This page covers what AI adds.
 
-- Good writing is no longer a sign of safety. Use passkeys and go to sites yourself.
-- Be wary of fake support chats, shops, investment advisers and job interviews.
+## What AI changes
+
+The FBI reports that criminals use generative AI to [1]:
+
+- write convincing messages quickly, with fewer of the grammar and spelling mistakes that once gave them away
+- create fake social media profiles to draw people into scams
+- build content for fraudulent websites, including investment schemes
+- run chatbots on those sites that prompt people to click harmful links
+
+They also generate profile photos, identity documents and celebrity endorsements [1]. So a message, a face and a website that all match can still be false.
+
+Scammers also use what is already public about you, including on social media, to make a message more convincing [2]. A note that mentions your workplace or a recent trip does not show that the sender knows you.
+
+## Watch the pressure, not the polish
+
+The UK cyber security agency lists these warning signs [2]:
+
+| Sign | What it looks like |
+| --- | --- |
+| Authority | It claims to be your bank, a doctor, a lawyer or the government |
+| Urgency | A short deadline or a threat |
+| Emotion | It stirs panic, fear, hope or curiosity |
+| Scarcity | A limited offer |
+| Current events | It ties itself to the news or a season such as tax time |
+
+A message with none of these can still be a scam, so check any unexpected request for money, passwords or personal details through your own route [3].
+
+## Where you might meet it
+
+- **Email and text.** Look for an address that only resembles the real one, an unfamiliar link, or a request for personal data [3].
+- **Fake support, shops and investments.** Generated text and images can make a whole site look established [1]. Reach a company by going to its website directly [3].
+- **Job and business approaches.** Treat a new contact who moves you to another messaging app with caution [4].
+- **Messages from "officials".** Check the number, address, link and spelling, and confirm identity independently [4].
+- **QR codes in email.** Be careful with them [2].
+
+## Check a message safely
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["Message asks for money,<br/>a code or a click"] --> B["Ignore its links and numbers"]
+  B --> C["Find the real contact yourself"]
+  C --> D{"Do they confirm it?"}
+  D -->|Yes| E["Use your usual route"]
+  D -->|No| F["Report, then delete"]
+```
+
+<figcaption>Verify through a contact method you already trust, and report before deleting [2, 3].</figcaption>
+</figure>
+
+<Callout type="danger" title="Never pass on a code">
+
+Do not give a two-factor or one-time code to anyone who asks for it, however official they sound [4]. Keep two-factor authentication switched on [4].
+
+</Callout>
+
+## Make yourself a harder target
+
+- Keep software and apps updated [3].
+- Use a strong, different password for each account [3]. See [Securing accounts](../../digital/securing-accounts/) for password managers and passkeys.
+- Reduce what you and others post about you, and review your social media privacy settings [2].
+- Check bank statements for payments you did not make [3].
+
+At work, a request to pay a new account or change bank details needs a second form of confirmation before any money moves [5]. More on [Business payment fraud](../../money-identity/business-payment-fraud/).
+
+## Do not rely on a chatbot to clear a message
+
+An AI assistant can be confidently wrong [6], and it may not warn you that a seller or offer is a scam [7]. Use it to think through a message if you like, but confirm with the real organisation [3]. Pasting the message into a public tool also shares whatever it contains with the provider [8].
+
+## If you already clicked, replied or paid
+
+For money or identity details, go to [I've lost money or my identity](../../money-identity/emergency-response/). For a password, start with [Securing accounts](../../digital/securing-accounts/).
+
+<Callout type="success" title="Telling someone helps">
+
+Report the message even if you were not fooled. The UK agency uses reports to block sending addresses and remove harmful links, which protects other people [3].
+
+</Callout>
+
+<Region name="United Kingdom">
+
+Report suspicious emails, texts, calls, websites and adverts through the National Cyber Security Centre's reporting pages [2].
+
+</Region>
+
+<Region name="United States">
+
+Report AI-assisted fraud to the Internet Crime Complaint Center at ic3.gov, with as much detail about the contact and any payment as you can [1].
+
+</Region>
+
+For other places, see [Reporting AI harm](../reporting-ai-harm/).
+
+## Sources
+
+1. [Criminals use generative artificial intelligence to facilitate financial fraud](https://www.ic3.gov/PSA/2024/PSA241203), FBI Internet Crime Complaint Center, 2024, accessed December 2026.
+2. [Phishing scams: how to spot scams](https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams), National Cyber Security Centre, accessed December 2026.
+3. [Phishing](https://www.reportfraud.police.uk/phishing/), Report Fraud, UK police, accessed December 2026.
+4. [Senior U.S. officials continue to be impersonated in malicious messaging campaign](https://www.ic3.gov/PSA/2025/PSA251219), FBI Internet Crime Complaint Center, 2025, accessed December 2026.
+5. [Contextualizing deepfake threats to organizations](https://media.defense.gov/2023/Sep/12/2003298925/-1/-1/0/CSI-DEEPFAKE-THREATS.PDF), NSA, FBI and CISA, 2023, accessed December 2026.
+6. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), National Institute of Standards and Technology, 2024, accessed December 2026.
+7. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+8. [ChatGPT and large language models: what's the risk?](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk), National Cyber Security Centre, 2023, accessed December 2026.
+
+## Related pages
+
+- [Voice and video impersonation](../voice-cloning-scams/)
+- [Deepfakes and synthetic media](../deepfakes/)
+- [Phishing and scams](../../digital/phishing-and-scams/)

@@ -1,17 +1,128 @@
 ---
 title: "Fake AI Apps and Extensions"
-description: "Malware using popular names."
+description: How to tell a real AI app or extension from a copy built to steal your data.
 icon: ShieldCheck
 order: 8
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 ---
 
-Malware using popular names.
+<InfoBox title="At a glance">
+  <InfoRow label="The risk">Extensions posing as AI assistants have collected people's chats and browsing [1]</InfoRow>
+  <InfoRow label="Get it from">The AI company's own website link, not a store search [2]</InfoRow>
+  <InfoRow label="Check">Who made it and what it asks to access [2]</InfoRow>
+  <InfoRow label="A store listing"><Tone type="warning">is not a guarantee</Tone>: harmful extensions were in the Chrome Web Store [1]</InfoRow>
+  <InfoRow label="If installed">Remove it, then secure your accounts [2]</InfoRow>
+</InfoBox>
+
+Popular AI names draw people in, and some criminals copy them. A browser extension is a small add-on to your web browser, and depending on its permissions it can see much of what you do there [2].
+
+## What has happened
+
+Microsoft reported in 2026 on extensions that imitated real AI assistant tools [1]. They collected the web addresses people visited, including internal work sites, and parts of their chats with services such as ChatGPT and DeepSeek, and sent them to servers run by attackers [1]. Reports put installs at about 900,000 [1].
+
+Three details matter for everyone:
+
+- The names and descriptions resembled ordinary productivity tools [1].
+- They came from the official Chrome Web Store, and the same listing could reach Microsoft Edge users [1].
+- They copied a legitimate extension's branding and permission requests [1].
+
+So a familiar look and an official store are not enough on their own [1].
 
 ## Warning signs
 
-- Promises of free premium access, or instructions to paste commands.
+No single sign proves an extension is harmful, but several together should stop you [2]:
 
-## What to know and do
+- a well-known AI brand name from an unknown or vaguely named developer
+- no link to the company's real website
+- permission to read data on all sites, or tabs and cookies, beyond what the tool needs
+- promises of free, unlimited premium AI
+- a new listing that gained many users unusually fast, or many near-identical reviews
+- spelling mistakes, poor screenshots or a vague privacy policy
 
-- Download from the maker's official site or store listing and check permissions.
+## Check before you install
+
+<Steps>
+
+1. Start on the AI company's own website and follow its link to the app or extension [2].
+2. Look at the developer's name, website and contact details in the listing [2].
+3. Compare the permissions requested with what the tool says it does [2].
+4. Search the name together with words such as "malware" or "removed" [2].
+5. Read how it handles your data before you connect it to anything [3].
+
+</Steps>
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["You want an AI tool"] --> B["Go to the maker's official site"]
+  B --> C{"Does it link to this app?"}
+  C -->|No| D["Do not install"]
+  C -->|Yes| E{"Do permissions fit the job?"}
+  E -->|No| D
+  E -->|Yes| F["Install and review later"]
+```
+
+<figcaption>Start from the maker's own site and check what access the tool asks for [2].</figcaption>
+</figure>
+
+## Ask whether you need it
+
+Microsoft advises avoiding unverified extensions and removing ones you do not recognise [1]. Ask what a tool will do with your information, and whether you need to give it that information at all [4].
+
+Phone apps deserve the same questions: who made it, is the company reputable, and what does its privacy policy say [4].
+
+<Callout type="warning" title="Software sent to you">
+
+Do not click links or install software sent by someone you have not verified, even if they say it is an AI tool you need [5].
+
+</Callout>
+
+## At work
+
+Work extensions can expose customer or company information [1]. Ask your IT team before adding one; organisations can list, restrict and remove browser extensions centrally [1].
+
+## If you installed a fake
+
+A consumer guide suggests this order [2]:
+
+<Steps>
+
+1. Remove the extension from your browser's extensions page.
+2. Sign out of your accounts on all devices, which can cut off stolen logins.
+3. Change passwords, starting with email, then banking. Use a device you trust.
+4. Delete any API keys you typed into it and make new ones.
+5. Turn on two-step verification.
+6. Report the extension through its store listing.
+
+</Steps>
+
+Also think about what you typed while it was installed. Change any password you typed or that was used while it was installed [2]. If money is missing, see [I've lost money or my identity](../../money-identity/emergency-response/). If your device behaves oddly, see [Updates and malware](../../digital/updates-and-malware/).
+
+## Keep checking
+
+Updates matter: the extensions Microsoft described switched data collection back on after updating, even for people who had declined it [1]. Now and then, open your extensions and apps and remove what you no longer use or cannot identify [1].
+
+<Checklist id="ai-app-check">
+
+- Every AI extension came from a link on its maker's site [2]
+- Permissions match what each tool does [2]
+- Unused and unknown extensions removed [1]
+- Two-step verification on your email and banking accounts [2]
+
+</Checklist>
+
+## Sources
+
+1. [Malicious AI assistant extensions harvest LLM chat histories](https://www.microsoft.com/en-us/security/blog/2026/03/05/malicious-ai-assistant-extensions-harvest-llm-chat-histories/), Microsoft Security Blog, 2026, accessed December 2026.
+2. [Fake AI Chrome extensions: how to spot them](https://www.mindfultomorrow.com/fake-ai-chrome-extensions-how-to-spot/), Mindful Tomorrow, accessed December 2026.
+3. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+4. [An introduction to artificial intelligence](https://www.cyber.gov.au/resources-business-and-government/governance-and-user-education/artificial-intelligence/an-introduction-to-artificial-intelligence), Australian Signals Directorate, accessed December 2026.
+5. [Senior U.S. officials continue to be impersonated in malicious messaging campaign](https://www.ic3.gov/PSA/2025/PSA251219), FBI Internet Crime Complaint Center, 2025, accessed December 2026.
+
+## Related pages
+
+- [AI-assisted phishing and fraud](../ai-powered-phishing/)
+- [Privacy and chatbots](../privacy/)
+- [Updates and malware](../../digital/updates-and-malware/)

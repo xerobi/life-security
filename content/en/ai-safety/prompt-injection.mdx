@@ -1,14 +1,106 @@
 ---
 title: "Prompt Injection"
-description: "Hidden instructions can mislead assistants."
+description: Why text inside a web page, email or file can redirect an AI assistant.
 icon: ShieldCheck
 order: 18
 pubDate: 2026-12-23
+updatedDate: 2026-12-29
 ---
 
-Hidden instructions can mislead assistants.
+<InfoBox title="At a glance">
+  <InfoRow label="The problem">A model has no firm line between instructions and data [1]</InfoRow>
+  <InfoRow label="Where it hides">Web pages, files and other content the assistant reads [2]</InfoRow>
+  <InfoRow label="Riskiest mix"><Tone type="danger">Outside content, private data and power to act</Tone> [1, 2]</InfoRow>
+  <InfoRow label="Best defence">Limit access and approve risky actions [2]</InfoRow>
+  <InfoRow label="No full fix">Treat filters as help, not a guarantee [1, 2]</InfoRow>
+</InfoBox>
 
-## What to know and do
+You ask an assistant to summarise a web page. The page contains a line written for the assistant, not for you. The assistant may follow that line. This is prompt injection.
 
-- Web pages, emails and files may carry instructions aimed at the AI.
-- Be cautious when an assistant reads untrusted content and can also reach private data or send information. No filter is complete.
+## Two forms
+
+| Form | How it arrives |
+| --- | --- |
+| Direct | The person typing changes the model's behaviour, on purpose or by accident [2] |
+| Indirect | The model reads outside content, such as a page or file, that carries instructions [2] |
+
+For most people the indirect form matters more, because someone else wrote the text and you may never see it. Hidden content does not need to be visible to a human for a model to read it [2].
+
+## Why it is hard to fix
+
+Older software can keep commands and data apart. A language model predicts what comes next from all the text it has, with no built-in distinction between the two [1]. Defences try to impose one, and the UK cyber security agency says the problem may never be fully mitigated [1]. The aim is to reduce how likely it is and how much damage it can do [1].
+
+## Everyday situations
+
+- **Reading email.** A message from a stranger contains text meant for your mail assistant, which can also read the rest of your inbox.
+- **Summarising a document.** A file someone sent you holds lines that push the summary in their favour.
+- **Browsing for you.** An agent visits a page while doing a task, and the page tries to give it a new one.
+
+What these share is that the content comes from someone else and reaches the model in the same stream as your request [1, 2]. Trusting the sender does not remove the risk if they forwarded text written by another person.
+
+## What it can lead to
+
+OWASP, an open security project, lists these possible results [2]:
+
+- private information being disclosed
+- biased or wrong answers
+- functions used without authorisation
+- commands run in connected systems
+- important decisions being manipulated
+
+A summary can therefore be slanted even when the assistant can do nothing else. When it can also send or change things, the harm can go further.
+
+## Where the risk is highest
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["You ask for<br/>a summary"] --> B["Assistant reads<br/>an outside page"]
+  B --> C["Page holds a<br/>hidden order"]
+  C --> D["Assistant may<br/>treat it as yours"]
+  D --> E["Altered reply<br/>or action"]
+```
+
+<figcaption>Instructions hidden in outside content can change what the assistant does with your request [2].</figcaption>
+</figure>
+
+Be most careful when one tool can read material from strangers, reach your private data and send or change things. A good design gives a model reading outside content no more power than the outsider who wrote it [1]. For example, a tool that reads incoming email should not hold privileged tools [1].
+
+## What you can do
+
+- Give the assistant only the access the task needs [2].
+- Require your approval for risky actions such as sending, paying, deleting or sharing [2].
+- Keep outside material apart from private data, for example by reading unknown files in a chat that has no connected accounts [1, 2].
+- Be wary of a product that claims to stop prompt injection completely [1].
+
+[AI agents and automation](../ai-agents/) gives the setup steps.
+
+## Signs something is off
+
+Take a closer look if a reply does something you did not ask for, or adds a link you did not expect. One published example is a page that makes an assistant insert a link which leaks the conversation [2]. A request for a password or code, or pressure to act quickly, is also a reason to stop.
+
+Do not count on seeing anything odd. The instruction can be invisible to you [2], so check actions and recipients even when a reply looks normal.
+
+## If you suspect it happened
+
+Do not click the link or approve the action. Stop the task, disconnect the assistant from your accounts and check what was sent or changed [3]. If a password was exposed, change it [4]: see [Securing your accounts](../../digital/securing-accounts/). Report it to the tool's provider with the page or file involved; see [Reporting AI harm](../reporting-ai-harm/).
+
+## If you build with AI
+
+Make sure the people who own the risk know it cannot be removed entirely, and consider whether a language model is the right tool where the leftover risk is unacceptable [1].
+
+Assume the model can be manipulated, limit its actions with ordinary code outside the model, and log inputs, outputs and tool calls [1]. Do not rely on a list of banned phrases, because attackers can reword [1]. See [AI-generated code](../ai-generated-code/).
+
+## Sources
+
+1. [Prompt injection is not SQL injection](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection), National Cyber Security Centre, accessed December 2026.
+2. [LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), OWASP Gen AI Security Project, accessed December 2026.
+3. [Managing the cyber risk of agentic AI](https://ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai), National Cyber Security Centre, 2026, accessed December 2026.
+4. [Engaging with AI](https://www.ipc.nsw.gov.au/resources/fact-sheet-engaging-ai), Information and Privacy Commission New South Wales, accessed December 2026.
+
+## Related pages
+
+- [AI agents and automation](../ai-agents/)
+- [Privacy and chatbots](../privacy/)
+- [AI assistants and privacy](../../digital/ai-assistants/)

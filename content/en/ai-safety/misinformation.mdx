@@ -1,14 +1,119 @@
 ---
 title: "Misinformation and Elections"
-description: "Judge claims in an age of cheap content."
+description: How to judge a claim, picture or clip before you believe or share it.
 icon: ShieldCheck
 order: 9
 pubDate: 2026-12-23
+updatedDate: 2026-12-28
 ---
 
-Judge claims in an age of cheap content.
+<InfoBox title="At a glance">
+  <InfoRow label="The problem">Generative AI can produce false content at large scale [1]</InfoRow>
+  <InfoRow label="First move"><Mark>Stop</Mark> and notice how it makes you feel [2]</InfoRow>
+  <InfoRow label="Then">Check the source, find better coverage and trace it to the original [2]</InfoRow>
+  <InfoRow label="Voting facts">Confirm with your official election authority [3]</InfoRow>
+</InfoBox>
 
-## What to know and do
+Misinformation is false or misleading content; disinformation is spread on purpose to mislead [1]. Generative AI makes both cheaper to produce in quantity, including fabricated text and pictures [1].
 
-- Pause before sharing. Look for the first source, date and corroboration.
-- For voting information, use official election authorities.
+## Why it works
+
+AI can write fluent text [4], and images, audio and video can be created or altered [5]. Real material can mislead too: a clip can be cropped, slowed or given different audio without any AI [5]. Asking "is this AI?" is therefore only part of the question. Also ask whether the claim is true and whether it is shown in its real context.
+
+## Four moves that work
+
+The SIFT method, from digital literacy expert Mike Caulfield, has four steps [2]:
+
+<Steps>
+
+1. **Stop.** Notice your emotional reaction. If you do not know and trust the source, check before using it [2].
+2. **Investigate the source.** Leave the page and look up who wrote and published it, and whether they have a particular slant [2].
+3. **Find better coverage.** Focus on the claim itself and look for the most thorough reporting on it, for or against [2].
+4. **Trace to the original.** Find where the claim, quote or picture first appeared, and whether your version is accurate. Reverse image search and fact-checking sites can help [2].
+
+</Steps>
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["Claim or clip catches you"] --> B["Stop before sharing"]
+  B --> C["Look up who published it"]
+  C --> D{"Do reliable sources report it?"}
+  D -->|Yes| E["Trace original and context"]
+  D -->|No| F["Treat as unproven"]
+  E --> G{"Does it match?"}
+  G -->|Yes| H["Share with the source"]
+  G -->|No| F
+```
+
+<figcaption>Check the source and other coverage, then trace the material to where it began [2].</figcaption>
+</figure>
+
+## Pictures, audio and video
+
+A reverse image search can turn up earlier versions of a picture or a video frame [5]. File information can help, but platforms often strip it, so its absence proves nothing [5]. Detectors can wrongly flag real material, and compression can hide the traces they rely on [5]. See [Deepfakes and synthetic media](../deepfakes/).
+
+## Chatbots are not fact-checkers
+
+A chatbot can state false things with confidence and invent references [1]. If you use one to start a check, open the sources it names and confirm they exist and say what it claims [6]. See [Checking AI answers](../accuracy/).
+
+## Elections and voting
+
+Think critically about campaign material before it influences you [3].
+
+<Callout type="warning" title="Check voting details at the source">
+
+Check anything about voting or the electoral process against your election authority. The UK's Electoral Commission, for one, asks voters to use its website for this [3]. Go there directly, not through a link in an unexpected message [7].
+
+</Callout>
+
+<Region name="United Kingdom">
+
+Campaign material must carry an imprint showing who paid for it to be produced and promoted [3]. The Electoral Commission's website can be used to check claims about voting and electoral processes, and it says it will correct false information about voting [3].
+
+</Region>
+
+## Before you share
+
+- Ask who wrote it and who published it [2].
+- If you do not know and trust the source, check before you use it [2].
+- Confirm that a picture or quote is shown as it first appeared [2].
+- In family and community groups, ask "where did this come from?" and offer to trace it together [2].
+
+## A worked example
+
+A clip in a group chat shows a local official announcing that a school is closed tomorrow. This case is made up. You stop, because it asks parents to act. You look for who posted it first, then check the school's own channel and local news. If neither says anything, you treat the clip as unproven and ask the school directly, using a number you already had [2, 4].
+
+## Messages built to move you
+
+Some false stories ask for something: a donation after a disaster, an investment, or a click. Criminals have used generated images of disasters to collect money for false charities [4]. Treat those as possible fraud and see [AI-assisted phishing and fraud](../ai-powered-phishing/).
+
+## Keep trusting what deserves it
+
+Doubting everything is not the goal. People can wrongly reject good automated results, as well as accept bad ones [1]. Judge each claim on its source and on what other reliable coverage says [2].
+
+<Checklist id="ai-claim-check">
+
+- I know who published it first [2]
+- I found the claim in other reliable coverage [2]
+- The picture or quote matches its original context [2]
+- Voting information came from the election authority [3]
+
+</Checklist>
+
+## Sources
+
+1. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), National Institute of Standards and Technology, 2024, accessed December 2026.
+2. [SIFT: a method for checking sources](https://guides.library.georgetown.edu/writ1150tarsa/sift), Georgetown University Library, accessed December 2026.
+3. [New advice for voters on disinformation, and for campaigners using generative AI](https://www.electoralcommission.org.uk/media-centre/new-advice-voters-disinformation-and-campaigners-using-generative-ai), Electoral Commission, accessed December 2026.
+4. [Criminals use generative artificial intelligence to facilitate financial fraud](https://www.ic3.gov/PSA/2024/PSA241203), FBI Internet Crime Complaint Center, 2024, accessed December 2026.
+5. [Contextualizing deepfake threats to organizations](https://media.defense.gov/2023/Sep/12/2003298925/-1/-1/0/CSI-DEEPFAKE-THREATS.PDF), NSA, FBI and CISA, 2023, accessed December 2026.
+6. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+7. [Phishing](https://www.reportfraud.police.uk/phishing/), Report Fraud, UK police, accessed December 2026.
+
+## Related pages
+
+- [Deepfakes and synthetic media](../deepfakes/)
+- [Checking AI answers](../accuracy/)
+- [Reporting AI harm](../reporting-ai-harm/)

@@ -1,14 +1,112 @@
 ---
 title: "Checking AI Answers"
-description: "Avoid acting on errors."
+description: How to check an AI answer before you repeat it or act on it.
 icon: ShieldCheck
 order: 14
 pubDate: 2026-12-23
+updatedDate: 2026-12-29
 ---
 
-Avoid acting on errors.
+<InfoBox title="At a glance">
+  <InfoRow label="Why check">AI can state false things in a confident voice [1, 2]</InfoRow>
+  <InfoRow label="Match the effort">The more an answer can affect real life, the harder you check [2]</InfoRow>
+  <InfoRow label="Citations"><Tone type="warning">Open every source</Tone>, as some are invented [1]</InfoRow>
+  <InfoRow label="Numbers">Redo calculations yourself [3]</InfoRow>
+  <InfoRow label="Do not">Ask the same AI to certify its own answer [1]</InfoRow>
+</InfoBox>
 
-## What to know and do
+A wrong AI answer often looks exactly like a right one. Checking is a short, repeatable habit: decide how much the answer matters, find the claims in it, and confirm them somewhere that does not depend on the chatbot.
 
-- Open the cited sources and confirm they exist and say what is claimed.
-- Ask what is uncertain. Recalculate important figures.
+## What goes wrong
+
+- **Invented facts.** A model may fill a gap with something plausible [3].
+- **Invented sources.** Fake references can carry the names of real researchers and real journals [1].
+- **Real sources, wrong content.** The source exists but does not say what the answer claims [1].
+- **Old information.** The tool may not know about recent changes [3].
+- **Arithmetic and data.** Even simple sums can be wrong, and statistics can be misread [3].
+- **Agreeing with you.** A chatbot may tell you what you want to hear [1].
+
+The reasons behind these failures are on [AI basics](../ai-basics/).
+
+## Decide how much to check
+
+Ask what happens if the answer is wrong [2]. A name for a pet needs no checking. A dose, a deadline, a payment or an accusation about a person does. Trivial uses can be checked lightly or not at all, while important ones need more work [2].
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["AI gives an answer"] --> B{"Would an error<br/>cause harm or cost?"}
+  B -->|No| C["Use it lightly"]
+  B -->|Yes| D["Confirm each key claim<br/>in another source"]
+  D --> E{"Confirmed?"}
+  E -->|Yes| F["Use the checked source"]
+  E -->|No| G["Do not act on it"]
+```
+
+<figcaption>Scale the check to the consequences, and confirm important claims outside the chatbot [2, 4].</figcaption>
+</figure>
+
+## Check in five steps
+
+<Steps>
+
+1. Pick out the specific claims, such as names, dates, numbers, rules and quotes, and check them one at a time [1].
+2. Look for each claim in a trusted source such as a government site, a reputable news outlet or a library database [1, 2].
+3. Search for every cited title yourself [2]. If it cannot be found, do not use it [1].
+4. Open the sources you find and read the relevant part, to see that it supports the claim [1].
+5. Look at the date on the source, because the tool may have given you something out of date [3].
+
+</Steps>
+
+A search engine's AI summary is not an independent check [1]. Nor should you use an AI model to verify what AI wrote [1]. Where it counts, compare two or three reliable sources [3].
+
+## Where to check
+
+| Kind of claim | Better place to confirm it |
+| --- | --- |
+| A law, tax or benefit rule | The government body that runs it |
+| A health fact | A clinician or a public health service |
+| A research finding | The paper itself, found through a library database or search tool |
+| A news event | Established news outlets |
+| A product price or term | The seller's own page or contract |
+
+The point is to reach someone who is in a position to know, not another page repeating the claim [2, 4]. Important health, legal, money and safety answers always deserve this step [4].
+
+## Test the answer, not only the facts
+
+An answer can be accurate line by line and still mislead. Ask yourself [1]:
+
+- Which views or options are missing?
+- Is it simply agreeing with what I already assumed?
+- Is a confident tone covering thin evidence?
+- How might my own views be shaping the way I read it?
+- What could go wrong if this is inaccurate?
+
+Systems can also carry bias, so take extra care with answers that judge people or groups [5]. See [Bias and fairness](../bias-and-fairness/).
+
+## A worked example
+
+Suppose a chatbot says you have 30 days to return a faulty appliance, and quotes a rule by name. Do not repeat the number to the shop yet. Find the rule on the official consumer body's site, check that the name and the period match, check that it covers your country and your kind of purchase, then read the seller's own terms. If the official page says something different, or you cannot find the rule, the chatbot's figure is not evidence [1, 2].
+
+## Numbers, code and pictures
+
+Recalculate totals, percentages, unit conversions and dates with a calculator or spreadsheet [3]. For generated code, see [AI-generated code](../ai-generated-code/). For checking whether a picture, video or claim online is genuine, use [Misinformation](../misinformation/) and [Deepfakes](../deepfakes/).
+
+## When you pass it on
+
+If you send, publish or submit AI-assisted text, you answer for what it says [3]. Cite the source you checked, not the chatbot, and keep a note of where each point came from [3]. Read everything through before you submit it [3].
+
+## Sources
+
+1. [Evaluating generative AI output](https://guides.library.ualberta.ca/generative-ai/evaluation), University of Alberta Library, accessed December 2026.
+2. [Evaluating AI sources](https://www.unr.edu/ai/students/ai-and-research/source-evaluation), University of Nevada, Reno, accessed December 2026.
+3. [Fact-checking generative AI and avoiding plagiarism](https://unity.edu/distance-education/commhub/using-generative-ai/fact-checking-generative-ai-and-avoiding-plagiarism), Unity Environmental University, accessed December 2026.
+4. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+5. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), National Institute of Standards and Technology, 2024, accessed December 2026.
+
+## Related pages
+
+- [AI basics](../ai-basics/)
+- [AI and health questions](../health-advice/)
+- [AI for legal and money matters](../legal-and-money-advice/)

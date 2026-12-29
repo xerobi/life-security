@@ -1,14 +1,117 @@
 ---
 title: "AI Agents and Automation"
-description: "Tools that act for you."
+description: Keeping control when an AI tool can click, send, buy or delete for you.
 icon: ShieldCheck
 order: 17
 pubDate: 2026-12-23
+updatedDate: 2026-12-29
 ---
 
-Tools that act for you.
+<InfoBox title="At a glance">
+  <InfoRow label="What it is">A tool that takes actions, not only gives answers [1]</InfoRow>
+  <InfoRow label="Access">Grant only what the task needs [2]</InfoRow>
+  <InfoRow label="Approval"><Mark>Confirm payments, messages and deletions yourself</Mark> [1]</InfoRow>
+  <InfoRow label="Limits">Set spending caps and points where it must stop [1]</InfoRow>
+  <InfoRow label="Stop">Know how to halt it before you start [2]</InfoRow>
+</InfoBox>
 
-## What to know and do
+A chatbot tells you something. An agent does something: it may search, fill in forms, send messages, change files or buy things on your behalf. A wrong answer can be read and ignored. A wrong action may already have happened by the time you notice.
 
-- Give the least access needed, use separate accounts where practical and require approval for payments, messages and deletion.
-- Keep backups and review activity logs.
+## What can go wrong
+
+The UK cyber security agency warns that an agent has no common sense and may read instructions and goals literally or in unexpected ways [2]. On long tasks, systems can also lose track, and an unexpected pop-up can derail them [3]. Web pages, emails and files can carry hidden instructions: see [Prompt injection](../prompt-injection/).
+
+The tool may not warn you about scams, and its provider may have business arrangements that shape what it recommends [1]. Check any "best" pick independently [1].
+
+## Ask before you connect it
+
+- What can the tool reach, and what can it do there? [1]
+- Can each action be undone? [1]
+- Do you need to share this information at all? [4]
+- How is your information used? [4]
+
+## Set it up with little room for harm
+
+<Steps>
+
+1. Connect only the accounts, folders and permissions the task needs [2].
+2. Keep it walled off from everything else, for instance with a separate account or folder holding only that material [2].
+3. Give precise instructions, and say when it must stop and ask [1].
+4. Set a spending limit, or give it no payment method [1].
+5. Work out whether changes can be undone, and copy anything you could not replace [1]. See [Backups and encryption](../../digital/backups-and-encryption/).
+6. Find the control that stops it and the page that removes its access [2].
+
+</Steps>
+
+For example, "Sort my inbox" leaves room to delete. "List newsletters older than a month, and do not delete or send anything" is much tighter. Written limits help, but access you never granted is the stronger protection [2, 5].
+
+## Match control to the task
+
+| Task | Reasonable control |
+| --- | --- |
+| Summarising public pages | Let it run, then check the claims |
+| Drafting messages | It drafts, you send |
+| Editing your files | Work on copies and compare afterwards |
+| Booking or buying | Approve each purchase, with a spending cap |
+| Deleting, sharing or changing account settings | Do it yourself, or approve item by item |
+
+The more an action costs to reverse, the closer you should be to it [1, 2]. Decide these stopping points before the task starts, not while it is running [2].
+
+## Approve the actions that matter
+
+<figure>
+
+```mermaid
+flowchart TD
+  A["You set task<br/>and limits"] --> B["Agent reads<br/>what it needs"]
+  B --> C["Agent proposes<br/>an action"]
+  C --> D{"You approve?"}
+  D -->|Yes| E["Agent acts"]
+  D -->|No| F["Nothing happens"]
+  E --> G["You check<br/>the result"]
+```
+
+<figcaption>The agent proposes, you decide, and you check the result afterwards [1, 2].</figcaption>
+</figure>
+
+Check the output itself before it is used, including who receives it, how much is paid and which files are affected [1].
+
+## Shopping, booking and support chats
+
+An agent that buys for you can act on a wrong price, the wrong date or the wrong item, so set out all three and a maximum amount before it starts [1]. Keep the confirmation emails, and compare them with what you asked for [1]. If the thing you are dealing with is a company's own bot, you can ask for a person and should keep a copy of what was said [1].
+
+An agent's report of what it did is one more AI output. Where an action matters, look in the account itself: the sent folder, the order history or the file [1].
+
+## When to stop it mid-task
+
+Stop and look if it asks for access it did not need at the start, tries to get around a limit, or moves on to something you did not request [2]. A surprising message or pop-up during the task is another reason to check, since these can throw an assistant off course [3].
+
+## Check afterwards
+
+Look at what it did: sent messages, orders, changed files and account activity [1]. Where the tool keeps an activity log, read it. Remove connections once the task is over, so that access does not outlast its purpose [2].
+
+## If it does something you did not intend
+
+1. Stop the task and disconnect the tool [2].
+2. Remove its access in each connected account, and change any password it was given [6]. See [Securing your accounts](../../digital/securing-accounts/).
+3. For money, contact your bank quickly: see [I've lost money or my identity](../../money-identity/emergency-response/).
+4. Ask to speak to a person, and keep records of what happened [1].
+
+## In a small organisation
+
+Name who is responsible for each agent, keep logs that the agent cannot alter and be able to shut it down, including its network access [2]. See [Small organisations](../small-organisations/).
+
+## Sources
+
+1. [Artificial intelligence (AI) and consumer law](https://www.accc.gov.au/business/artificial-intelligence-ai-and-consumer-law), Australian Competition and Consumer Commission, accessed December 2026.
+2. [Managing the cyber risk of agentic AI](https://ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai), National Cyber Security Centre, 2026, accessed December 2026.
+3. [International AI Safety Report 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026), International AI Safety Report, 2026, accessed December 2026.
+4. [An introduction to artificial intelligence](https://www.cyber.gov.au/resources-business-and-government/governance-and-user-education/artificial-intelligence/an-introduction-to-artificial-intelligence), Australian Signals Directorate, accessed December 2026.
+5. [Prompt injection is not SQL injection](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection), National Cyber Security Centre, accessed December 2026.
+6. [Engaging with AI](https://www.ipc.nsw.gov.au/resources/fact-sheet-engaging-ai), Information and Privacy Commission New South Wales, accessed December 2026.
+
+## Related pages
+
+- [Prompt injection](../prompt-injection/)
+- [Privacy and chatbots](../privacy/)
+- [AI-generated code](../ai-generated-code/)
